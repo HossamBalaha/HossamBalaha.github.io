@@ -1,0 +1,112 @@
+// The Biography page: professional summary, short biography, the long
+// biography, the ordered scientific interests, and the avatar, poster,
+// and photo galleries — all carried over from the classic view.
+import { FaCamera, FaImage, FaImages, FaUserCircle } from "react-icons/fa";
+
+import { PageHeader } from "@/Components/Ui";
+import Reveal from "@/Components/Reveal";
+import Seo from "@/Components/Seo";
+import { Galleries, Profile, SciInterests } from "@/Data/DataIndex";
+
+import { useLang } from "@/Data/LanguageContext";
+
+// Export the Biography page component.
+export default function BiographyPage() {
+  const { t } = useLang();
+  // Render the summary, both biography forms, the interests, and the
+  // galleries; every heading carries an id for the On-this-page rail.
+  return (
+    <div>
+      <Seo
+          Description="The research biography of Hossam Magdy Balaha: AI engineer and Bioengineering Ph.D. candidate with 7+ years in computer vision, deep learning, and medical image analysis."
+          Title="Biography"
+      />
+      <PageHeader
+          Subtitle="Professional summary, biography, research interests, and galleries."
+          Title="Biography"
+      />
+
+      {/* The professional summary paragraph. */}
+      <Reveal>
+        <article className="card" id="professional-summary">
+          <h3 className="card-title">{t("Professional Summary")}</h3>
+          <p style={{ marginBottom: 0 }}>{Profile.Summary}</p>
+        </article>
+      </Reveal>
+
+      {/* The short biography paragraph. */}
+      <Reveal>
+        <article className="card" id="short-biography">
+          <h3 className="card-title">{t("Short Biography")}</h3>
+          <p style={{ marginBottom: 0 }}>{Profile.Biography}</p>
+        </article>
+      </Reveal>
+
+      {/* The long biography paragraphs. */}
+      <Reveal>
+        <article className="card" id="long-biography">
+          <h3 className="card-title">{t("Long Biography")}</h3>
+          {Profile.LongBiography.map((paragraph) => (
+            <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+          ))}
+        </article>
+      </Reveal>
+
+      {/* The ordered scientific interests from the classic view. */}
+      <h2 className="result-group-label" id="scientific-interests">{t("Scientific Interests (Ordered By Priority)")}</h2>
+      <Reveal>
+        <div className="card interest-wrap">
+          {SciInterests.map((interest, index) => (
+            <span className="interest-pill" key={interest.Name}>
+              <span className="interest-rank">{index + 1}</span>
+              {interest.Name}
+            </span>
+          ))}
+        </div>
+      </Reveal>
+
+      {/* The avatar gallery from the classic view. */}
+      <h2 className="result-group-label" id="more-avatars">{t("More Avatars")}</h2>
+      <Reveal>
+        <div className="card avatar-gallery">
+          {Galleries.Avatars.map((avatar) => (
+            <a href={avatar.replace("%20", " ")} key={avatar} rel="noopener noreferrer" target="_blank">
+              <img alt="Profile avatar" loading="lazy" src={avatar.replace("%20", " ")}/>
+            </a>
+          ))}
+        </div>
+      </Reveal>
+
+      {/* The poster and photo albums on Flickr. */}
+      <h2 className="result-group-label" id="posters-photos">{t("Posters & Photos")}</h2>
+      <div className="xp-grid xp-grid-two">
+        <Reveal>
+          <a className="card album-card" href={Galleries.PostersAlbumUrl} rel="noopener noreferrer" target="_blank">
+            <span aria-hidden="true" className="xp-icon"><FaImages/></span>
+            <div>
+              <h3 className="xp-title">{t("CV Posters")}</h3>
+              <p className="xp-desc">The research poster collection on Flickr — conference posters and presentation materials.</p>
+            </div>
+            <img alt="CV posters album preview" loading="lazy" src={Galleries.PosterImage}/>
+          </a>
+        </Reveal>
+        <Reveal>
+          <a className="card album-card" href={Galleries.PhotosAlbumUrl} rel="noopener noreferrer" target="_blank">
+            <span aria-hidden="true" className="xp-icon"><FaCamera/></span>
+            <div>
+              <h3 className="xp-title">{Galleries.AlbumTitle}</h3>
+              <p className="xp-desc">The achievements photo album on Flickr — awards, ceremonies, and event moments.</p>
+            </div>
+            <FaImage aria-hidden="true" className="album-fallback-icon"/>
+          </a>
+        </Reveal>
+      </div>
+      <Reveal>
+        <p className="page-footnote">
+          <FaUserCircle aria-hidden="true"/> The classic view also carries the full Flickr
+          galleries; these cards open the same albums.
+        </p>
+      </Reveal>
+    </div>
+  );
+}

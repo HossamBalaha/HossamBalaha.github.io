@@ -1,0 +1,197 @@
+[
+  {
+    "Kind": "Published-Book-Chapters",
+    "Title": "VetHist-XAI: An Explainable Transfer Learning Framework for Robust Veterinary Histopathology Classification",
+    "Venue": "AI-Driven Histological Tissue Classification in Veterinary Sciences (IGI Global)",
+    "Time": "Published: 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.4018/979-8-2600-1358-8.ch011",
+        "DisplayText": "https://doi.org/10.4018/979-8-2600-1358-8.ch011"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Book-Chapters",
+    "Title": "Verifiable Personhood: Zero-Knowledge Proofs for Human Rights Defense Against AI Identity Theft",
+    "Venue": "Privacy Technologies and Human Rights Defense Against AI-Powered Identity Theft (IGI Global)",
+    "Time": "Published: 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.4018/979-8-2600-1990-0.ch010",
+        "DisplayText": "https://doi.org/10.4018/979-8-2600-1990-0.ch010"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Book-Chapters",
+    "Title": "Toward explainable AI in lung cancer care: methods, clinical integration, and future cross-cancer insights",
+    "Venue": "Artificial Intelligence Strategies for Analyzing COVID-19 Pneumonia Lung Imaging, Volume 2 (IOPScience)",
+    "Time": "Published: March, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://iopscience.iop.org/book/edit/978-0-7503-3359-7/chapter/bk978-0-7503-3359-7ch9",
+        "DisplayText": "https://iopscience.iop.org/book/edit/978-0-7503-3359-7/chapter/bk978-0-7503-3359-7ch9"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Book-Chapters",
+    "Title": "Comprehensive insights into COVID-19: advanced technologies for multi-dimensional understanding and combating the pandemic",
+    "Venue": "Artificial Intelligence Strategies for Analyzing COVID-19 Pneumonia Lung Imaging, Volume 2 (IOPScience)",
+    "Time": "Published: March, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://iopscience.iop.org/book/edit/978-0-7503-3799-1/chapter/bk978-0-7503-3799-1ch8",
+        "DisplayText": "https://iopscience.iop.org/book/edit/978-0-7503-3799-1/chapter/bk978-0-7503-3799-1ch8"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Book-Chapters",
+    "Title": "Transfer learning, image fusion, and nutritional AI models for COVID-19 analysis",
+    "Venue": "Artificial Intelligence Strategies for Analyzing COVID-19 Pneumonia Lung Imaging, Volume 2 (IOPScience)",
+    "Time": "Published: March, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://iopscience.iop.org/book/edit/978-0-7503-3799-1/chapter/bk978-0-7503-3799-1ch6",
+        "DisplayText": "https://iopscience.iop.org/book/edit/978-0-7503-3799-1/chapter/bk978-0-7503-3799-1ch6"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Book-Chapters",
+    "Title": "AI-driven segmentation techniques for COVID-19 pneumonia in medical imaging: a short review and future directions",
+    "Venue": "Artificial Intelligence Strategies for Analyzing COVID-19 Pneumonia Lung Imaging, Volume 2 (IOPScience)",
+    "Time": "Published: March, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://iopscience.iop.org/book/edit/978-0-7503-3799-1/chapter/bk978-0-7503-3799-1ch10",
+        "DisplayText": "https://iopscience.iop.org/book/edit/978-0-7503-3799-1/chapter/bk978-0-7503-3799-1ch10"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Book-Chapters",
+    "Title": "A survey of artificial intelligence techniques for prognosis and severity prediction in COVID-19 infections",
+    "Venue": "Artificial Intelligence Strategies for Analyzing COVID-19 Pneumonia Lung Imaging, Volume 2 (IOPScience)",
+    "Time": "Published: March, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://iopscience.iop.org/book/edit/978-0-7503-3799-1/chapter/bk978-0-7503-3799-1ch11",
+        "DisplayText": "https://iopscience.iop.org/book/edit/978-0-7503-3799-1/chapter/bk978-0-7503-3799-1ch11"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Book-Chapters",
+    "Title": "COVID-19 detection from chest CT: a survey of machine learning and deep learning approaches",
+    "Venue": "Artificial Intelligence Strategies for Analyzing COVID-19 Pneumonia Lung Imaging, Volume 2 (IOPScience)",
+    "Time": "Published: March, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://iopscience.iop.org/book/edit/978-0-7503-3799-1/chapter/bk978-0-7503-3799-1ch9",
+        "DisplayText": "https://iopscience.iop.org/book/edit/978-0-7503-3799-1/chapter/bk978-0-7503-3799-1ch9"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Book-Chapters",
+    "Title": "Prediction of respiratory support levels in COVID-19 patients using a CT-based system",
+    "Venue": "Artificial Intelligence Strategies for Analyzing COVID-19 Pneumonia Lung Imaging, Volume 2 (IOPScience)",
+    "Time": "Published: March, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://iopscience.iop.org/book/edit/978-0-7503-3799-1/chapter/bk978-0-7503-3799-1ch7",
+        "DisplayText": "https://iopscience.iop.org/book/edit/978-0-7503-3799-1/chapter/bk978-0-7503-3799-1ch7"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Book-Chapters",
+    "Title": "Challenges, opportunities, and future directions in AI for COVID-19 response",
+    "Venue": "Artificial Intelligence Strategies for Analyzing COVID-19 Pneumonia Lung Imaging, Volume 2 (IOPScience)",
+    "Time": "Published: March, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://iopscience.iop.org/book/edit/978-0-7503-3799-1/chapter/bk978-0-7503-3799-1ch12",
+        "DisplayText": "https://iopscience.iop.org/book/edit/978-0-7503-3799-1/chapter/bk978-0-7503-3799-1ch12"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Book-Chapters",
+    "Title": "Advances in human activity recognition: Harnessing machine learning and deep learning with topological data analysis",
+    "Venue": "Advances in Neural Engineering: Brain-Computer Interfaces (Academic Press)",
+    "Time": "Published: November, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1016/B978-0-323-95439-6.00005-3",
+        "DisplayText": "https://doi.org/10.1016/B978-0-323-95439-6.00005-3"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Book-Chapters",
+    "Title": "Framework for segmentation, optimization, and recognition of multivariate brain tumors",
+    "Venue": "Advances in Neural Engineering: Signal Processing Strategies (Academic Press)",
+    "Time": "Published: November, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1016/B978-0-323-95437-2.00004-5",
+        "DisplayText": "https://doi.org/10.1016/B978-0-323-95437-2.00004-5"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Book-Chapters",
+    "Title": "Sensor-Based Human Activity Recognition Analysis Using Machine Learning and Topological Data Analysis (TDA)",
+    "Venue": "Handbook of Texture Analysis: AI-Based Medical Imaging Applications (CRC Press)",
+    "Time": "Published: June, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://www.taylorfrancis.com/chapters/edit/10.1201/9780367486082-6",
+        "DisplayText": "https://www.taylorfrancis.com/chapters/edit/10.1201/9780367486082-6"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Book-Chapters",
+    "Title": "Precision Grading of Glioma: A System for Accurate Diagnosis and Treatment Planning",
+    "Venue": "Handbook of Texture Analysis: AI-Based Medical Imaging Applications (CRC Press)",
+    "Time": "Published: June, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://www.taylorfrancis.com/chapters/edit/10.1201/9780367486082-2",
+        "DisplayText": "https://www.taylorfrancis.com/chapters/edit/10.1201/9780367486082-2"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Book-Chapters",
+    "Title": "Enhancing Accuracy in Liver Tumor Detection and Grading A Computer-Aided Diagnostic System",
+    "Venue": "Handbook of Texture Analysis: AI-Based Medical Imaging Applications (CRC Press)",
+    "Time": "Published: June, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://www.taylorfrancis.com/chapters/edit/10.1201/9780367486082-3",
+        "DisplayText": "https://www.taylorfrancis.com/chapters/edit/10.1201/9780367486082-3"
+      }
+    ]
+  }
+]

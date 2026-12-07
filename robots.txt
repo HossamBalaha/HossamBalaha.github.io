@@ -1,3 +1,5 @@
+# Hossam Balaha — Online CV: a static site; nothing sensitive is served.
+# Default: allow indexing of both views (the classic root and the modern app).
 User-agent: *
 Allow: /
 Disallow: /assets/files/

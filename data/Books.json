@@ -1,0 +1,48 @@
+[
+  {
+    "Kind": "AuthoredBooks",
+    "Title": "Statistical Inference for Artificial Intelligence Experiments: Volume 1: Foundations of Data and Assumption Checking",
+    "Venue": "Amazon KDP",
+    "Time": "Published: 2026",
+    "Links": [
+      {
+        "Label": "Paperback Link",
+        "Url": "https://www.amazon.com/dp/B0HV22VYJ1",
+        "DisplayText": "https://www.amazon.com/dp/B0HV22VYJ1"
+      },
+      {
+        "Label": "Hardcover Link",
+        "Url": "https://www.amazon.com/dp/B0HV21BQGX",
+        "DisplayText": "https://www.amazon.com/dp/B0HV21BQGX"
+      },
+      {
+        "Label": "Companion Website",
+        "Url": "https://hossambalaha.github.io/Statistical-Inference-AI-Experiments-Vol1",
+        "DisplayText": "https://hossambalaha.github.io/Statistical-Inference-AI-Experiments-Vol1"
+      },
+      {
+        "Label": "GitHub Repository",
+        "Url": "https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1",
+        "DisplayText": "https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1"
+      }
+    ]
+  },
+  {
+    "Kind": "AuthoredBooks",
+    "Title": "The AI Starter Kit: From Data to Models with Python: Volume 1: Foundations of Machine Learning (Machine Learning & Deep Learning Mastery: The Complete Hands-On Guide with Python)",
+    "Venue": "Amazon KDP",
+    "Time": "Published: December, 2025",
+    "Links": [
+      {
+        "Label": "Paperback Link",
+        "Url": "https://www.amazon.com/dp/B0GBCFR74T",
+        "DisplayText": "https://www.amazon.com/dp/B0GBCFR74T"
+      },
+      {
+        "Label": "Kindle Link",
+        "Url": "https://www.amazon.com/dp/B0G6YQGL1F",
+        "DisplayText": "https://www.amazon.com/dp/B0G6YQGL1F"
+      }
+    ]
+  }
+]

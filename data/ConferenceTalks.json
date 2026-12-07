@@ -1,0 +1,35 @@
+[
+  {
+    "Kind": "Conferences-Talks",
+    "Title": "36th Annual Congress of the International Academy of Pathology – Arab Division (IAP-AD)",
+    "Venue": "Alexandria, Egypt",
+    "Descriptions": [
+      "Presented: From Hematoxylin and Eosin to Masson's Trichrome: A Comprehensive Framework for Virtual Stain Transformation in Chronic Liver Disease Diagnosis (AI-based liver fibrosis assessment; published in Diagnostics, MDPI).",
+      "Date: October 24–26, 2025"
+    ],
+    "LinkBlockUrl": "https://www.iap-ad.org/",
+    "LinkBlockLabel": "International Academy of Pathology – Arab Division (IAP-AD) (Click to Open)"
+  },
+  {
+    "Kind": "Conferences-Talks",
+    "Title": "The 1st African Congress on Digital Pathology (ACDP 2025)",
+    "Venue": "Faculty of Medicine and Pharmacy of Marrakesh, Morocco",
+    "Descriptions": [
+      "Presented: From Hematoxylin and Eosin to Masson's Trichrome: A Comprehensive Framework for Virtual Stain Transformation in Chronic Liver Disease Diagnosis (AI-based liver fibrosis assessment; published in Diagnostics, MDPI).",
+      "Date: April 18–20, 2025"
+    ],
+    "LinkBlockUrl": "https://afs-dp.org/congress",
+    "LinkBlockLabel": "African Society of Digital Pathology (AFSDP) (Click to Open)"
+  },
+  {
+    "Kind": "Conferences-Talks",
+    "Title": "2nd Annual CAIRS Symposium (2023)",
+    "Venue": "Omni Louisville Hotel, Commenwealth Ballroom",
+    "Descriptions": [
+      "Talk: Harnessing Artificial Intelligence for Data Analysis: An Introductory Guide using Google Bard and ChatGPT.",
+      "Date: September 23, 2023"
+    ],
+    "LinkBlockUrl": "https://louisville.edu/medicine/departments/radiology/cairs",
+    "LinkBlockLabel": "Center for AI in Radiological Sciences (Click to Open)"
+  }
+]

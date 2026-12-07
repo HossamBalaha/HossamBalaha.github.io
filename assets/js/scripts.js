@@ -1045,7 +1045,8 @@ function BuildConfigurationModalHtml() {
   modalCss += ".export-two-panel { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0; align-items: stretch; transition: gap 0.4s cubic-bezier(0.4, 0, 0.2, 1); }";
   modalCss += ".export-config-panel { max-width: 0; opacity: 0; overflow: hidden; max-height: 70vh; padding: 0; margin: 0; border: 0; transition: max-width 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease 0.1s; }";
   modalCss += ".export-two-panel.show-settings { gap: 20px; }";
-  modalCss += ".export-two-panel.show-settings .export-config-panel { max-width: min(720px, 48vw); opacity: 1; overflow-y: auto; padding-right: 8px; }";
+  modalCss += ".export-two-panel.show-settings .export-config-panel { max-width: min(760px, 50vw); opacity: 1; overflow-y: auto; padding: 4px 16px 8px 20px; border-right: 1px solid #e2e8f0; scrollbar-width: thin; }";
+  modalCss += ".export-config-panel .row { margin-left: -6px; margin-right: -6px; } .export-config-panel .col-md-3, .export-config-panel .col-md-4, .export-config-panel .col-md-6, .export-config-panel .col-md-12 { padding-left: 6px; padding-right: 6px; } .export-config-panel h6.fw-bold, .export-config-panel .form-label { color: #0f172a; } .export-config-panel .form-select, .export-config-panel .form-control { border-radius: 10px; border-color: #cbd5e1; } .export-config-panel .form-select:focus, .export-config-panel .form-control:focus { border-color: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,0.15); }";
   modalCss += ".export-preview-panel { position: sticky; top: 0; height: 70vh; display: flex; flex-direction: column; background: #f3f2f1; border: 1px solid #cbd5e1; border-radius: 14px; overflow: hidden; }";
   modalCss += ".export-preview-header { padding: 10px 16px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }";
   modalCss += ".export-preview-header .preview-status { margin-left: auto; font-size: 0.7rem; font-weight: 500; opacity: 0.9; }";
@@ -4367,8 +4368,9 @@ const TocIconMap = [
 ];
 
 // Initialize the Table of Contents rail.
-// Collapsed (default) the rail shows icons only, each with a flyout tooltip;
-// expanded it shows icons and text labels side by side.
+// Collapsed (default) the rail shows numbered icon chips with flyout
+// tooltips; expanded it shows icons, text labels, and item counts. A thin
+// progress strip on the left edge mirrors the page scroll position.
 function InitializeStickyToc() {
   // Get the TOC container element.
   const tocContainer = document.getElementById("sticky-toc");
@@ -4378,8 +4380,20 @@ function InitializeStickyToc() {
   }
   // Select all section headings.
   const headings = document.querySelectorAll("h2.resume-section-title");
-  // The rail shows an icon per section plus a text label revealed on expand.
+  // Reset the rail: a scrollable link area plus a scroll progress strip.
   tocContainer.innerHTML = "";
+  // Build the scroll progress strip pinned to the rail's left edge.
+  const progressTrack = document.createElement("div");
+  progressTrack.className = "toc-progress";
+  progressTrack.setAttribute("aria-hidden", "true");
+  const progressFill = document.createElement("div");
+  progressFill.className = "toc-progress-fill";
+  progressTrack.appendChild(progressFill);
+  tocContainer.appendChild(progressTrack);
+  // Build the scrollable area that carries the section links.
+  const scrollArea = document.createElement("div");
+  scrollArea.className = "toc-scroll";
+  tocContainer.appendChild(scrollArea);
   // Iterate over each heading to build the TOC.
   headings.forEach(function (heading, index) {
     // Ensure the heading has an ID.
@@ -4407,14 +4421,22 @@ function InitializeStickyToc() {
     const tooltip = itemCount > 0
       ? sectionName + " (" + itemCount + " items)"
       : sectionName;
-    // Create the TOC link element: icon plus a label that is revealed when
-    // the rail is expanded.
+    // Create the TOC link element: a numbered icon chip plus a label and a
+    // count badge that are revealed when the rail is expanded.
     const link = document.createElement("a");
     link.href = "#" + targetId;
     link.className = "toc-link";
     link.setAttribute("data-tooltip", tooltip);
     link.setAttribute("aria-label", tooltip);
-    link.innerHTML = "<i class=\"" + iconClass + "\" aria-hidden=\"true\"></i><span class=\"toc-label\" title=\"" + sectionName.replace(/"/g, "&quot;") + "\">" + sectionName + "</span>";
+    const numberBadge = String(index + 1).padStart(2, "0");
+    const countBadge = itemCount > 0
+      ? "<span class=\"toc-count\" aria-hidden=\"true\">" + itemCount + "</span>"
+      : "";
+    link.innerHTML =
+      "<span class=\"toc-num\" aria-hidden=\"true\">" + numberBadge + "</span>" +
+      "<i class=\"" + iconClass + "\" aria-hidden=\"true\"></i>" +
+      "<span class=\"toc-label\" title=\"" + sectionName.replace(/"/g, "&quot;") + "\">" + sectionName + "</span>" +
+      countBadge;
     // Add smooth scroll behavior on click.
     link.addEventListener("click", function (event) {
       event.preventDefault();
@@ -4422,9 +4444,22 @@ function InitializeStickyToc() {
         behavior: "smooth"
       });
     });
-    // Append the link to the container.
-    tocContainer.appendChild(link);
+    // Append the link to the scrollable area.
+    scrollArea.appendChild(link);
   });
+  // Mirror the page scroll position in the rail's progress strip.
+  function UpdateTocProgress() {
+    const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = scrollHeight > 0
+      ? Math.min(1, Math.max(0, window.scrollY / scrollHeight))
+      : 0;
+    progressFill.style.height = (ratio * 100).toFixed(2) + "%";
+  }
+  // Track scroll and resize changes without blocking the main thread.
+  window.addEventListener("scroll", UpdateTocProgress, {passive: true});
+  window.addEventListener("resize", UpdateTocProgress, {passive: true});
+  // Set the initial progress state.
+  UpdateTocProgress();
   // Setup Intersection Observer for active state highlighting.
   const observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
@@ -5134,7 +5169,7 @@ function InitializePublicationTables() {
     // Controls HTML.
     const controlsHTML = `
             <div class="d-flex align-items-center">
-                <label class="me-2 mb-0" style="font-size: 0.9rem; color: #555;">Show:</label>
+                <label class="me-2 mb-0 pub-table-label">Show:</label>
                 <select class="form-select form-select-sm" style="width: auto;" onchange="ChangeRowsPerPage(this, '${tableId}')">
                     <option value="5" selected>5</option>
                     <option value="10">10</option>
@@ -5142,11 +5177,11 @@ function InitializePublicationTables() {
                     <option value="20">20</option>
                     <option value="all">All</option>
                 </select>
-                <span class="ms-2" style="font-size: 0.9rem; color: #555;">entries</span>
+                <span class="ms-2 pub-table-label">entries</span>
             </div>
             <div class="d-flex align-items-center">
                 <button class="btn btn-sm btn-outline-secondary me-2" onclick="ChangePage(-1, '${tableId}')">Previous</button>
-                <span class="page-info" role="status" aria-live="polite" aria-atomic="true" style="font-size: 0.9rem; color: #555;">Page 1 of 1</span>
+                <span class="page-info pub-table-label" role="status" aria-live="polite" aria-atomic="true">Page 1 of 1</span>
                 <button class="btn btn-sm btn-outline-secondary ms-2" onclick="ChangePage(1, '${tableId}')">Next</button>
             </div>
         `;
@@ -5466,6 +5501,12 @@ function SetupTocToggle() {
   });
   // Wire the collapsed-state flyout tooltips.
   SetupTocFlyout(toc);
+  // Open the rail by default on desktop screens so the section labels
+  // are visible immediately; small screens stay collapsed because the
+  // expanded rail would cover the content there.
+  if (window.matchMedia("(min-width: 992px)").matches) {
+    open();
+  }
 }
 
 // Flyout tooltip for the collapsed TOC rail. A single reusable element is
@@ -6798,7 +6839,7 @@ function SetupShortcuts() {
     }
     // D toggles dark mode
     if (e.key === "d" || e.key === "D") {
-      const t = document.getElementById("theme-toggle");
+      const t = document.getElementById("a11y-dark-toggle") || document.getElementById("theme-toggle");
       if (t) t.click();
     }
     // T reads aloud
@@ -6808,12 +6849,12 @@ function SetupShortcuts() {
     }
     // H toggles high contrast
     if (e.key === "h" || e.key === "H") {
-      const hc = document.getElementById("high-contrast-toggle");
+      const hc = document.getElementById("a11y-contrast-toggle") || document.getElementById("high-contrast-toggle");
       if (hc) hc.click();
     }
     // G toggles dyslexia font
     if (e.key === "g" || e.key === "G") {
-      const df = document.getElementById("dyslexia-font-toggle");
+      const df = document.getElementById("a11y-dyslexia-toggle") || document.getElementById("dyslexia-font-toggle");
       if (df) df.click();
     }
     // B scrolls to top

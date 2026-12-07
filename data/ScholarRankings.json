@@ -1,0 +1,175 @@
+{
+  "Title": "Top-1000 Scholar Rankings (October 2026 Edition)",
+  "Intro": "Recognized as a <strong>Top-1000 Scholar</strong> by the1000 Scholar Index (2026 Edition, Public Beta) with a best world rank of <strong>Top 0.47%</strong> in AI in Cancer Detection. The following 13 ranking records span both the 2021–2025 window and lifetime achievements across multiple research topics. Profile ID: SI-970451fec480e0ee3228d9baf7b204b7. <a href=\"https://scholarlyindex.com/scholars/SI-970451fec480e0ee3228d9baf7b204b7\" rel=\"noopener noreferrer\" target=\"_blank\">View Profile</a>",
+  "Stats": [
+    {
+      "Value": "89",
+      "Label": "Total Publications"
+    },
+    {
+      "Value": "1,824",
+      "Label": "Total Citations"
+    },
+    {
+      "Value": "28",
+      "Label": "H-Index"
+    },
+    {
+      "Value": "35",
+      "Label": "i10-Index"
+    },
+    {
+      "Value": "Top 0.47%",
+      "Label": "Best World Rank"
+    },
+    {
+      "Value": "132",
+      "Label": "Best D-Index"
+    }
+  ],
+  "Rows": [
+    {
+      "Topic": "Digital Imaging for Blood Diseases",
+      "Window": "2021–2025",
+      "WorldRank": "43 / 3,415",
+      "NationalRank": "US #3 / 57",
+      "Percentile": "Top 1.3%",
+      "ImpactScore": "94.39",
+      "DIndex": "7",
+      "HIndex": "26",
+      "CertificateUrl": "assets/certifications/SI-6934-85C1-28AE.pdf"
+    },
+    {
+      "Topic": "AI in Cancer Detection",
+      "Window": "2021–2025",
+      "WorldRank": "91 / 19,455",
+      "NationalRank": "US #13 / 132",
+      "Percentile": "Top 0.47%",
+      "ImpactScore": "97.74",
+      "DIndex": "9",
+      "HIndex": "26",
+      "CertificateUrl": "assets/certifications/SI-6928-AB78-DF7E.pdf"
+    },
+    {
+      "Topic": "COVID-19 Diagnosis Using AI",
+      "Window": "2021–2025",
+      "WorldRank": "104 / 13,709",
+      "NationalRank": "US #6 / 101",
+      "Percentile": "Top 0.76%",
+      "ImpactScore": "97.11",
+      "DIndex": "8",
+      "HIndex": "26",
+      "CertificateUrl": "assets/certifications/SI-4A85-B1D6-71E5.pdf"
+    },
+    {
+      "Topic": "Brain Tumor Detection and Classification",
+      "Window": "2021–2025",
+      "WorldRank": "245 / 8,609",
+      "NationalRank": "US #9 / 45",
+      "Percentile": "Top 2.9%",
+      "ImpactScore": "91.28",
+      "DIndex": "5",
+      "HIndex": "26",
+      "CertificateUrl": "assets/certifications/SI-8175-3074-29F9.pdf"
+    },
+    {
+      "Topic": "Infrared Thermography in Medicine",
+      "Window": "2021–2025",
+      "WorldRank": "302 / 3,158",
+      "NationalRank": "US #32 / 115",
+      "Percentile": "Top 9.6%",
+      "ImpactScore": "79.54",
+      "DIndex": "3",
+      "HIndex": "26",
+      "CertificateUrl": "assets/certifications/SI-2A4C-DB7C-A396.pdf"
+    },
+    {
+      "Topic": "Radiomics and Machine Learning in Medical Imaging",
+      "Window": "2021–2025",
+      "WorldRank": "312 / 55,424",
+      "NationalRank": "US #61 / 205",
+      "Percentile": "Top 0.57%",
+      "ImpactScore": "97.46",
+      "DIndex": "8",
+      "HIndex": "26",
+      "CertificateUrl": "assets/certifications/SI-C955-C144-1A26.pdf"
+    },
+    {
+      "Topic": "COVID-19 Diagnosis Using AI",
+      "Window": "Lifetime",
+      "WorldRank": "393 / 19,860",
+      "NationalRank": "US #62 / 143",
+      "Percentile": "Top 2%",
+      "ImpactScore": "93.72",
+      "DIndex": "8",
+      "HIndex": "28",
+      "CertificateUrl": "assets/certifications/SI-010C-0AB7-BF6C.pdf"
+    },
+    {
+      "Topic": "Medical Image Segmentation Techniques",
+      "Window": "2021–2025",
+      "WorldRank": "473 / 5,405",
+      "NationalRank": "US #63 / 120",
+      "Percentile": "Top 8.8%",
+      "ImpactScore": "81.22",
+      "DIndex": "3",
+      "HIndex": "26",
+      "CertificateUrl": "assets/certifications/SI-E077-DF66-C45D.pdf"
+    },
+    {
+      "Topic": "Digital Imaging for Blood Diseases",
+      "Window": "Lifetime",
+      "WorldRank": "491 / 8,701",
+      "NationalRank": "US #54 / 140",
+      "Percentile": "Top 5.7%",
+      "ImpactScore": "87.93",
+      "DIndex": "7",
+      "HIndex": "28",
+      "CertificateUrl": "assets/certifications/SI-6ABB-3B7C-6DC9.pdf"
+    },
+    {
+      "Topic": "Artificial Intelligence in Healthcare",
+      "Window": "2021–2025",
+      "WorldRank": "839 / 8,280",
+      "NationalRank": "US #72 / 85",
+      "Percentile": "Top 10.2%",
+      "ImpactScore": "78.78",
+      "DIndex": "3",
+      "HIndex": "26",
+      "CertificateUrl": "assets/certifications/SI-70BB-1F53-B12D.pdf"
+    },
+    {
+      "Topic": "Advanced Neural Network Applications",
+      "Window": "2021–2025",
+      "WorldRank": "841 / 25,887",
+      "NationalRank": "US #59 / 76",
+      "Percentile": "Top 3.3%",
+      "ImpactScore": "92.57",
+      "DIndex": "6",
+      "HIndex": "26",
+      "CertificateUrl": "assets/certifications/SI-1E58-936F-FAF5.pdf"
+    },
+    {
+      "Topic": "Retinal Imaging and Analysis",
+      "Window": "2021–2025",
+      "WorldRank": "880 / 16,327",
+      "NationalRank": "US #216 / 245",
+      "Percentile": "Top 5.4%",
+      "ImpactScore": "88.84",
+      "DIndex": "5",
+      "HIndex": "26",
+      "CertificateUrl": "assets/certifications/SI-01E3-EF11-7AC4.pdf"
+    },
+    {
+      "Topic": "Brain Tumor Detection and Classification",
+      "Window": "Lifetime",
+      "WorldRank": "955 / 15,436",
+      "NationalRank": "US #115 / 120",
+      "Percentile": "Top 6.2%",
+      "ImpactScore": "85.86",
+      "DIndex": "5",
+      "HIndex": "28",
+      "CertificateUrl": "assets/certifications/SI-C607-38B1-31F8.pdf"
+    }
+  ]
+}

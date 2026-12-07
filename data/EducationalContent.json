@@ -1,0 +1,113 @@
+{
+  "Stats": [
+    {
+      "Value": "167+",
+      "Label": "Videos Published"
+    },
+    {
+      "Value": "7+",
+      "Label": "Course Series"
+    },
+    {
+      "Value": "Arabic / English",
+      "Label": ""
+    },
+    {
+      "Value": "University + Public",
+      "Label": ""
+    }
+  ],
+  "Courses": [
+    {
+      "Title": "BE 544: AI Techniques in Digital Histopathology",
+      "Language": "English",
+      "Term": "Summer 2024",
+      "Level": "Graduate Level",
+      "Description": "Graduate course covering deep learning applications in computational pathology, including whole-slide image analysis, nuclei segmentation, and AI-driven diagnostic workflows.",
+      "Links": [
+        {
+          "Label": "Playlist",
+          "Url": "https://www.youtube.com/playlist?list=PLVrN2LRb7eT2awU1MDVs2vYgnjd32X_im"
+        }
+      ]
+    },
+    {
+      "Title": "BE 645: Artificial Intelligence and Radiomics",
+      "Language": "English",
+      "Term": "Summer 2024",
+      "Level": "Graduate Level",
+      "Description": "Advanced exploration of radiomics pipelines, feature extraction from medical images, and machine learning models for predictive oncology and personalized medicine applications.",
+      "Links": [
+        {
+          "Label": "Playlist",
+          "Url": "https://www.youtube.com/playlist?list=PLVrN2LRb7eT2GOJS8YKf1TcP6X1jr-9Dn"
+        }
+      ]
+    },
+    {
+      "Title": "BE 500: Differential Equations for Bioengineers",
+      "Language": "English",
+      "Term": "Ongoing",
+      "Level": "Graduate Level",
+      "Description": "Foundational course on ordinary and partial differential equations with applications to biomedical systems, including modeling of physiological processes and transport phenomena.",
+      "Links": [
+        {
+          "Label": "Playlist",
+          "Url": "https://www.youtube.com/playlist?list=PLVrN2LRb7eT0ujprc5xJVtv8yIWT2M-4c"
+        }
+      ]
+    },
+    {
+      "Title": "Full Stack Web Development",
+      "Language": "Arabic",
+      "Term": "69 Videos",
+      "Level": "",
+      "Description": "Comprehensive tutorial series covering modern web development workflows, including RESTful API design, authentication, database modeling, and responsive frontend implementation.",
+      "Links": [
+        {
+          "Label": "Playlist",
+          "Url": "https://www.youtube.com/playlist?list=PLVrN2LRb7eT2B6v1EwsCS28QkkDTZ5LRm"
+        }
+      ]
+    },
+    {
+      "Title": "IoT Management System using Pi and PHP",
+      "Language": "Arabic",
+      "Term": "62 Videos",
+      "Level": "",
+      "Description": "Hands-on guide to building IoT solutions with Raspberry Pi, PHP backend services, sensor integration, and real-time data visualization for smart environments.",
+      "Links": [
+        {
+          "Label": "Playlist",
+          "Url": "https://www.youtube.com/playlist?list=PLVrN2LRb7eT19Ngs70fpnetxoyBfl0dwn"
+        }
+      ]
+    },
+    {
+      "Title": "Raspberry Pi with Python",
+      "Language": "Arabic",
+      "Term": "19 Videos",
+      "Level": "",
+      "Description": "Practical introduction to Raspberry Pi hardware programming using Python, covering GPIO control, sensor interfacing, and embedded system prototyping.",
+      "Links": [
+        {
+          "Label": "Playlist",
+          "Url": "https://www.youtube.com/playlist?list=PLVrN2LRb7eT1VmfxVyqNJ9cvlJ66VKkRo"
+        }
+      ]
+    },
+    {
+      "Title": "Introduction to Algorithms",
+      "Language": "Arabic",
+      "Term": "17 Videos",
+      "Level": "",
+      "Description": "Foundational computer science concepts including sorting, searching, graph algorithms, and complexity analysis with practical implementation examples.",
+      "Links": [
+        {
+          "Label": "Playlist",
+          "Url": "https://www.youtube.com/playlist?list=PLVrN2LRb7eT0Ty6DlKJuhAk-8Qe585SIE"
+        }
+      ]
+    }
+  ]
+}

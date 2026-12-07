@@ -1,0 +1,53 @@
+name: "Content correction"
+description: "Report a wrong or outdated fact on the CV (publications, dates, links, metrics)."
+title: "[Content]: "
+labels: ["content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for spotting it — the CV is data-driven, so most content fixes
+        are a small JSON edit in `data/`.
+  - type: dropdown
+    id: view
+    attributes:
+      label: Where did you see it?
+      options:
+        - Classic view (the site root)
+        - Modern app (/modern/)
+        - Both
+        - The documentation
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: Which section?
+      options:
+        - Publications (journal / conference / book chapters)
+        - Talks & Conferences
+        - Books
+        - Projects, Codes & Datasets
+        - Certifications & Examinations
+        - Scholar Rankings
+        - Awards
+        - Experience & Education
+        - Biography
+        - Contact / Profiles
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: Quote the exact text and the correction.
+      placeholder: "The paper 'X' shows venue Y but it was published in Z."
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source for the correction
+      description: A link (DOI, profile page, …) that supports the correction.
+      placeholder: "https://doi.org/…"

@@ -1,0 +1,353 @@
+[
+  {
+    "Kind": "Published-Conferences",
+    "Title": "A Trustworthy and Clinically Interpretable Framework for Invasive Ductal Carcinoma Grading: Mitigating Automation Bias via Robust Optimization and Faithful XAI",
+    "Venue": "Vol. 10 No. 1: Proceedings of the 2026 AAAI Fall Symposium Series / Agentic and Trustworthy AI for Health and the Global AI-Ready Nursing Workforce (AT-AI4H-NW 2026)",
+    "Time": "Published: November, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1609/aaaiss.v10i1.43541",
+        "DisplayText": "https://doi.org/10.1609/aaaiss.v10i1.43541"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "Multiclass Subtyping of Renal Tumors from Whole-Slide Images Using a Hybrid CNN-Transformer with Optimized Texture Features",
+    "Venue": "2026 IEEE International Conference on Image Processing (ICIP)",
+    "Time": "Published: August, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ICIP61757.2026.11630135",
+        "DisplayText": "https://doi.org/10.1109/ICIP61757.2026.11630135"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "Patch-Level Cross-Modal Learning for Multimodal Estrogen Receptor Status Classification in Breast Cancer Histopathology",
+    "Venue": "2026 IEEE International Conference on Image Processing (ICIP)",
+    "Time": "Published: August, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ICIP61757.2026.11630321",
+        "DisplayText": "https://doi.org/10.1109/ICIP61757.2026.11630321"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "Texture-Aware Vision Transformers for Robust Diagnosis of Dehiscence and Fenestration in 2D CBCT Cross-Sections",
+    "Venue": "2026 IEEE International Conference on Image Processing (ICIP)",
+    "Time": "Published: August, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ICIP61757.2026.11629891",
+        "DisplayText": "https://doi.org/10.1109/ICIP61757.2026.11629891"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "Bidirectional Cross-Modal Attention Gating for Multimodal Estrogen Receptor Status Classification in Breast Cancer",
+    "Venue": "2026 International Conference on Pattern Recognition (ICPR)",
+    "Time": "Published: August, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/978-3-032-31930-2_11",
+        "DisplayText": "https://doi.org/10.1007/978-3-032-31930-2_11"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "Deep Multimodal Integration of Whole Slide Images and Pathology Reports for Precise Estrogen Receptor Classification in Breast Cancer",
+    "Venue": "2025 IEEE International Conference on Image Processing (ICIP)",
+    "Time": "Published: April, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ISBI61048.2026.11515817",
+        "DisplayText": "https://doi.org/10.1109/ISBI61048.2026.11515817"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "A Novel AI Framework for Breast Cancer Molecular Biomarker Response Score Detection on Cells Level Using Marker-Based Watershed Segmentation and Machine Learning Classifiers",
+    "Venue": "2025 IEEE International Conference on Image Processing (ICIP)",
+    "Time": "Published: August, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ICIP55913.2025.11084438",
+        "DisplayText": "https://doi.org/10.1109/ICIP55913.2025.11084438"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "Enhanced Cervical Vertebral Maturation Assessment Using AI-Based Imaging Analysis System",
+    "Venue": "2025 IEEE 22nd International Symposium on Biomedical Imaging (ISBI)",
+    "Time": "Published: May, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ISBI60581.2025.10981050",
+        "DisplayText": "https://doi.org/10.1109/ISBI60581.2025.10981050"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "A Dual-Track Framework for Enhancing Age-Related Macular Degeneration Diagnosis Through Embedding and Vision Classification",
+    "Venue": "2025 IEEE 22nd International Symposium on Biomedical Imaging (ISBI)",
+    "Time": "Published: May, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ISBI60581.2025.10981100",
+        "DisplayText": "https://doi.org/10.1109/ISBI60581.2025.10981100"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "Utilizing Shape-features and GAN-Based Model for Renal Segmentation in DW-MRI",
+    "Venue": "2025 IEEE 22nd International Symposium on Biomedical Imaging (ISBI)",
+    "Time": "Published: May, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ISBI60581.2025.10981137",
+        "DisplayText": "https://doi.org/10.1109/ISBI60581.2025.10981137"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "A CT-based Prediction System for Determining Respiratory Support Level in COVID-19 Patients",
+    "Venue": "ICASSP 2025 - 2025 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
+    "Time": "Published: March, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ICASSP49660.2025.10890875",
+        "DisplayText": "https://doi.org/10.1109/ICASSP49660.2025.10890875"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "Integrated Grading Framework for Histopathological Breast Cancer: Multi-level Vision Transformers, Textural Features, and Fusion Probability Network",
+    "Venue": "2024 International Conference on Pattern Recognition (ICPR)",
+    "Time": "Published: December, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://link.springer.com/chapter/10.1007/978-3-031-78104-9_6",
+        "DisplayText": "https://link.springer.com/chapter/10.1007/978-3-031-78104-9_6"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "Harnessing Vision Transformers for Precise and Explainable Breast Cancer Diagnosis",
+    "Venue": "2024 International Conference on Pattern Recognition (ICPR)",
+    "Time": "Published: December, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://link.springer.com/chapter/10.1007/978-3-031-78195-7_13",
+        "DisplayText": "https://link.springer.com/chapter/10.1007/978-3-031-78195-7_13"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "A Cascading Approach with Vision Transformers for Age-Related Macular Degeneration Diagnosis and Explainability",
+    "Venue": "2024 International Conference on Pattern Recognition (ICPR)",
+    "Time": "Published: December, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://link.springer.com/chapter/10.1007/978-3-031-78398-2_17",
+        "DisplayText": "https://link.springer.com/chapter/10.1007/978-3-031-78398-2_17"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "Histopathological Diagnosis of Meningioma and Solitary Fibrous Tumors Based on a Multi-scale Fusion Approach Utilizing Vision Transformer and Texture Analysis",
+    "Venue": "2024 International Conference on Pattern Recognition (ICPR)",
+    "Time": "Published: December, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://link.springer.com/chapter/10.1007/978-3-031-78104-9_3",
+        "DisplayText": "https://link.springer.com/chapter/10.1007/978-3-031-78104-9_3"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "A Multimodal MRI-based Framework for Thyroid Cancer Diagnosis Using eXplainable Machine Learning",
+    "Venue": "2024 International Conference on Pattern Recognition (ICPR)",
+    "Time": "Published: December, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://link.springer.com/chapter/10.1007/978-3-031-78398-2_29",
+        "DisplayText": "https://link.springer.com/chapter/10.1007/978-3-031-78398-2_29"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "A Neuroimaging Yolov8-Based Cad Framework for Anosmia Grading in Covid-19",
+    "Venue": "2024 IEEE International Conference on Image Processing (ICIP)",
+    "Time": "Published: October, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ICIP51287.2024.10647303",
+        "DisplayText": "https://doi.org/10.1109/ICIP51287.2024.10647303"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "A Novel Approach for 3D Renal Segmentation Using a Modified GAN Model and Texture Analysis",
+    "Venue": "2024 IEEE International Conference on Image Processing (ICIP)",
+    "Time": "Published: October, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ICIP51287.2024.10647398",
+        "DisplayText": "https://doi.org/10.1109/ICIP51287.2024.10647398"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "A Neuroimaging ML-Based Framework for Anosmia Grading in Covid-19",
+    "Venue": "2024 IEEE International Symposium on Biomedical Imaging (ISBI)",
+    "Time": "Published: May, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ISBI56570.2024.10635767",
+        "DisplayText": "https://doi.org/10.1109/ISBI56570.2024.10635767"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "A Vision Transformer Approach for Breast Cancer Classification in Histopathology",
+    "Venue": "2024 IEEE International Symposium on Biomedical Imaging (ISBI)",
+    "Time": "Published: May, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ISBI56570.2024.10635515",
+        "DisplayText": "https://doi.org/10.1109/ISBI56570.2024.10635515"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "Retinal Vascular System Segmentation based on Non-Linear Map-Based Estimation of Joint MGRF Model",
+    "Venue": "2024 IEEE International Symposium on Biomedical Imaging (ISBI)",
+    "Time": "Published: May, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ISBI56570.2024.10635458",
+        "DisplayText": "https://doi.org/10.1109/ISBI56570.2024.10635458"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "A Novel Vit-Based Multi-Scaled and Rotation-Invariance Approach for Precise Differentiation Between Meningioma and Solitary Fibrous Tumor",
+    "Venue": "2024 IEEE International Symposium on Biomedical Imaging (ISBI)",
+    "Time": "Published: May, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ISBI56570.2024.10635228",
+        "DisplayText": "https://doi.org/10.1109/ISBI56570.2024.10635228"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "A Novel Machine Learning-Based Classification Framework for Age-Related Macular Degeneration (AMD) Diagnosis from Fundus Images",
+    "Venue": "2024 IEEE International Symposium on Biomedical Imaging (ISBI)",
+    "Time": "Published: May, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ISBI56570.2024.10635727",
+        "DisplayText": "https://doi.org/10.1109/ISBI56570.2024.10635727"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "Advancing Personalized Prostate Cancer Therapy Through Hormonal Treatment: Promising Findings",
+    "Venue": "2024 IEEE International Symposium on Biomedical Imaging (ISBI)",
+    "Time": "Published: May, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ISBI56570.2024.10635491",
+        "DisplayText": "https://doi.org/10.1109/ISBI56570.2024.10635491"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "Early Diagnosis of Prostate Cancer Using Parametric Estimation of IVIM from DW-MRI",
+    "Venue": "2023 IEEE International Conference on Image Processing (ICIP)",
+    "Time": "Published: October, 2023",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ICIP49359.2023.10222716",
+        "DisplayText": "https://doi.org/10.1109/ICIP49359.2023.10222716"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "A novel textural and morphological-based cad system for early and accurate diagnosis of vertebral tumors",
+    "Venue": "2023 IEEE 20th International Symposium on Biomedical Imaging (ISBI)",
+    "Time": "Published: May, 2023",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ISBI53787.2023.10230653",
+        "DisplayText": "https://doi.org/10.1109/ISBI53787.2023.10230653"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Conferences",
+    "Title": "A novel An ai-based cap framework for Wilms' tumor preoperative chemotherapy susceptibility",
+    "Venue": "2023 IEEE 20th International Symposium on Biomedical Imaging (ISBI)",
+    "Time": "Published: May, 2023",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ISBI53787.2023.10230510",
+        "DisplayText": "https://doi.org/10.1109/ISBI53787.2023.10230510"
+      }
+    ]
+  }
+]

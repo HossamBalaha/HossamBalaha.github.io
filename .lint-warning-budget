@@ -1,0 +1,17 @@
+# Lint warning budget — the ratchet contract.
+#
+# `npm --prefix modern run lint` (modern/Scripts/LintWithBudget.mjs) runs
+# eslint with --max-warnings set to the number on the last non-comment
+# line of this file. The contract:
+#
+#   - Errors ALWAYS fail the build, budget or no budget.
+#   - Warnings fail the build only when the total count EXCEEDS this
+#     budget — which means zero NEW warnings are allowed, ever.
+#   - The budget may only move DOWN: fix some warnings, verify the lint
+#     reports the new lower count, then lower the number here to match.
+#     Raising it requires explicit justification in the change that
+#     touches this file.
+#
+# The modern CV app starts with a zero-warning budget: any warning that
+# appears later must be fixed in the same change that introduced it.
+0

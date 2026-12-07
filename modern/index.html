@@ -1,0 +1,253 @@
+<!doctype html>
+<!-- The modern CV app shell: Vite fills %BASE_URL% placeholders at build time.
+     The SEO head (meta, Open Graph, Twitter, JSON-LD) is static so every
+     crawler — including ones that never execute JavaScript — sees the full
+     profile. A build-time prerender step additionally injects a static,
+     crawlable content snapshot into #root (see modern/Scripts/PrerenderSeo.mjs).
+
+     Search engine verification (fill in once you own the tokens):
+       Google Search Console: add
+         <meta content="TOKEN" name="google-site-verification"/>
+       Bing Webmaster Tools: add
+         <meta content="TOKEN" name="msvalidate.01"/>
+     Keep the tokens private to this deployed page. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <!-- Apply the saved theme (or the system preference) before the first
+       paint so the prerendered snapshot and the app never flash white for
+       dark-mode visitors. Runs inline, ahead of every stylesheet-driven
+       render, reading the same key the UsePreferences hook persists. -->
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem("cv-modern-prefs") || "{}");
+        var legacy = localStorage.getItem("cv-modern-theme");
+        var theme = saved.Theme || legacy ||
+          (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (error) {
+        /* Storage unavailable: keep the default light theme. */
+      }
+    })();
+  </script>
+  <link href="%BASE_URL%favicon.ico" rel="icon" sizes="any"/>
+  <title>Hossam Magdy Balaha — AI Researcher &amp; Full-Stack Engineer | CV</title>
+  <meta
+      content="Hossam Magdy Balaha (HMB) — Ph.D. Candidate and Graduate Teaching Assistant in Bioengineering at the University of Louisville. AI researcher in medical imaging, deep learning, and explainable AI (XAI) with 50+ publications and 3,000+ citations. Full-stack web and mobile engineer."
+      name="description"/>
+  <meta
+      content="Hossam Magdy Balaha, HMB, Hossam Balaha, AI researcher, bioengineering, Ph.D. candidate, University of Louisville, Mansoura University, medical imaging, deep learning, computer vision, explainable AI, XAI, digital pathology, histopathology, breast cancer, liver fibrosis, HER2, machine learning, full-stack developer, React, curriculum vitae, CV"
+      name="keywords"/>
+  <meta content="Hossam Magdy Balaha" name="author"/>
+  <meta content="Hossam Magdy Balaha" name="publisher"/>
+  <meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name="robots"/>
+  <link href="https://hossambalaha.github.io/modern/" rel="canonical"/>
+  <link href="https://hossambalaha.github.io/sitemap.xml" rel="sitemap" type="application/xml"/>
+
+  <!-- Geo context for local and knowledge-panel enrichment. -->
+  <meta content="Louisville" name="geo.placename"/>
+  <meta content="KY" name="geo.region"/>
+  <meta content="US" name="geo.country"/>
+
+  <!-- Open Graph (Facebook, LinkedIn, most social shares). -->
+  <meta content="website" property="og:type"/>
+  <meta content="Hossam Magdy Balaha — AI Researcher &amp; Full-Stack Engineer | CV" property="og:title"/>
+  <meta
+      content="Ph.D. Candidate in Bioengineering (University of Louisville), AI researcher in medical imaging and explainable AI, 50+ publications and 3,000+ citations, full-stack engineer."
+      property="og:description"/>
+  <meta content="https://hossambalaha.github.io/modern/" property="og:url"/>
+  <meta content="Hossam Magdy Balaha — Online CV" property="og:site_name"/>
+  <meta content="https://hossambalaha.github.io/assets/images/Profile%2003.jpg" property="og:image"/>
+  <meta content="Portrait of Hossam Magdy Balaha" property="og:image:alt"/>
+  <meta content="en_US" property="og:locale"/>
+
+  <!-- Twitter / X card. -->
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="@HossamMBalaha" name="twitter:site"/>
+  <meta content="@HossamMBalaha" name="twitter:creator"/>
+  <meta content="Hossam Magdy Balaha — AI Researcher &amp; Full-Stack Engineer | CV" name="twitter:title"/>
+  <meta
+      content="Ph.D. Candidate in Bioengineering, AI researcher in medical imaging and explainable AI, 50+ publications, full-stack engineer."
+      name="twitter:description"/>
+  <meta content="https://hossambalaha.github.io/assets/images/Profile%2003.jpg" name="twitter:image"/>
+
+  <!-- Theme colors for light and dark browser chrome. -->
+  <meta content="#0f766e" media="(prefers-color-scheme: light)" name="theme-color"/>
+  <meta content="#0b1120" media="(prefers-color-scheme: dark)" name="theme-color"/>
+
+  <!-- Structured data: Person + WebSite + ProfilePage (schema.org JSON-LD).
+       Crawlers and AI assistants use these to build knowledge panels and
+       rich results. The Person node lists every authoritative profile so the
+       entities consolidate across sources. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://hossambalaha.github.io/#person",
+    "name": "Hossam Magdy Balaha",
+    "alternateName": ["HMB", "Hossam Balaha", "Hossam M. Balaha"],
+    "givenName": "Hossam",
+    "familyName": "Balaha",
+    "jobTitle": "Ph.D. Candidate and Graduate Teaching Assistant",
+    "description": "AI researcher and full-stack engineer working on explainable AI for medical imaging: breast cancer histopathology, liver fibrosis, and HER2 digital twins. 50+ peer-reviewed publications, 3,000+ citations, h-index 30.",
+    "url": "https://hossambalaha.github.io/",
+    "image": "https://hossambalaha.github.io/assets/images/Profile%2003.jpg",
+    "email": "mailto:hmbala01@louisville.edu",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Louisville",
+      "addressRegion": "KY",
+      "addressCountry": "US"
+    },
+    "worksFor": {
+      "@type": "Organization",
+      "name": "University of Louisville, J.B. Speed School of Engineering, Department of Bioengineering"
+    },
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Mansoura University, Faculty of Engineering, Computer Engineering and Control Systems Department"
+    },
+    "alumniOf": [
+      {"@type": "CollegeOrUniversity", "name": "University of Louisville"},
+      {"@type": "CollegeOrUniversity", "name": "Mansoura University"}
+    ],
+    "knowsAbout": [
+      "Artificial Intelligence",
+      "Deep Learning",
+      "Computer Vision",
+      "Medical Image Analysis",
+      "Explainable AI",
+      "Digital Pathology",
+      "Histopathology",
+      "Breast Cancer Grading",
+      "Liver Fibrosis Assessment",
+      "HER2 Quantification",
+      "Machine Learning",
+      "Bioengineering",
+      "Full-Stack Web Development",
+      "React",
+      "Statistical Inference"
+    ],
+    "knowsLanguage": ["en", "ar"],
+    "sameAs": [
+      "https://orcid.org/0000-0002-0686-4411",
+      "https://www.linkedin.com/in/hossam-magdy-balaha/",
+      "https://github.com/HossamBalaha",
+      "https://www.youtube.com/user/HossamBalaha",
+      "https://scholar.google.com/citations?user=S_EDE0QAAAAJ&hl=en",
+      "https://www.researchgate.net/profile/Hossam_Balaha2",
+      "https://sciprofiles.com/profile/hmb",
+      "https://www.webofscience.com/wos/author/record/Z-1960-2018",
+      "https://loop.frontiersin.org/people/1840609/bio",
+      "https://dblp.org/pid/286/7561.html",
+      "https://www.kaggle.com/hossammbalaha",
+      "https://www.semanticscholar.org/author/Hossam-Magdy-Balaha/1821070450",
+      "https://ieeexplore.ieee.org/author/37088762893",
+      "https://twitter.com/HossamMBalaha"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://hossambalaha.github.io/#website",
+    "url": "https://hossambalaha.github.io/",
+    "name": "Hossam Magdy Balaha — Online CV",
+    "inLanguage": "en",
+    "publisher": {"@id": "https://hossambalaha.github.io/#person"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": "https://hossambalaha.github.io/modern/#profilepage",
+    "url": "https://hossambalaha.github.io/modern/",
+    "inLanguage": "en",
+    "mainEntity": {"@id": "https://hossambalaha.github.io/#person"},
+    "about": {"@id": "https://hossambalaha.github.io/#person"},
+    "dateModified": "2026-12-06"
+  }
+  </script>
+<script>
+  // Mark JavaScript users before first paint: the boot loader shows
+  // while the app boots, and the raw prerendered snapshot stays hidden
+  // (crawlers without JavaScript still read the full snapshot).
+  document.documentElement.className += " js";
+  // Safety: if the app never mounts (a failed script, a broken network),
+  // fall back to the static snapshot after a grace period instead of an
+  // endless loader.
+  window.setTimeout(function () {
+    var loader = document.getElementById("boot-loader");
+    var root = document.getElementById("root");
+    if (loader) { loader.remove(); }
+    if (root) { root.style.visibility = "visible"; }
+  }, 8000);
+</script>
+<style>
+  /* The boot loader: inline critical styles only — no external CSS,
+     no FOUC, correct on both palettes. */
+  html.js #root { visibility: hidden; }
+  html.js #boot-loader { display: flex; }
+  #boot-loader {
+    align-items: center;
+    background: #f4f7fa;
+    color: #0f766e;
+    display: none;
+    flex-direction: column;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    gap: 14px;
+    inset: 0;
+    position: fixed;
+    z-index: 2147483000;
+  }
+  #boot-loader .boot-bar {
+    background: #cbd5e1;
+    border-radius: 2px;
+    height: 3px;
+    overflow: hidden;
+    width: 160px;
+  }
+  #boot-loader .boot-bar::after {
+    animation: boot-slide 1s ease-in-out infinite;
+    background: #0f766e;
+    content: "";
+    display: block;
+    height: 100%;
+    width: 40%;
+  }
+  @keyframes boot-slide {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(350%); }
+  }
+  #boot-loader .boot-name {
+    color: #0f172a;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  @media (prefers-color-scheme: dark) {
+    #boot-loader { background: #0b1220; color: #2dd4bf; }
+    #boot-loader .boot-bar { background: #1e293b; }
+    #boot-loader .boot-bar::after { background: #2dd4bf; }
+    #boot-loader .boot-name { color: #e2e8f0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #boot-loader .boot-bar::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div id="root"><!-- The build-time prerender step injects a static, crawlable
+     content snapshot here (PrerenderSeo.mjs); the React app replaces it when
+     it mounts. Users without JavaScript still get the full CV content. --></div>
+<div aria-label="Loading the CV" id="boot-loader" role="status">
+  <span class="boot-name">Hossam Magdy Balaha</span>
+  <span class="boot-bar"></span>
+</div>
+<script src="/src/Main.jsx" type="module"></script>
+</body>
+</html>

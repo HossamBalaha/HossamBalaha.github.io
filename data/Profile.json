@@ -1,0 +1,402 @@
+{
+  "Name": "Hossam Magdy Balaha",
+  "Headline": "Ph.D. Candidate and Graduate Teaching Assistant (GTA) at the Bioengineering Department, J.B. Speed School of Engineering, University of Louisville, USA.",
+  "SecondaryHeadline": "Assistant Lecturer with the Computer Engineering and Control Systems Department, Faculty of Engineering, Mansoura University, Egypt.",
+  "TagsLine": "Artificial Intelligence Engineer • Senior Full Stack Web and Cross-platform Mobile Developer/Instructor • Freelancer",
+  "Pronouns": "He/Him/His",
+  "PhotoUrl": "assets/images/Profile 03.jpg",
+  "Contact": [
+    {
+      "Text": "Pronouns: He/Him/His",
+      "Icon": "far fa-user fa-fw me-2"
+    },
+    {
+      "Text": "hmbala01@louisville.edu (Primary)",
+      "Icon": "far fa-envelope fa-fw me-2",
+      "Url": "mailto:hmbala01@louisville.edu"
+    },
+    {
+      "Text": "hossam.m.balaha@mans.edu.eg",
+      "Icon": "far fa-envelope fa-fw me-2",
+      "Url": "mailto:hossam.m.balaha@mans.edu.eg"
+    },
+    {
+      "Text": "h3ossam@gmail.com",
+      "Icon": "far fa-envelope fa-fw me-2",
+      "Url": "mailto:h3ossam@gmail.com"
+    },
+    {
+      "Text": "(+1) 502-767-9991",
+      "Icon": "fas fa-mobile-alt fa-fw me-2",
+      "Url": "tel:+15027679991"
+    },
+    {
+      "Text": "Personal details (click to expand) June 12, 1993 (Saturday) Exemption from Military Service Muslim",
+      "Icon": "fa fa-id-card fa-fw me-2"
+    },
+    {
+      "Text": "June 12, 1993 (Saturday)",
+      "Icon": "fa fa-birthday-cake fa-fw me-2"
+    },
+    {
+      "Text": "Exemption from Military Service",
+      "Icon": "fa fa-fire fa-fw me-2"
+    },
+    {
+      "Text": "Muslim",
+      "Icon": "fa fa-heart fa-fw me-2"
+    },
+    {
+      "Text": "{{Scholar:HeaderLine}}",
+      "Icon": "fa fa-arrow-trend-up fa-fw me-2",
+      "Url": "https://scholar.google.com/citations?user=S_EDE0QAAAAJ&hl=en"
+    }
+  ],
+  "Socials": [
+    {
+      "Label": "ORCiD",
+      "Url": "https://orcid.org/0000-0002-0686-4411",
+      "Icon": "fab fa-orcid fa-fw"
+    },
+    {
+      "Label": "LinkedIn",
+      "Url": "https://www.linkedin.com/in/hossam-magdy-balaha/",
+      "Icon": "fab fa-linkedin-in fa-fw"
+    },
+    {
+      "Label": "GitHub",
+      "Url": "https://github.com/HossamBalaha",
+      "Icon": "fab fa-github-alt fa-fw"
+    },
+    {
+      "Label": "YouTube",
+      "Url": "https://www.youtube.com/user/HossamBalaha",
+      "Icon": "fab fa-youtube fa-fw"
+    },
+    {
+      "Label": "Google Scholar",
+      "Url": "https://scholar.google.com.eg/citations?hl=en&user=S_EDE0QAAAAJ&view_op=list_works&gmla=AJsN-F7W3tumZ0h8zc-C18pj2HklzkW3L7xvvSIMLdO0_nxTipu58eeCUKK1jPod0tI6D_v5vFd-1HiqOpDk1ZnlRoNAW_xrPMXNp8122zXLHAAbKjIdJ1Is",
+      "Icon": "fab fa-google"
+    },
+    {
+      "Label": "ResearchGate",
+      "Url": "https://www.researchgate.net/profile/Hossam_Balaha2",
+      "Icon": "fab fa-researchgate"
+    },
+    {
+      "Label": "SciProfiles",
+      "Url": "https://sciprofiles.com/profile/hmb",
+      "Icon": "fa fa-user-graduate"
+    },
+    {
+      "Label": "Scilit",
+      "Url": "https://www.scilit.com/scholars/019f277fbabd73c6842b34ef51412b24",
+      "Icon": "fa fa-flask"
+    },
+    {
+      "Label": "Academia",
+      "Url": "https://mansoura.academia.edu/HossamBalaha",
+      "Icon": "fa fa-link"
+    },
+    {
+      "Label": "Web of Science",
+      "Url": "https://www.webofscience.com/wos/author/record/Z-1960-2018",
+      "Icon": "fa fa-link"
+    },
+    {
+      "Label": "Frontiersin Loop",
+      "Url": "https://loop.frontiersin.org/people/1840609/bio",
+      "Icon": "fa fa-compress-arrows-alt"
+    },
+    {
+      "Label": "DBLP",
+      "Url": "https://dblp.org/pid/286/7561.html",
+      "Icon": "fa fa-link"
+    },
+    {
+      "Label": "Kaggle",
+      "Url": "https://www.kaggle.com/hossammbalaha",
+      "Icon": "fab fa-kaggle"
+    },
+    {
+      "Label": "Coursera",
+      "Url": "https://www.coursera.org/user/55dec36c67936d49326613ac2d93b699",
+      "Icon": "fa fa-building"
+    },
+    {
+      "Label": "Semantic Scholar",
+      "Url": "https://www.semanticscholar.org/author/Hossam-Magdy-Balaha/1821070450",
+      "Icon": "fa fa-link"
+    },
+    {
+      "Label": "IEEE Xplore",
+      "Url": "https://ieeexplore.ieee.org/author/37088762893",
+      "Icon": "fa fa-link"
+    },
+    {
+      "Label": "Mansoura University Profile",
+      "Url": "https://mymans.mans.edu.eg/cv/81fef711-fa5e-450c-b59d-b6c2a9a13eb5/2?fbclid=IwAR2IVVXo9riXn6H_RtKlPKpnslsZkRF-KmSMMkKn9vGKbkHlTE4x3RPFvI8",
+      "Icon": "fa fa-link"
+    },
+    {
+      "Label": "Instagram",
+      "Url": "https://www.instagram.com/hossammagdybalaha/",
+      "Icon": "fab fa-instagram"
+    },
+    {
+      "Label": "Facebook",
+      "Url": "https://www.facebook.com/HB.TEP/",
+      "Icon": "fab fa-facebook"
+    },
+    {
+      "Label": "Twitter",
+      "Url": "https://twitter.com/HossamMBalaha",
+      "Icon": "fab fa-twitter"
+    }
+  ],
+  "Summary": "Innovative AI Engineer and Bioengineering Ph.D. Candidate with 7+ years of experience in computer vision, deep learning, and medical image analysis. Proven track record of developing explainable AI (XAI) frameworks for oncology and neurology, resulting in 50+ peer-reviewed publications in top-tier journals (e.g., Nature Scientific Reports, IEEE Access) and an H-Index of 30. Adept at spearheading full-stack system development and mentoring 30+ students in advanced machine learning pipelines. Recognized among the Top 2% of Scientists Globally (Stanford/Elsevier, 2025 & 2026), named a Top-1000 Scholar (2026 Edition) with a best world rank of Top 0.47% in AI in Cancer Detection, and named a UofL Student Champion (2025-2026) for delivering high-impact, clinically translatable AI solutions.",
+  "Biography": "Hossam Magdy Balaha, born in Egypt in 1993, is a Ph.D. Candidate and Graduate Teaching Assistant (GTA) at the Bioengineering Department, J.B. Speed School of Engineering, University of Louisville (UofL), USA. He also serves as an Assistant Lecturer at the Computer Engineering and Control Systems Department, Faculty of Engineering, Mansoura University, Egypt. In addition to his academic roles, he is a Senior Full Stack Laravel Web Developer, AI Engineer, and Freelancer. Hossam earned his B.Sc. (with Honors, 94.23%) and M.Sc. (GPA: 4.0/4.0) degrees from the Computers Engineering and Systems Department at Mansoura University. He has developed several educational courses on YouTube covering Artificial Intelligence (AI), digital histopathology, radiomics, web development, and the Internet of Things (IoT), and authored the book The AI Starter Kit: From Data to Models with Python (2025). His research portfolio includes over 50 peer-reviewed publications (e.g., in Nature Scientific Reports, IEEE Access, Engineering Applications of Artificial Intelligence), one US patent on cervical vertebral maturation assessment using AI, and an H‑Index of 30 with {{Scholar:Citations}} citations (as of {{Scholar:Updated}}). He has been recognized as a Top-1000 Scholar (2026 Edition) with a best world rank of Top 0.47% in AI in Cancer Detection across 13 ranked topics. He has received multiple prestigious recognitions, including the Top 2% Scientists Globally (2025 & 2026, Stanford/Elsevier), Outstanding Graduate/Professional Student Award (2025), Exemplary Research Scholarship Award (2023, 2024), Outstanding International Student Award (2024), and a Best Student Paper Award at ICPR 2024. His 2026 recognitions include the UofL Student Champion distinction (2025-2026), conferred upon nomination by the students themselves, and a Certificate of Appreciation from the Mansoura Engineering Journal for his editorial service as an Associate Editor. As a GTA, he teaches BE 544 (AI Techniques in Digital Histopathology) and BE 645 (AI and Radiomics), with course materials openly shared on GitHub and YouTube. His primary research interests span Medical Image Analysis, Deep Learning, Computer Vision, Radiomics, Explainable AI, and System Development. He actively serves as a reviewer for leading journals such as IEEE Transactions on Cybernetics, IEEE Access, JAIHC, and Multimedia Tools and Applications, holds an Associate Editor appointment with the Mansoura Engineering Journal, and represents the Speed School of Engineering on the Delphi Center for Teaching and Learning Faculty Advisory Board (2026-2027).",
+  "LongBiography": [
+    "Hossam Magdy Balaha, born in Egypt in 1993, is a dedicated scholar whose academic and professional trajectory reflects a deep commitment to advancing Bioengineering, AI, and interdisciplinary translational research. He is currently a Ph.D. Candidate and Graduate Teaching Assistant (GTA) at the Bioengineering Department, J.B. Speed School of Engineering, University of Louisville (UofL), USA, and concurrently holds the position of Assistant Lecturer at Mansoura University, Egypt.",
+    "As a GTA at UofL, Hossam contributes significantly to both instruction and mentorship. He has taught and co-developed core graduate courses such as BE 544: Artificial Intelligence Techniques in Digital Histopathology and BE 645: Artificial Intelligence and Radiomics (Summer 2024 through Summer 2026), with all instructional resources (including lecture videos and code repositories) publicly available via YouTube and GitHub. He also supports undergraduate teaching in BE 354: Anatomy and Physiology and BE 654: Advanced Physiology. His pedagogical development is further evidenced by completion of UofL's GTA Academy (Parts I & II), Publishing Academy, and Community Engagement Academy (2024-2025).",
+    "At Mansoura University, he has instructed over 20 courses (including Computer Programming, AI, Computer Graphics, FPGA, and Multimedia) and supervised over 30 graduation projects. His contributions to education extend beyond the classroom: he has delivered numerous YouTube courses (e.g., Full Stack Web Development, IoT with Raspberry Pi), trained hundreds of students across multiple training centers, and authored The AI Starter Kit: From Data to Models with Python (Vol. 1, Amazon KDP, Dec. 2025).",
+    "Hossam's research impact is substantial: as of {{Scholar:Updated}}, he holds an H‑Index of 30 with {{Scholar:Citations}} citations (Google Scholar), and his scholarly output includes 50+ peer-reviewed works spanning high-impact journals (Nature Scientific Reports, IEEE Access, Engineering Applications of Artificial Intelligence, Bioengineering, Cancers, Soft Computing, etc.), 15+ conference papers (e.g., ICPR 2024, ICPR 2026, ISBI 2024-2025, ICIP 2024-2026), 10+ book chapters, and 1 granted US patent on AI-based cervical vertebral maturation assessment. His work consistently emphasizes clinical translation, explainability (e.g., SHAP, EigenCAM), and multi-modal integration; applied to cancers (breast, bladder, prostate, Wilms' tumor), neurodegenerative disorders (Parkinson's, AMD), and public health challenges (e.g., anosmia in COVID-19, smart city mobility).",
+    "His excellence has been widely recognized; in 2025 and 2026, he was named among the Top 2% Scientists Globally (Stanford/Elsevier), received the Outstanding Graduate/Professional Student Award, Outstanding Student Employee Award, and Certificate of Nomination for Outstanding Adult Learner at UofL, and was a finalist for the Excellence in Teaching and Inclusive Excellence awards. Earlier honors include the Exemplary Research Scholarship Award (2023, 2024), Outstanding International Student Award (2024), and a Best Student Paper Award (Track 6) at ICPR 2024. He also earned APPKI Doctoral Student Exemplary Achievement and Graduate Student Inventorship awards (2025). His 2026 recognitions include being named a Top-1000 Scholar (2026 Edition) with a best world rank of Top 0.47% in AI in Cancer Detection across 13 ranked topics, the UofL Student Champion distinction (2025-2026), conferred upon nomination by the students themselves, and a Certificate of Appreciation from the Mansoura Engineering Journal for his editorial service as an Associate Editor.",
+    "Complementing his research, Hossam is actively engaged in service and leadership: he serves as Vice President for Events and Activities in International OASIS, is a Graduate Student Ambassador in UofL's Graduate School, volunteers with the Cardinal Cupboard, and is a regular blood donor with the American Red Cross. He further represents the Speed School of Engineering as a Graduate Teaching Assistant on the Delphi Center for Teaching and Learning Faculty Advisory Board (2026-2027). His NSF I‑Corps™ training (Winter 2024) and participation in AIM‑AHEAD further underscore his commitment to responsible innovation and equity in science.",
+    "A dedicated educator and mentor, Hossam values fairness, mutual respect, and equitable opportunity in academic and professional settings. He actively fosters inclusive learning environments and supports student success through culturally responsive teaching, mentorship, and collaborative engagement across diverse backgrounds. Through sustained scholarly productivity, dedicated mentorship, and community service, he continues to make meaningful contributions across academia, industry, and society."
+  ],
+  "Experience": [
+    {
+      "Title": "Graduate Teaching Assistant (GTA) / Research Assistant (RA)",
+      "Org": "University of Louisville",
+      "Time": "Sep 19, 2022 – Present (Scholarship)",
+      "Bullets": [
+        "Spearheaded research in explainable AI and radiomics, publishing 20+ first-authored papers in high-impact journals (e.g., IEEE Access, Nature Scientific Reports) and securing a US Patent for AI-based medical imaging.",
+        "Instructed and mentored 50+ graduate students in AI Techniques in Histopathology and AI & Radiomics, designing comprehensive curricula and open-sourcing course repositories on GitHub.",
+        "Engineered and optimized deep learning pipelines for multi-modal medical image segmentation, achieving state-of-the-art accuracy in oncology and neurology diagnostic tasks."
+      ]
+    },
+    {
+      "Title": "Assistant Lecturer (Assist. Lect.)",
+      "Org": "Mansoura University",
+      "Time": "Dec 28, 2020 – Aug 31, 2022 (Present as Hold for Scholarship Pursuit)",
+      "Bullets": [
+        "Directed instructional delivery for 20+ core computer engineering courses, including AI, Computer Graphics, and FPGA, enhancing student comprehension through hands-on lab sessions.",
+        "Supervised and co-mentored 30+ senior graduation projects, guiding cross-functional teams through the full software development lifecycle (SDLC) and machine learning model deployment.",
+        "Developed and integrated modern web and IoT curricula, training hundreds of students in full-stack development and embedded systems."
+      ]
+    },
+    {
+      "Title": "Teaching Assistant (TA)",
+      "Org": "Mansoura University",
+      "Time": "Aug 13, 2017 – Dec 28, 2020",
+      "Bullets": [
+        "Facilitated lab sessions and graded assessments for 15+ undergraduate courses in Computer Programming, Data Structures, and AI.",
+        "Collaborated with faculty to update course materials, integrating practical coding assignments and real-world system design projects."
+      ]
+    }
+  ],
+  "Education": [
+    {
+      "Title": "Interdisciplinary Studies: Specialization in Translational Bioengineering (PhD)",
+      "Org": "University of Louisville",
+      "Time": "From: Fall 2022 - To: Present",
+      "Bullets": []
+    },
+    {
+      "Title": "Artificial Intelligence in Medicine Diploma (Graduate Certificate)",
+      "Org": "University of Louisville",
+      "Time": "Summer 2024 (Degree Date: Aug 09, 2024)",
+      "Bullets": []
+    },
+    {
+      "Title": "Verified International Academic Qualifications",
+      "Org": "World Education Services",
+      "Time": "Evaluation Verified by WES",
+      "Bullets": [],
+      "BadgeUrl": "https://www.credly.com/badges/17bf9556-688b-4805-9367-074e6abc8dbf/public_url",
+      "BadgeEvidenceUrl": "https://badges.wes.org/Evidence?i=a0741a88-f9ac-4a35-86e7-20e7ffbb4058&type=us",
+      "BadgeImage": "assets/images/WES-Badge.png",
+      "Description": "This badge indicates that World Education Services (WES) has evaluated the associated credential on behalf of the holder. It verifies the authenticity of the claimed credential, provides assurance that the awarding institution and/or program was accredited at the point the credential was issued, and indicates that the credential has been assessed for its U.S. equivalency."
+    },
+    {
+      "Title": "M.Sc. in Computer Engineering and Control Systems",
+      "Org": "Mansoura University",
+      "Time": "From: 2017-06 - To: 2020-11",
+      "Bullets": [
+        "Country: Egypt.",
+        "Duration: Two Years.",
+        "Year: 2020.",
+        "Major: Computer Engineering and Control Systems.",
+        "U.S. Equivalency: Master's Degree.",
+        "Research Title: Proposing a Deep Learning Framework Model for Arabic Handwritten Text Recognition.",
+        "Percentage Score (According to Mansoura University): 98.75/100%.",
+        "GPA Score (According to WES): 4.00/4.00 (Credit Hours: 28 Hours).",
+        "Completed Seminar Course Title: Web Scraping Techniques.",
+        "For my U.S. World Education Services (WES) Evaluation, you can contact to retrieve it."
+      ]
+    },
+    {
+      "Title": "B.Sc. in Computers and Systems Engineering",
+      "Org": "Mansoura University",
+      "Time": "From: 2011-06 - To: 2016-06",
+      "Bullets": [
+        "Country: Egypt.",
+        "Duration: Five Years.",
+        "Year: 2016.",
+        "Major: Computers and Systems Engineering.",
+        "U.S. Equivalency: Bachelor's Degree.",
+        "Percentage Score (According to Mansoura University): The First - 94.23/100% (Excellent with Honour).",
+        "GPA Score (According to WES): 3.99/4.00 (Credit Hours: 155.5 Hours).",
+        "Graduation Project Title: Automated Attendance and Sharing Information Systems using Face Recognition, Control Design, and IoT. Grade: Excellent.",
+        "For my U.S. World Education Services (WES) Evaluation, you can contact to retrieve it."
+      ]
+    }
+  ],
+  "Awards": [
+    {
+      "Title": "Student Champion (2025-2026 Academic Year)",
+      "Org": "University of Louisville (Office of the President)",
+      "Time": "Selected by University of Louisville students as a Student Champion in recognition of devotion to student success during the 2025-2026 academic year and of vital contributions to making the University of Louisville a great place to learn; students nominated faculty and staff members who went above and beyond their duties to provide exceptional or critical support.",
+      "Bullets": [
+        "From: Office of the President and Office of the Executive Vice President and University Provost, with certification issued by the Employee Success Center"
+      ]
+    },
+    {
+      "Title": "Top 2% Scientists Globally (2026)",
+      "Org": "Globally (by Stanford University; Ioannidis et al. / TOPSCINET)",
+      "Time": "The \"Top 2% Scientists Globally\" for 2026 is an annual list compiled by Stanford University researchers (Ioannidis et al.) using Elsevier's Scopus data, identifying the world's most influential researchers based on single-year citation metrics across various fields, highlighting continued significant research impact in the scientific community.",
+      "Bullets": [
+        "With 2026 Single-Year Rank: 162,454 and Rank in SubField 1 (Artificial Intelligence & Image Processing): 7,402 out of 517,648 Researchers"
+      ]
+    },
+    {
+      "Title": "Top 2% Scientists Globally (2025)",
+      "Org": "Globally (by Stanford University; Ioannidis et al.)",
+      "Time": "The \"Top 2% Scientists Globally\" for 2025 is an annual list compiled by Stanford University researchers (Ioannidis et al.) using Elsevier's Scopus data, identifying the world's most influential researchers based on citation metrics (career-long and single-year) across various fields, with institutions worldwide announcing their recognized faculty in late 2025, highlighting significant research impact in the scientific community.",
+      "Bullets": [
+        "With 2025 Rank: 201,132 and Rank in the SubField 1 (Artificial Intelligence & Image Processing): 8,335 out of 458,615 authors"
+      ]
+    },
+    {
+      "Title": "Certificate of Nomination Recognition for the Outstanding Adult Learner Award (2025)",
+      "Org": "University of Louisville",
+      "Time": "The Outstanding Adult Learner Award recognizes an undergraduate or graduate student, 26 years of age or older, who has made great strides in enhancing their education and improving their life. Students must be currently enrolled in 6 credit hours at UofL. Must have completed a minimum number of credit hours at UofL (15 cr.: undergraduate or 9 cr.: graduate).",
+      "Bullets": [
+        "From: Annual UofL Student Awards"
+      ]
+    },
+    {
+      "Title": "Graduate Student Ambassador (2026 and 2025)",
+      "Org": "University of Louisville",
+      "Time": "The Graduate Student Ambassador Award recognizes graduate students who have made significant contributions to the university community through their leadership, service, and advocacy efforts. These students have demonstrated a commitment to fostering a positive and inclusive environment for their peers and have actively engaged in initiatives that promote the well-being and success of graduate students at UofL.",
+      "Bullets": [
+        "From: The Graduate Dean's Reception at University of Louisville"
+      ]
+    },
+    {
+      "Title": "Outstanding Graduate/Professional Student Award (2026 and 2025)",
+      "Org": "University of Louisville",
+      "Time": "The Outstanding Student of the Year Award recognizes students at every academic level that have achieved academic and co-curricular success at UofL. Students should demonstrate excellence and have made a lasting contribution to the university community. They should be considered a role model for other students.",
+      "Bullets": [
+        "From: Annual UofL Student Awards"
+      ]
+    },
+    {
+      "Title": "Outstanding Student Employee Award (2025)",
+      "Org": "University of Louisville",
+      "Time": "The Outstanding Student Employee Award recognizes on-campus student staff for exemplary performance and dedication to their work. The student nominee must be at least a second semester employee, whose performance has been evaluated through commendation and/or positive performance appraisals.",
+      "Bullets": [
+        "From: Annual UofL Student Awards"
+      ]
+    },
+    {
+      "Title": "Excellence in Teaching Award (Finalist) (2025)",
+      "Org": "University of Louisville",
+      "Time": "The Graduate Student Excellence in Teaching Award recognizes graduate teaching assistants (GTAs) who have distinguished themselves by the care they have given and the excellence they have shown in meeting their instructional responsibilities. The purpose of this university-wide award is to recognize the best of our graduate teaching assistants and to highlight the significant contribution they make to undergraduate education (or in some cases, graduate instruction) at the University of Louisville.",
+      "Bullets": [
+        "From: The Graduate Dean's Reception at University of Louisville"
+      ]
+    },
+    {
+      "Title": "Graduate Student Inventorship Award (2025)",
+      "Org": "University of Louisville",
+      "Time": "This award will be given to a graduate student in a Bioengineering program who has been included as an inventor on a patent award or application (including provisional) during the previous year and has substantially contributed to the innovation.",
+      "Bullets": [
+        "From: J.B. Speed School of Engineering Honors and Awards, University of Louisville"
+      ]
+    },
+    {
+      "Title": "APPKI Doctoral Student Exemplary Achievement Award (2025)",
+      "Org": "University of Louisville",
+      "Time": "This award will be given to a student in the Interdisciplinary Studies with Specialization in Translation Bioengineering program who has been recognized for their leadership and expertise in the bioengineering field as evidenced by extramural funding for their research, as an invited speaker presentation, a regional or national award from a professional society or conference, or other exemplary achievement within the previous year.",
+      "Bullets": [
+        "From: J.B. Speed School of Engineering Honors and Awards, University of Louisville"
+      ]
+    },
+    {
+      "Title": "Best Graduate Student Peer-Reviewed Journal Paper Award (2026, 2025, and 2024)",
+      "Org": "University of Louisville",
+      "Time": "This award will be given to a masters student in Bioengineering or doctoral student in the Interdisciplinary Studies with Specialization in Translation Bioengineering program having a first-authored peer-reviewed original research journal paper. The study or technology described in the paper will be innovative, relevant, and have an impact on the field of bioengineering. The paper will demonstrate methodological rigor and convey an insightful interpretation and discussion of findings. Papers that have been accepted, in press, or published within the previous year are eligible.",
+      "Bullets": [
+        "From: J.B. Speed School of Engineering Honors and Awards, University of Louisville"
+      ]
+    },
+    {
+      "Title": "Inclusive Excellence Award (Finalist) (2025 and 2024)",
+      "Org": "University of Louisville",
+      "Time": "The Graduate Dean's Reception Students honors graduate students who demonstrate dedication to their academic and/or professional development and success as graduate students and beyond, by actively engaging in their academic programs and/or participating in cross-disciplinary workshops, meetings, and events. These students represent the possibilities of interdisciplinary and commitment to continuous learning. Recognized students will be invited in the spring, and the event is traditionally held on Reading Day in the spring.",
+      "Bullets": [
+        "From: The Graduate Dean's Reception at University of Louisville"
+      ]
+    },
+    {
+      "Title": "Certificate of Recognition for attending PLAN Workshops (2025 and 2024)",
+      "Org": "University of Louisville",
+      "Time": "The Graduate Dean's Reception Students honors graduate students who demonstrate dedication to their academic and/or professional development and success as graduate students and beyond, by actively engaging in their academic programs and/or participating in cross-disciplinary workshops, meetings, and events. These students represent the possibilities of interdisciplinary and commitment to continuous learning. Recognized students will be invited in the spring, and the event is traditionally held on Reading Day in the spring.",
+      "Bullets": [
+        "From: The Graduate Dean's Reception at University of Louisville"
+      ]
+    },
+    {
+      "Title": "Best Student Paper Awards - Track 6",
+      "Org": "27th International Conference on Pattern Recognition (ICPR 2024)",
+      "Time": "Selected by the ICPR-2024 Program Committee.",
+      "Bullets": [
+        "Paper Title: A Cascading Approach with Vision Transformers for Age-Related Macular Degeneration Diagnosis and Explainability."
+      ]
+    },
+    {
+      "Title": "Second Place - Doctoral Engineering Student Award (Fall 2024)",
+      "Org": "University of Louisville",
+      "Time": "Research!Louisville was held September 16th through the 20th.",
+      "Bullets": [
+        "From: Research!Louisville (R!L)"
+      ]
+    },
+    {
+      "Title": "Bioengineering Department Newsletter Recognition (Spring 2024)",
+      "Org": "University of Louisville",
+      "Time": "Hossam Magdy Balaha has won the Outstanding International Student Award. This award is given to recognize international students who have made significant contributions to the advancement of the University of Louisville and represents the highest in academic achievement. Hossam is currently a Ph.D. candidate in the Department of Bioengineering and we are very proud and wish him the very best in his future endeavors. He is currently involved in a histopathology and radiology research project utilizing artificial intelligence to diagnose and provide treatment plans. He is also a Graduate Teaching Assistant for classes such as BE544, Artificial Intelligence Techniques in Digital Pathology.",
+      "Bullets": [
+        "From: J.B. Speed School of Engineering, University of Louisville"
+      ]
+    },
+    {
+      "Title": "Exemplary Research Scholarship Award (2024 and 2023)",
+      "Org": "University of Louisville",
+      "Time": "The award recognizes doctoral students who have a superior record of scholarship as evidenced by peer-reviewed manuscripts and intellectual property generation that demonstrate innovation and impact in the field of Bioengineering. This award can be awarded to any doctoral student at the University of Louisville mentored by a Bioengineering faculty member.",
+      "Bullets": [
+        "From: J.B. Speed School of Engineering Honors and Awards, University of Louisville"
+      ]
+    },
+    {
+      "Title": "Outstanding International Student Award (2024)",
+      "Org": "University of Louisville",
+      "Time": "Each year the University of Louisville recognizes the achievements made by our students, student organizations, and advisers. These awards are an opportunity for our community to come together to celebrate the accomplishments of our talented students, not just the award winners but all the nominees.",
+      "Bullets": [
+        "From: University of Louisville"
+      ]
+    }
+  ]
+}

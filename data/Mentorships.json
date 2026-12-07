@@ -1,0 +1,125 @@
+[
+  {
+    "Title": "Zeinab Hamado (BE 691 Non-Thesis Project)",
+    "Org": "University of Louisville",
+    "Time": "Aug 2026 – Present",
+    "Details": [
+      "Aug 2026 – Present"
+    ],
+    "Description": "Mentored the student in her BE 691 Non-Thesis Project focused on automated HER2 scoring using the HER2-IHC-40x dataset. Guided the development of a DenseNet121 model enhanced with Squeeze-and-Excitation (SE) attention and Focal Loss to address class imbalance. Directed the integration of Grad-CAM for model interpretability and oversaw the execution of 5-seed reproducibility trials to finalize the pipeline for graduation.",
+    "Bullets": [
+      "Under Review Journal Article"
+    ],
+    "Focus": "Automated HER2 Scoring in Histopathology using Deep Learning and Explainable AI"
+  },
+  {
+    "Title": "Shehabaldin Alqalyoobi (BE 691 Non-Thesis Project)",
+    "Org": "University of Louisville",
+    "Time": "Aug 2026 – Present",
+    "Details": [
+      "Aug 2026 – Present"
+    ],
+    "Description": "Mentored the student in his BE 691 Non-Thesis Project focused on patient-level classification of brain tumors (meningioma, glioma, and pituitary) using the public Figshare T1-weighted contrast-enhanced MRI dataset. Guided the implementation of a rigorous patient-disjoint 5-fold cross-validation protocol to eliminate data leakage, and directed the development of a ResNet18 baseline enhanced with CBAM attention and cross-fitted inference-time prior correction. Oversaw the integration of fold-matched Grad-CAM for saliency-based interpretability and the execution of multi-seed reproducibility trials with patient-clustered bootstrapping to finalize the manuscript.",
+    "Bullets": [
+      "Under Review Journal Article"
+    ],
+    "Focus": "Patient-Level Classification of Brain Tumors from T1-Weighted Contrast-Enhanced MRI using Deep Learning and Explainable AI"
+  },
+  {
+    "Title": "Ahmed Zaineldin (M.Sc. Student \"Completed\")",
+    "Org": "University of Louisville",
+    "Time": "Feb 2026 – Nov 2026",
+    "Details": [
+      "Feb 2026 – Nov 2026"
+    ],
+    "Description": "Mentored the student on developing explainable AI models using Vision Transformers and Cross Attention for breast cancer diagnosis. Guided the research that led to multiple high-impact publications.",
+    "Bullets": [
+      "Under Review Book Chapters and Review Articles"
+    ],
+    "Focus": "Breast Cancer Diagnosis and Explainability using AI Models"
+  },
+  {
+    "Title": "Sohayla El-Moursi, Bassant El-Mosalamy, Nourhan Saad, Kenzie Mekawy, Malak Amin, Omar Elnainay, and Yousef Yousef (Egyptian Medical Interns)",
+    "Org": "University of Louisville",
+    "Time": "July 2026 – Aug 2026",
+    "Details": [
+      "July 2026 – Aug 2026"
+    ],
+    "Description": "Mentored medical interns on the fundamentals of AI and its applications in medical imaging, with a specific focus on explainable AI models for cancer diagnosis. Provided comprehensive guidance on how to structure, write, and organize research articles, including both systematic reviews and original experimental studies. Directed the research efforts that led to multiple high-impact publications and book chapters.",
+    "Bullets": [
+      "Under Review: Book Chapters and Journal Articles"
+    ],
+    "Focus": "Liver and Colorectal Cancer Diagnosis and Explainability using AI Models; Computer-Aided Design and Manufacturing (CAD/CAM) in Dentistry; Oral Cancer Diagnostics; and Breast Cancer Diagnosis and Explainability using AI Models."
+  },
+  {
+    "Title": "Ainhoa Osa-Sanchez (Summer Intern \"Completed\")",
+    "Org": "University of Louisville",
+    "Time": "May 2023 – Aug 2023",
+    "Details": [
+      "May 2023 – Aug 2023"
+    ],
+    "Description": "Mentored the intern on developing explainable AI models using Vision Transformers and Cross Attention for AMD diagnosis. Guided the research that led to multiple high-impact publications.",
+    "Bullets": [
+      "Pattern Recognition Letters (2026)",
+      "ICPR (2024) - Best Student Paper Award",
+      "IEEE Access (2024)"
+    ],
+    "Focus": "Age-Related Macular Degeneration (AMD) Diagnosis and Explainability"
+  },
+  {
+    "Title": "Margo Sabry (M.Sc. \"Completed\", Ph.D. Student)",
+    "Org": "University of Louisville",
+    "Time": "Sep 2022 – Present",
+    "Details": [
+      "Sep 2022 – Present"
+    ],
+    "Description": "Acted as a secondary mentor for her M.Sc. and currently for her Ph.D. studies. Provided targeted guidance on multi-resolution Vision Transformers, robust decision-making, and deep learning applications in histopathology.",
+    "Bullets": [
+      "Cancers (2026)",
+      "IEEE Access (2025)",
+      "ISBI (2024)"
+    ],
+    "Focus": "Breast Cancer Diagnosis using Vision Transformers and Explainable AI"
+  },
+  {
+    "Title": "Aya Abd El-Khalek (Ph.D. \"Completed\")",
+    "Org": "Mansoura University / Collaborator",
+    "Time": "Jan 2022 – Dec 2025",
+    "Details": [
+      "Jan 2022 – Dec 2025"
+    ],
+    "Description": "Mentored the student in designing concentrated machine learning frameworks and explainable Vision Transformer models for fundus image analysis. Co-authored multiple peer-reviewed journal and conference papers.",
+    "Bullets": [
+      "IEEE Access (2025)",
+      "Scientific Reports (2024)",
+      "Bioengineering (2024)",
+      "ISBI (2024)"
+    ],
+    "Focus": "Machine Learning and Vision Transformers for AMD Diagnosis"
+  },
+  {
+    "Title": "Mayada Elgendy (M.Sc. \"Completed\")",
+    "Org": "Mansoura University",
+    "Time": "Jan 2021 – Dec 2023",
+    "Details": [
+      "Jan 2021 – Dec 2023"
+    ],
+    "Description": "Served as a co-mentor for her M.Sc. research. Guided the development of non-invasive AI systems and YOLOv8-based CAD frameworks for precise grading of anosmia using neuroimaging data.",
+    "Bullets": [
+      "Heliyon (2024)",
+      "ICIP (2024)",
+      "ISBI (2024)",
+      "Frontiers in Bioscience-Landmark (2022)"
+    ],
+    "Focus": "AI-Based Neuroimaging for Anosmia Grading in COVID-19"
+  },
+  {
+    "Title": "Lab Mates and Research Team (M.Sc. and Ph.D. Candidates)",
+    "Org": "University of Louisville & Mansoura University",
+    "Time": "Sep 2022 – Present",
+    "Details": [
+      "Sep 2022 – Present"
+    ],
+    "Description": "Focus: Collaborative Research, Peer Mentorship, and Team Science Actively collaborated as a team player with lab mates during their M.Sc. and Ph.D. research. Provided peer mentorship, assisted in debugging complex deep learning pipelines, co-designed experiments, and contributed to manuscript preparation for high-impact journal and conference submissions."
+  }
+]

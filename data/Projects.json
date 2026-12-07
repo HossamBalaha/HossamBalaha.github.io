@@ -1,0 +1,694 @@
+[
+  {
+    "Title": "Praxam",
+    "TitleHasHeaderClass": false,
+    "IconVariant": "utility",
+    "Icon": "bi bi-code-square",
+    "Badge": {
+      "Icon": "bi bi-window-desktop",
+      "Text": "Polyglot IDE"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/Praxam"
+      },
+      {
+        "AriaLabel": "Open the live web demo",
+        "Icon": "bi bi-globe2",
+        "Label": "Live Demo",
+        "Url": "https://hossambalaha.github.io/Praxam/"
+      },
+      {
+        "AriaLabel": "View documentation on ReadTheDocs",
+        "Icon": "bi bi-file-text",
+        "Label": "Docs",
+        "Url": "https://praxam.readthedocs.io/en/latest/"
+      }
+    ],
+    "Description": "A local-first, browser- and desktop-based polyglot IDE with no database, no account, and no cloud — the workspace is a plain folder on disk. It offers deep Python support with 29+ additional runnable languages, SSE-streamed execution with live output and interactive stdin, matplotlib figure capture, a time-travel debugger with a Tutor view and memory-model diagrams, Pyright-powered language intelligence, AI integration (Ollama, LM Studio, and OpenAI-compatible endpoints) with ghost-text completion and agent mode, shared collaborative sessions with voice channels, SQLite/DuckDB workbenches, an integrated Git suite, PWA installation, and Electron desktop builds. Licensed under CC BY-NC 4.0."
+  },
+  {
+    "Title": "AnatoLab",
+    "TitleHasHeaderClass": false,
+    "IconVariant": "utility",
+    "Icon": "bi bi-mortarboard",
+    "Badge": {
+      "Icon": "bi bi-easel",
+      "Text": "Educational Platform"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/AnatoLab"
+      },
+      {
+        "AriaLabel": "Open the live web demo",
+        "Icon": "bi bi-globe2",
+        "Label": "Live Demo",
+        "Url": "https://hossambalaha.github.io/AnatoLab/"
+      },
+      {
+        "AriaLabel": "View documentation on ReadTheDocs",
+        "Icon": "bi bi-file-text",
+        "Label": "Docs",
+        "Url": "https://anatolab.readthedocs.io/en/latest/"
+      }
+    ],
+    "Description": "A free, open-source anatomy and physiology study environment that runs entirely in the browser or as a desktop app with local storage only. It includes a 3D atlas with 230 real-mesh anatomical parts (male, female, and combined body models), 707 textbook-depth structure cards, five quiz modes with a 5,341-question MCQ bank, SM-2 spaced-repetition flashcards, histology slide rounds and timed mock exams with Anki export, 81 interactive physiology labs, live multi-device classroom rooms, a DICOM viewer, WebXR support, offline packs, dyslexia-friendly and colour-blind-safe palettes, and a 14-language interface. Licensed under MIT (code) and CC BY-SA 4.0 (content)."
+  },
+  {
+    "Title": "HMB Helpers Package (HMB-Helpers-Package)",
+    "TitleHasHeaderClass": false,
+    "IconVariant": "utility",
+    "Icon": "bi bi-box-seam",
+    "Badge": {
+      "Icon": "bi bi-python",
+      "Text": "Python Package"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/HMB-Helpers-Package"
+      },
+      {
+        "AriaLabel": "View package on PyPI",
+        "Icon": "bi bi-book",
+        "Label": "PyPI (hmb-helpers)",
+        "Url": "https://pypi.org/project/hmb-helpers/"
+      },
+      {
+        "AriaLabel": "View record on Zenodo",
+        "Icon": "bi bi-archive",
+        "Label": "Zenodo",
+        "Url": "https://doi.org/10.5281/zenodo.19860289"
+      },
+      {
+        "AriaLabel": "View documentation on ReadTheDocs",
+        "Icon": "bi bi-file-text",
+        "Label": "Docs",
+        "Url": "https://hmb-helpers-package.readthedocs.io/en/latest/"
+      }
+    ],
+    "Description": "The HMB Helpers Package offers well-tested utility modules to accelerate research in computer vision, deep learning, and text analytics. Supporting PyTorch, TensorFlow, and beyond, it simplifies image processing, segmentation, and text/PDF workflows; reducing boilerplate and promoting reproducibility. Available on <a href=\"https://pypi.org/project/hmb-helpers/\" rel=\"noopener noreferrer\" target=\"_blank\">PyPI (hmb-helpers)</a>. Licensed under MIT License."
+  },
+  {
+    "Title": "Medical AI Datasets Repository",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "dataset",
+    "Icon": "bi bi-database-fill-gear",
+    "Badge": {
+      "Icon": "bi bi-collection",
+      "Text": "Curated Dataset Collection"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence"
+      }
+    ]
+  },
+  {
+    "Title": "Advanced Vision Architecture Classification and Analysis Pipeline",
+    "TitleHasHeaderClass": false,
+    "IconVariant": "utility",
+    "Icon": "bi bi-cpu",
+    "Badge": {
+      "Icon": "bi bi-python",
+      "Text": "Python / PyTorch"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/Advanced-Vision-Architecture-Classification-and-Analysis-Pipeline"
+      }
+    ],
+    "Description": "A comprehensive, production-grade PyTorch pipeline for advanced vision architecture image classification and analysis, supporting 30+ architectures (standard ViT, Swin V1/V2, DeiT, EVA02, MaxViT, BEiT, FastViT, ConvNeXt, EfficientNetV2, KANs, Neural ODEs, Spiking Neural Networks, Hypernetworks, LiquidSSM-ViT, and a hybrid classical-quantum QuantumResNet). It features advanced optimizers (Lion, Prodigy, Schedule-Free AdamW, Sophia), histopathology-specific augmentations, mixed precision, EMA, MixUp/CutMix, an integrated Explainable AI suite (Grad-CAM, RISE, Integrated Gradients, Score-CAM, and more), a 16+ phase analysis framework covering calibration, robustness, latent-space embeddings, uncertainty decomposition, dataset cartography, and selective prediction, statistical validation across multiple seeds (t-tests, McNemar, bootstrap CIs), and YAML-driven configuration. Licensed under a custom Academic and Non-Commercial License."
+  },
+  {
+    "Title": "HMB WinMenu Suite (HMB-WinMenu-Suite)",
+    "TitleHasHeaderClass": false,
+    "IconVariant": "utility",
+    "Icon": "bi bi-window",
+    "Badge": {
+      "Icon": "bi bi-windows",
+      "Text": "Windows Utility"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/HMB-WinMenu-Suite"
+      }
+    ],
+    "Description": "A curated collection of lightweight, high-efficiency utilities designed to enhance daily workflow by integrating smart automation directly into the Windows right-click context menu. It delivers instant access to file management, text formatting, encoding, and media tools directly from Windows Explorer without requiring third-party background applications or dependencies. Licensed under the MIT License."
+  },
+  {
+    "Title": "HViT Medical (HViT-Medical)",
+    "TitleHasHeaderClass": false,
+    "IconVariant": "research",
+    "Icon": "bi bi-heart-pulse",
+    "Badge": {
+      "Icon": "bi bi-python",
+      "Text": "Python / PyTorch"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/HViT-Medical"
+      },
+      {
+        "AriaLabel": "View published article on MDPI",
+        "Icon": "bi bi-journal-text",
+        "Label": "Journal Article",
+        "Url": "https://doi.org/10.3390/info17100973"
+      }
+    ],
+    "Description": "The official PyTorch implementation of \"Q-Conditioning and Q-Gating: Metadata-Driven Attention Mechanisms for Medical Vision Transformers\". It provides a hybrid attention framework for integrating clinical metadata into ViTs, complete with training, evaluation, robustness, and interpretability pipelines across multiple medical imaging benchmarks. Published in <em>Information</em> (MDPI). Licensed under the MIT License."
+  },
+  {
+    "Title": "Pixel-Arcade",
+    "TitleHasHeaderClass": false,
+    "IconVariant": "utility",
+    "Icon": "bi bi-joystick",
+    "Badge": {
+      "Icon": "bi bi-joystick",
+      "Text": "Browser Games"
+    },
+    "Links": [
+      {
+        "AriaLabel": "Play Pixel-Arcade in your browser",
+        "Icon": "bi bi-play-circle",
+        "Label": "Play",
+        "Url": "https://hossambalaha.github.io/Pixel-Arcade/"
+      },
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/Pixel-Arcade"
+      }
+    ],
+    "Description": "300 classic browser games in one place — word puzzles, logic, arcade, strategy, and quiz titles: Wordle, Quordle, Octordle, Nerdle, Worldle, Crosswordle, Movie Emoji, Tone Memory, Word Ladder, Word Chain, 2048, Snake, Sudoku, Memory Match, Minesweeper, Hangman, Connect Four, Battleship, and 285 more. No installs, no login, no backend — many themes, advanced filters, stats, achievements, and a daily challenge. Built with pure HTML, CSS &amp; JavaScript: no build step, no dependencies — just push to GitHub Pages and play."
+  },
+  {
+    "Title": "SkillStack",
+    "TitleHasHeaderClass": false,
+    "IconVariant": "utility",
+    "Icon": "bi bi-layers",
+    "Badge": {
+      "Icon": "bi bi-collection",
+      "Text": "Skill Library"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/SkillStack"
+      }
+    ],
+    "Description": "A composable skill library with a maestro orchestrator that routes any task to the correct skill: 237 skills organized into 14 independent theme folders, each described by a SKILL.md the agent loads on demand. The maestro classifies incoming tasks and routes by folder name, so themes are drop-in modules — drop, swap, or rename any of them and the rest of the stack keeps working. Every skill ships a concrete workflow (When To Use → Workflow → Inputs → Outputs → Key Rules → Examples → References), written from scratch in the author's own words based on publicly documented best practices. Domain-agnostic by design."
+  },
+  {
+    "Title": "Requirements.txt Version Updater",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "utility",
+    "Icon": "bi bi-arrow-repeat",
+    "Badge": {
+      "Icon": "bi bi-tools",
+      "Text": "Version Management"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/Python-Requirements-Updater"
+      }
+    ]
+  },
+  {
+    "Title": "BE 645: Artificial Intelligence and Radiomics",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "course",
+    "Icon": "bi bi-mortarboard",
+    "Badge": {
+      "Icon": "bi bi-journal-bookmark",
+      "Text": "Course Project"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/BE-645-Artificial-Intelligence-and-Radiomics"
+      }
+    ]
+  },
+  {
+    "Title": "BE 544: Artificial Intelligence Techniques in Digital Histopathology",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "course",
+    "Icon": "bi bi-mortarboard",
+    "Badge": {
+      "Icon": "bi bi-journal-bookmark",
+      "Text": "Course Project"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/BE-544-Artificial-Intelligence-Techniques-in-Digital-Histopathology"
+      }
+    ]
+  },
+  {
+    "Title": "BE 500: Differential Equations for Bioengineers",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "course",
+    "Icon": "bi bi-mortarboard",
+    "Badge": {
+      "Icon": "bi bi-journal-bookmark",
+      "Text": "Course Resource"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/BE-500-Introduction-to-Differential-Equations-for-Bioengineers"
+      }
+    ]
+  },
+  {
+    "Title": "H2LFR: A Hybrid Two-Layered Feature Ranking Approach for Enhanced Data Analysis",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "research",
+    "Icon": "bi bi-file-earmark-code",
+    "Badge": {
+      "Icon": "bi bi-journal-text",
+      "Text": "Research Paper"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Code",
+        "Url": "https://github.com/HossamBalaha/H2LFR-A-Hybrid-Two-Layered-Feature-Ranking-Approach-for-Enhanced-Data-Analysis"
+      }
+    ]
+  },
+  {
+    "Title": "Audio-Captioned Automated Transcription & Video Generation Suite",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "app",
+    "Icon": "bi bi-window-stack",
+    "Badge": {
+      "Icon": "bi bi-code-slash",
+      "Text": "Flask API Suite"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/Audio-Captioned-Automated-Transcription-Video-Generation-Suite"
+      }
+    ]
+  },
+  {
+    "Title": "Cervical Vertebral Maturation (CVM) Assessment using an Innovative AI-Based Imaging Analysis System",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "research",
+    "Icon": "bi bi-file-earmark-code",
+    "Badge": {
+      "Icon": "bi bi-journal-text",
+      "Text": "Research Paper"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Code",
+        "Url": "https://github.com/HossamBalaha/CVM-using-an-Innovative-AI-Based-Imaging-Analysis-System"
+      }
+    ]
+  },
+  {
+    "Title": "HMBO Metaheuristic Algorithm",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "under-review",
+    "Icon": "bi bi-hourglass-split",
+    "Badge": {
+      "Icon": "bi bi-clock-history",
+      "Text": "Under Review"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/HMBO-Metaheuristic-Algorithm"
+      }
+    ]
+  },
+  {
+    "Title": "FWHM Calculation and Visualization Tool",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "utility",
+    "Icon": "bi bi-graph-up",
+    "Badge": {
+      "Icon": "bi bi-calculator",
+      "Text": "Python Utility"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/FWHM-Calculation-and-Visualization-Tool"
+      }
+    ]
+  },
+  {
+    "Title": "Comprehensive Machine Learning Pipeline for Encrypted Traffic Classification With Bayesian Optimization and Explainability",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "research",
+    "Icon": "bi bi-file-earmark-code",
+    "Badge": {
+      "Icon": "bi bi-journal-text",
+      "Text": "Research Paper"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/ML-Pipeline-for-Encrypted-Traffic-Classification-with-Bayesian-Optimization-and-Explainability"
+      }
+    ]
+  },
+  {
+    "Title": "Attention-Based and Contrastive Deep Learning Models for Real-Time Anomaly Detection in Edge-IIoT Networks",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "research",
+    "Icon": "bi bi-file-earmark-code",
+    "Badge": {
+      "Icon": "bi bi-journal-text",
+      "Text": "Research Paper"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/Attention-Contrastive-Edge-IIoT"
+      }
+    ]
+  },
+  {
+    "Title": "PIC2D2L: Precision and Interpretability in Colorectal Cancer Diagnosis with Deep Learning",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "research",
+    "Icon": "bi bi-file-earmark-code",
+    "Badge": {
+      "Icon": "bi bi-journal-text",
+      "Text": "Research Paper"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/PIC2D2L-Precision-and-Interpretability-in-Colorectal-Cancer-Diagnosis-with-Deep-Learning"
+      }
+    ]
+  },
+  {
+    "Title": "Empowering Cognitive Disabilities in Transit: An Explainable, Emotion-Aware ITS Framework",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "research",
+    "Icon": "bi bi-file-earmark-code",
+    "Badge": {
+      "Icon": "bi bi-journal-text",
+      "Text": "Research Paper"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/Empowering-Cognitive-Disabilities-in-Transit"
+      }
+    ]
+  },
+  {
+    "Title": "Hybrid COVID-19 Segmentation and Recognition Framework (HMB-HCF) using Deep Learning and Genetic Algorithms",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "research",
+    "Icon": "bi bi-file-earmark-code",
+    "Badge": {
+      "Icon": "bi bi-journal-text",
+      "Text": "Research Paper"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/Hybrid-COVID-19-Segmentation-and-Recognition-Framework-HMB-HCF"
+      }
+    ]
+  },
+  {
+    "Title": "Towards Human Action Recognition based on Transfer Learning Approach",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "research",
+    "Icon": "bi bi-file-earmark-code",
+    "Badge": {
+      "Icon": "bi bi-journal-text",
+      "Text": "Research Paper"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/Towards-Human-Action-Recognition-based-on-Transfer-Learning-Approach"
+      }
+    ]
+  },
+  {
+    "Title": "An Optimized Transfer Learning-based Approach for Automatic Detection of COVID-19 from Chest X-ray Images",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "research",
+    "Icon": "bi bi-file-earmark-code",
+    "Badge": {
+      "Icon": "bi bi-journal-text",
+      "Text": "Research Paper"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/An-Optimized-TL-based-Approach-for-Auto.-Detection-of-COVID-19-from-Chest-X-ray-Images"
+      }
+    ]
+  },
+  {
+    "Title": "BE 544: AI Techniques in Pathology (Final Course Project, Fall 2022)",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "course",
+    "Icon": "bi bi-mortarboard",
+    "Badge": {
+      "Icon": "bi bi-journal-bookmark",
+      "Text": "Course Project"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/BE544-Final-Course-Project-Fall-2022"
+      }
+    ]
+  },
+  {
+    "Title": "BE 544: Weakly Supervised Nuclei Segmentation Project",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "course",
+    "Icon": "bi bi-mortarboard",
+    "Badge": {
+      "Icon": "bi bi-journal-bookmark",
+      "Text": "Course Project"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/BE-544-Weakly-Supervised-Nuclei-Segmentation-Project"
+      }
+    ]
+  },
+  {
+    "Title": "CNN Hyperparameters Optimization using Metaheuristic Optimizers",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "tool",
+    "Icon": "bi bi-sliders",
+    "Badge": {
+      "Icon": "bi bi-gear",
+      "Text": "Methodology"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/CNN-Hyperparameters-Optimization-using-Metaheuristic-Optimizers"
+      }
+    ]
+  },
+  {
+    "Title": "HMBD Dataset v1",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "dataset",
+    "Icon": "bi bi-database",
+    "Badge": {
+      "Icon": "bi bi-collection",
+      "Text": "Public Dataset"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/HMBD-v1"
+      }
+    ]
+  },
+  {
+    "Title": "Deep Learning Classification System using PHP and Keras",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "app",
+    "Icon": "bi bi-window",
+    "Badge": {
+      "Icon": "bi bi-code-slash",
+      "Text": "Application"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/Deep-Learning-Classification-System-using-PHP-and-Keras"
+      }
+    ]
+  },
+  {
+    "Title": "IoT Management System using Raspberry Pi and PHP",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "app",
+    "Icon": "bi bi-window",
+    "Badge": {
+      "Icon": "bi bi-code-slash",
+      "Text": "Application"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/IoT-Management-System-using-Pi-and-PHP"
+      }
+    ]
+  },
+  {
+    "Title": "Biomix Web Application",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "app",
+    "Icon": "bi bi-window",
+    "Badge": {
+      "Icon": "bi bi-code-slash",
+      "Text": "Web Application"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/Biomix-Web"
+      }
+    ]
+  },
+  {
+    "Title": "An Empirical Quantitative Framework for Ambient Medical Monitoring Units for Elderly Cardiac Patients",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "research",
+    "Icon": "bi bi-file-earmark-code",
+    "Badge": {
+      "Icon": "bi bi-journal-text",
+      "Text": "Research Paper"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/An-Empirical-Quantitative-Framework-for-Ambient-Medical-Monitoring-Units-for-Elderly-Cardiac-Patient"
+      }
+    ]
+  },
+  {
+    "Title": "An Optimized Deep Learning Approach for Suicide Detection through Arabic Tweets",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "research",
+    "Icon": "bi bi-file-earmark-code",
+    "Badge": {
+      "Icon": "bi bi-journal-text",
+      "Text": "Research Paper"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/An-Optimized-Deep-Learning-Approach-for-Suicide-Detection-through-Arabic-Tweets"
+      }
+    ]
+  },
+  {
+    "Title": "Classification of Breast Cancer using a Manta-Ray Foraging Optimized Transfer Learning Framework",
+    "TitleHasHeaderClass": true,
+    "IconVariant": "research",
+    "Icon": "bi bi-file-earmark-code",
+    "Badge": {
+      "Icon": "bi bi-journal-text",
+      "Text": "Research Paper"
+    },
+    "Links": [
+      {
+        "AriaLabel": "View repository on GitHub",
+        "Icon": "bi bi-github",
+        "Label": "Repository",
+        "Url": "https://github.com/HossamBalaha/Classification-of-breast-cancer-using-a-Manta-ray-foraging-optimized-transfer-learning-Framework"
+      }
+    ]
+  }
+]

@@ -1,0 +1,160 @@
+{
+  "Author": "Hossam Magdy Balaha",
+  "Description": "The latest publications, conference papers, and book chapters of Hossam Magdy Balaha.",
+  "HomePage": "https://hossambalaha.github.io/modern/#/publications",
+  "Items": [
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "Bioengineering (MDPI)",
+      "Link": "https://doi.org/10.3390/bioengineering13121437",
+      "Title": "A Digital Twin Framework for HER2 Amplification Assessment in Breast Cancer: AI-Driven Spatial Modelling with Hypothesis-Generating Clinical Analytics"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "Cancers (MDPI)",
+      "Link": "https://doi.org/10.3390/cancers18213522",
+      "Title": "Artificial Intelligence for Colorectal Cancer Diagnosis: A Comprehensive Survey of Modalities, Frameworks, and Clinical Tasks"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "Batteries (MDPI)",
+      "Link": "https://doi.org/10.3390/batteries12110451",
+      "Title": "Metaheuristic Optimization and Artificial Intelligence for Lithium-Ion Battery Modelling, Parameter Identification, and State Estimation: A Critical Review"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "Scientific Reports (Nature)",
+      "Link": "https://doi.org/10.1038/s41598-026-70891-x",
+      "Title": "Attention-based and contrastive deep learning models for real-time anomaly detection in Edge-IIoT networks"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "Information (MDPI)",
+      "Link": "https://doi.org/10.3390/info17100973",
+      "Title": "Q-Conditioning and Q-Gating: Metadata-Driven Attention Mechanisms for Medical Vision Transformers"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "Scientific Reports (Nature)",
+      "Link": "https://doi.org/10.1038/s41598-026-65730-y",
+      "Title": "Calibrated adaptive framework for trustworthy human and artificial intelligence decision systems"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "Technology in Cancer Research & Treatment (SAGE)",
+      "Link": "https://doi.org/10.1177/15330338261465522",
+      "Title": "Bridging Global Attention and Local Hierarchies: A Robust Hybrid Ensemble Framework With Multi-Perspective Explainability for Automated HER2-IHC Scoring"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "IEEE Access (IEEE)",
+      "Link": "https://doi.org/10.1109/ACCESS.2026.3716371",
+      "Title": "Comprehensive Machine Learning Pipeline for Encrypted Traffic Classification With Bayesian Optimization and Explainability"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "Journal of Thermal Analysis and Calorimetry (Springer)",
+      "Link": "https://doi.org/10.1007/s10973-026-15551-y",
+      "Title": "Thermal and mechanical performance of rammed earth incorporating construction and demolition waste under real climatic conditions"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "Pattern Recognition Letters (Elsevier)",
+      "Link": "https://doi.org/10.1016/j.patrec.2026.05.019",
+      "Title": "A cascading approach with cross attention for age-related macular degeneration diagnosis and explainability"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "Scientific Reports (Nature)",
+      "Link": "https://doi.org/10.1038/s41598-026-46569-9",
+      "Title": "Advanced computer-aided diagnosis for age-related macular degeneration: integrating segmentation and feature extraction for precise diagnosis"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "Cancers (MDPI)",
+      "Link": "https://doi.org/10.3390/cancers18081305",
+      "Title": "AI-Driven Breast Cancer Diagnosis: A Systematic Review of Imaging Modalities, Deep Learning, and Explainability"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "Journal of Imaging Informatics in Medicine (Springer)",
+      "Link": "https://doi.org/10.1007/s10278-026-01898-z",
+      "Title": "Multiclass Classification of Renal Tumor Subtypes: Addressing Diagnostic Challenges Using a Texture-Informed Deep Hybrid CNN-Transformer"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "Bioengineering (MDPI)",
+      "Link": "https://doi.org/10.3390/bioengineering13040450",
+      "Title": "Interpretable Machine Learning-Based Concentric Regional Analysis of OCTA Images for Enhanced Diabetic Retinopathy Detection"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "Diagnostics (MDPI)",
+      "Link": "https://doi.org/10.3390/diagnostics16091369",
+      "Title": "3D Adversarial Segmentation of Kidney-Transplant Across Multiple MRI Sequences Using Probabilistic and Anatomical Priors"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "Diagnostics (MDPI)",
+      "Link": "https://doi.org/10.3390/diagnostics16050764",
+      "Title": "From Hematoxylin and Eosin to Masson's Trichrome: A Comprehensive Framework for Virtual Stain Transformation in Chronic Liver Disease Diagnosis"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "Scientific Reports (Nature)",
+      "Link": "https://doi.org/10.1038/s41598-026-35449-x",
+      "Title": "Detection of disturbances and cyber-attacks in smart grids using explainable machine learning"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "Scientific Reports (Nature)",
+      "Link": "https://doi.org/10.1038/s41598-026-36424-2",
+      "Title": "Integrating machine learning and explainable AI for employee attrition prediction in HR analytics"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "Multimedia Tools and Applications (Springer)",
+      "Link": "https://doi.org/10.1007/s11042-026-21382-8",
+      "Title": "A hybrid YOLOv8-EigenCAM model for accurate and interpretable plant disease classification"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "Scientific Reports (Nature)",
+      "Link": "https://doi.org/10.1038/s41598-025-31444-w",
+      "Title": "A hierarchical deep learning framework with doubly regularized loss for robust malware detection and family categorization"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "Vol. 10 No. 1: Proceedings of the 2026 AAAI Fall Symposium Series / Agentic and Trustworthy AI for Health and the Global AI-Ready Nursing Workforce (AT-AI4H-NW 2026)",
+      "Link": "https://doi.org/10.1609/aaaiss.v10i1.43541",
+      "Title": "A Trustworthy and Clinically Interpretable Framework for Invasive Ductal Carcinoma Grading: Mitigating Automation Bias via Robust Optimization and Faithful XAI"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "2026 IEEE International Conference on Image Processing (ICIP)",
+      "Link": "https://doi.org/10.1109/ICIP61757.2026.11630135",
+      "Title": "Multiclass Subtyping of Renal Tumors from Whole-Slide Images Using a Hybrid CNN-Transformer with Optimized Texture Features"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "2026 IEEE International Conference on Image Processing (ICIP)",
+      "Link": "https://doi.org/10.1109/ICIP61757.2026.11630321",
+      "Title": "Patch-Level Cross-Modal Learning for Multimodal Estrogen Receptor Status Classification in Breast Cancer Histopathology"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "2026 IEEE International Conference on Image Processing (ICIP)",
+      "Link": "https://doi.org/10.1109/ICIP61757.2026.11629891",
+      "Title": "Texture-Aware Vision Transformers for Robust Diagnosis of Dehiscence and Fenestration in 2D CBCT Cross-Sections"
+    },
+    {
+      "Date": "2026-12-31T00:00:00.000Z",
+      "Description": "2026 International Conference on Pattern Recognition (ICPR)",
+      "Link": "https://doi.org/10.1007/978-3-032-31930-2_11",
+      "Title": "Bidirectional Cross-Modal Attention Gating for Multimodal Estrogen Receptor Status Classification in Breast Cancer"
+    }
+  ],
+  "Title": "Hossam Magdy Balaha — Publications Feed",
+  "Updated": "2026-12-07T04:15:43.993Z",
+  "Version": "https://jsonfeed.org/version/1.1"
+}

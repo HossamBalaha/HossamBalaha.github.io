@@ -1,0 +1,152 @@
+[
+  {
+    "Category": "Programming Languages",
+    "Icon": "code",
+    "Items": [
+      "Python",
+      "JavaScript / ECMAScript 6+",
+      "C#",
+      "Java",
+      "C / C++",
+      "PHP",
+      "SQL",
+      "R",
+      "MATLAB",
+      "Bash / Shell Scripting",
+      "Visual Basic",
+      "Arduino / MicroC",
+      "VHDL / Verilog",
+      "Processing"
+    ]
+  },
+  {
+    "Category": "AI & Machine Learning",
+    "Icon": "brain",
+    "Items": [
+      "PyTorch",
+      "TensorFlow / Keras",
+      "Computer Vision (CNNs, Vision Transformers)",
+      "Explainable AI (XAI)",
+      "Transfer Learning & Fine-Tuning",
+      "Medical Image Classification & Grading",
+      "Digital Twin & Spatial Modelling",
+      "Statistical Inference & Hypothesis Testing",
+      "Experiment Design",
+      "Reinforcement Learning"
+    ]
+  },
+  {
+    "Category": "Data Science & Visualization",
+    "Icon": "chart",
+    "Items": [
+      "NumPy",
+      "Pandas",
+      "SciPy",
+      "Matplotlib",
+      "Jupyter / Google Colab",
+      "Recharts",
+      "Microsoft Excel",
+      "Statistical Analysis"
+    ]
+  },
+  {
+    "Category": "Medical Imaging & Bioinformatics",
+    "Icon": "microscope",
+    "Items": [
+      "Whole-Slide Imaging (WSI)",
+      "Digital Pathology Workflows",
+      "Histopathology Image Analysis",
+      "Virtual Stain Transformation (H&E, Masson's Trichrome)",
+      "HER2 Scoring & Biomarker Analysis",
+      "Breast Cancer Histopathology",
+      "Liver Fibrosis Assessment",
+      "Genomic Data Science"
+    ]
+  },
+  {
+    "Category": "Web Frontend",
+    "Icon": "palette",
+    "Items": [
+      "React 18 (Hooks, Context, Suspense)",
+      "React Router",
+      "Vite & npm",
+      "HTML5",
+      "CSS3",
+      "SASS",
+      "Bootstrap",
+      "jQuery",
+      "Vue.js",
+      "Angular",
+      "Progressive Web Apps (PWA)",
+      "Accessibility (WCAG, ARIA)",
+      "SEO & Structured Data (JSON-LD)"
+    ]
+  },
+  {
+    "Category": "Web Backend & Databases",
+    "Icon": "server",
+    "Items": [
+      "PHP",
+      "Laravel",
+      "WordPress",
+      "Node.js",
+      "RESTful API Design",
+      "MySQL",
+      "PostgreSQL",
+      "SQLite",
+      "ORM / Database Abstraction",
+      "OAuth / Authentication",
+      "AJAX / API Integration",
+      "JSON Data Modelling"
+    ]
+  },
+  {
+    "Category": "Mobile Development",
+    "Icon": "mobile",
+    "Items": [
+      "React Native",
+      "Ionic (Cross-platform)",
+      "Android (Native)"
+    ]
+  },
+  {
+    "Category": "Research & Academic Tools",
+    "Icon": "book",
+    "Items": [
+      "LaTeX / Overleaf",
+      "BibTeX / Citation Management",
+      "Sphinx Documentation",
+      "ReadTheDocs",
+      "Google Scholar Profile Management",
+      "ORCID",
+      "Peer Review (Springer Nature, Elsevier, MDPI, Frontiers)",
+      "Editorial Boards (Discover Oncology, Mansoura Engineering Journal)",
+      "OpenAlex / Crossref / Semantic Scholar APIs",
+      "Altmetric / Research Impact Metrics"
+    ]
+  },
+  {
+    "Category": "DevOps, Tools & Practices",
+    "Icon": "gear",
+    "Items": [
+      "Git / GitHub",
+      "GitHub Actions (CI/CD)",
+      "GitHub Pages Deployment",
+      "Service Workers / Offline Caching",
+      "Unit Testing / Code Review",
+      "Linting & Quality Gates (ESLint)",
+      "Wireframing / Balsamiq",
+      "Web Performance Optimization"
+    ]
+  },
+  {
+    "Category": "Teaching & Mentoring",
+    "Icon": "teacher",
+    "Items": [
+      "Graduate Teaching Assistant",
+      "Course & Lab Development",
+      "Student Mentoring & Supervision",
+      "Technical Writing & Textbook Authoring"
+    ]
+  }
+]

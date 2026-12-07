@@ -1,0 +1,190 @@
+[
+  {
+    "Title": "Arabuino",
+    "Time": "منصة تعليمية عربية متخصصة في تقديم خدمات متنوعة في مجال برمجة الأردوينو خاصة وبقية البرمجيات مفتوحة المصدر.",
+    "Details": [
+      "منصة تعليمية عربية متخصصة في تقديم خدمات متنوعة في مجال برمجة الأردوينو خاصة وبقية البرمجيات مفتوحة المصدر."
+    ],
+    "Links": [
+      {
+        "Label": "Open",
+        "Url": "https://www.arabuino.com"
+      }
+    ]
+  },
+  {
+    "Title": "Invigilators Distribution for Faculty of Engineering",
+    "Time": "Mansoura University - Faculty of Engineering",
+    "Details": [
+      "Mansoura University - Faculty of Engineering"
+    ]
+  },
+  {
+    "Title": "Capsule System - A modern vision for generating reports",
+    "Time": "Mansoura University - Faculty of Engineering",
+    "Details": [
+      "Mansoura University - Faculty of Engineering"
+    ]
+  },
+  {
+    "Title": "Timetable Generator for the CSE Department",
+    "Time": "Mansoura University - Faculty of Engineering",
+    "Details": [
+      "Mansoura University - Faculty of Engineering"
+    ]
+  },
+  {
+    "Title": "المؤسسة الاهلية لمطوفي حجاج تركيا و مسلمي أوروبا و أمريكا و أستراليا",
+    "Time": "Complete Multiple AIO Systems",
+    "Details": [
+      "Complete Multiple AIO Systems"
+    ],
+    "Links": [
+      {
+        "Label": "Open",
+        "Url": "http://teaait.teaa.com.sa/"
+      }
+    ]
+  },
+  {
+    "Title": "نظام المساهمين",
+    "Time": "Mobile Application using React Native",
+    "Details": [
+      "Mobile Application using React Native"
+    ],
+    "Links": [
+      {
+        "Label": "Open",
+        "Url": "https://play.google.com/store/apps/details?id=com.almosahemgateapp"
+      }
+    ]
+  },
+  {
+    "Title": "Asnaf for Building",
+    "Time": "System UI and backend improvements (Completed)",
+    "Details": [
+      "System UI and backend improvements (Completed)"
+    ]
+  },
+  {
+    "Title": "Panorama Al-Qasim",
+    "Time": "Updated the UI, content, and solved the backend bugs. Applied SEO on the website. (Completed)",
+    "Details": [
+      "Updated the UI, content, and solved the backend bugs. Applied SEO on the website. (Completed)"
+    ],
+    "Links": [
+      {
+        "Label": "Open",
+        "Url": "http://panorama-q.com/"
+      }
+    ]
+  },
+  {
+    "Title": "E-Commerce Recommendation System (Lambda)",
+    "Time": "You can request the credentials for the control panel testing. (Completed)",
+    "Details": [
+      "You can request the credentials for the control panel testing. (Completed)"
+    ],
+    "Links": [
+      {
+        "Label": "Open",
+        "Url": "https://lambda-hmb.000webhostapp.com/"
+      }
+    ]
+  },
+  {
+    "Title": "Diwan (Archiving Management System)",
+    "Time": "Designing the database schema and building the backend of the website using the provided UI theme/template. (Completed)",
+    "Details": [
+      "Designing the database schema and building the backend of the website using the provided UI theme/template. (Completed)"
+    ]
+  },
+  {
+    "Title": "Al-Mohtrfeen",
+    "Time": "Updated the UI, content, and solved the backend bugs. Applied SEO on the website. (Completed)",
+    "Details": [
+      "Updated the UI, content, and solved the backend bugs. Applied SEO on the website. (Completed)"
+    ],
+    "Links": [
+      {
+        "Label": "Open",
+        "Url": "http://www.almohtrfeen.com/"
+      }
+    ]
+  },
+  {
+    "Title": "Al-Rowad Awazel",
+    "Time": "Applied SEO on the website. (Completed)",
+    "Details": [
+      "Applied SEO on the website. (Completed)"
+    ],
+    "Links": [
+      {
+        "Label": "Open",
+        "Url": "http://www.alrowadawazel.com/"
+      }
+    ]
+  },
+  {
+    "Title": "Eureka Masr",
+    "Time": "Updated the UI as required, and solved the required backend bugs. (Completed)",
+    "Details": [
+      "Updated the UI as required, and solved the required backend bugs. (Completed)"
+    ],
+    "Links": [
+      {
+        "Label": "Open",
+        "Url": "https://www.eurekamasr.com/language/en"
+      }
+    ]
+  },
+  {
+    "Title": "Smart Hand Sign Detection (Android) Mobile Application",
+    "Time": "(Completed)",
+    "Details": [
+      "(Completed)"
+    ]
+  },
+  {
+    "Title": "Multiplayer Chess Game based on a C/S Architecture",
+    "Time": "Built using Java Desktop Application (Completed)",
+    "Details": [
+      "Built using Java Desktop Application (Completed)"
+    ]
+  },
+  {
+    "Title": "Online Games Store Website",
+    "Time": "(Completed)",
+    "Details": [
+      "(Completed)"
+    ]
+  },
+  {
+    "Title": "Emails and Chatting Management C/S System",
+    "Time": "Built using Java Desktop Application (Completed)",
+    "Details": [
+      "Built using Java Desktop Application (Completed)"
+    ]
+  },
+  {
+    "Title": "Air2o (Android) Mobile Application",
+    "Time": "(Abandoned)",
+    "Details": [
+      "(Abandoned)"
+    ]
+  },
+  {
+    "Title": "Rwad for Shipping",
+    "Time": "Dashboard and Database (Abandoned)",
+    "Details": [
+      "Dashboard and Database (Abandoned)"
+    ]
+  },
+  {
+    "Title": "Team Spirit",
+    "Time": "Dashboard, API, and Database (Abandoned)",
+    "Details": [
+      "Dashboard, API, and Database (Abandoned)"
+    ]
+  }
+]

@@ -1,0 +1,1164 @@
+[
+  {
+    "Kind": "Published-Papers",
+    "Title": "A Digital Twin Framework for HER2 Amplification Assessment in Breast Cancer: AI-Driven Spatial Modelling with Hypothesis-Generating Clinical Analytics",
+    "Venue": "Bioengineering (MDPI)",
+    "Time": "Published: December, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.3390/bioengineering13121437",
+        "DisplayText": "https://doi.org/10.3390/bioengineering13121437"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Artificial Intelligence for Colorectal Cancer Diagnosis: A Comprehensive Survey of Modalities, Frameworks, and Clinical Tasks",
+    "Venue": "Cancers (MDPI)",
+    "Time": "Published: November, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.3390/cancers18213522",
+        "DisplayText": "https://doi.org/10.3390/cancers18213522"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Metaheuristic Optimization and Artificial Intelligence for Lithium-Ion Battery Modelling, Parameter Identification, and State Estimation: A Critical Review",
+    "Venue": "Batteries (MDPI)",
+    "Time": "Published: November, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.3390/batteries12110451",
+        "DisplayText": "https://doi.org/10.3390/batteries12110451"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Attention-based and contrastive deep learning models for real-time anomaly detection in Edge-IIoT networks",
+    "Venue": "Scientific Reports (Nature)",
+    "Time": "Published: October, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1038/s41598-026-70891-x",
+        "DisplayText": "https://doi.org/10.1038/s41598-026-70891-x"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Q-Conditioning and Q-Gating: Metadata-Driven Attention Mechanisms for Medical Vision Transformers",
+    "Venue": "Information (MDPI)",
+    "Time": "Published: October, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.3390/info17100973",
+        "DisplayText": "https://doi.org/10.3390/info17100973"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Calibrated adaptive framework for trustworthy human and artificial intelligence decision systems",
+    "Venue": "Scientific Reports (Nature)",
+    "Time": "Published: August, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1038/s41598-026-65730-y",
+        "DisplayText": "https://doi.org/10.1038/s41598-026-65730-y"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Bridging Global Attention and Local Hierarchies: A Robust Hybrid Ensemble Framework With Multi-Perspective Explainability for Automated HER2-IHC Scoring",
+    "Venue": "Technology in Cancer Research & Treatment (SAGE)",
+    "Time": "Published: July, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1177/15330338261465522",
+        "DisplayText": "https://doi.org/10.1177/15330338261465522"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Comprehensive Machine Learning Pipeline for Encrypted Traffic Classification With Bayesian Optimization and Explainability",
+    "Venue": "IEEE Access (IEEE)",
+    "Time": "Published: July, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ACCESS.2026.3716371",
+        "DisplayText": "https://doi.org/10.1109/ACCESS.2026.3716371"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Thermal and mechanical performance of rammed earth incorporating construction and demolition waste under real climatic conditions",
+    "Venue": "Journal of Thermal Analysis and Calorimetry (Springer)",
+    "Time": "Published: June, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s10973-026-15551-y",
+        "DisplayText": "https://doi.org/10.1007/s10973-026-15551-y"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "A cascading approach with cross attention for age-related macular degeneration diagnosis and explainability",
+    "Venue": "Pattern Recognition Letters (Elsevier)",
+    "Time": "Published: May, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1016/j.patrec.2026.05.019",
+        "DisplayText": "https://doi.org/10.1016/j.patrec.2026.05.019"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Advanced computer-aided diagnosis for age-related macular degeneration: integrating segmentation and feature extraction for precise diagnosis",
+    "Venue": "Scientific Reports (Nature)",
+    "Time": "Published: May, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1038/s41598-026-46569-9",
+        "DisplayText": "https://doi.org/10.1038/s41598-026-46569-9"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "AI-Driven Breast Cancer Diagnosis: A Systematic Review of Imaging Modalities, Deep Learning, and Explainability",
+    "Venue": "Cancers (MDPI)",
+    "Time": "Published: April, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.3390/cancers18081305",
+        "DisplayText": "https://doi.org/10.3390/cancers18081305"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Multiclass Classification of Renal Tumor Subtypes: Addressing Diagnostic Challenges Using a Texture-Informed Deep Hybrid CNN-Transformer",
+    "Venue": "Journal of Imaging Informatics in Medicine (Springer)",
+    "Time": "Published: April, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s10278-026-01898-z",
+        "DisplayText": "https://doi.org/10.1007/s10278-026-01898-z"
+      },
+      {
+        "Label": "DOI (Correction)",
+        "Url": "https://doi.org/10.1007/s10278-026-02016-9",
+        "DisplayText": "https://doi.org/10.1007/s10278-026-02016-9"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Interpretable Machine Learning-Based Concentric Regional Analysis of OCTA Images for Enhanced Diabetic Retinopathy Detection",
+    "Venue": "Bioengineering (MDPI)",
+    "Time": "Published: April, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.3390/bioengineering13040450",
+        "DisplayText": "https://doi.org/10.3390/bioengineering13040450"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "3D Adversarial Segmentation of Kidney-Transplant Across Multiple MRI Sequences Using Probabilistic and Anatomical Priors",
+    "Venue": "Diagnostics (MDPI)",
+    "Time": "Published: April, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.3390/diagnostics16091369",
+        "DisplayText": "https://doi.org/10.3390/diagnostics16091369"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "From Hematoxylin and Eosin to Masson's Trichrome: A Comprehensive Framework for Virtual Stain Transformation in Chronic Liver Disease Diagnosis",
+    "Venue": "Diagnostics (MDPI)",
+    "Time": "Published: March, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.3390/diagnostics16050764",
+        "DisplayText": "https://doi.org/10.3390/diagnostics16050764"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Detection of disturbances and cyber-attacks in smart grids using explainable machine learning",
+    "Venue": "Scientific Reports (Nature)",
+    "Time": "Published: February, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1038/s41598-026-35449-x",
+        "DisplayText": "https://doi.org/10.1038/s41598-026-35449-x"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Integrating machine learning and explainable AI for employee attrition prediction in HR analytics",
+    "Venue": "Scientific Reports (Nature)",
+    "Time": "Published: February, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1038/s41598-026-36424-2",
+        "DisplayText": "https://doi.org/10.1038/s41598-026-36424-2"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "A hybrid YOLOv8-EigenCAM model for accurate and interpretable plant disease classification",
+    "Venue": "Multimedia Tools and Applications (Springer)",
+    "Time": "Published: February, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s11042-026-21382-8",
+        "DisplayText": "https://doi.org/10.1007/s11042-026-21382-8"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "A hierarchical deep learning framework with doubly regularized loss for robust malware detection and family categorization",
+    "Venue": "Scientific Reports (Nature)",
+    "Time": "Published: January, 2026",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1038/s41598-025-31444-w",
+        "DisplayText": "https://doi.org/10.1038/s41598-025-31444-w"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Revolutionizing breast cancer diagnosis: A computer-aided diagnosis framework with Vision Transformers for multistage histopathology-based classification",
+    "Venue": "Engineering Applications of Artificial Intelligence (Elsevier)",
+    "Time": "Published: December, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1016/j.engappai.2025.113458",
+        "DisplayText": "https://doi.org/10.1016/j.engappai.2025.113458"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Explainable Computational Imaging for Precision Oncology: An Interpretable Deep Learning Framework for Bladder Cancer Histopathology Diagnosis",
+    "Venue": "Bioengineering (MDPI)",
+    "Time": "Published: December, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.3390/bioengineering13010004",
+        "DisplayText": "https://doi.org/10.3390/bioengineering13010004"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Embedding-driven dual-branch approach for accurate breast tumor cellularity classification",
+    "Venue": "Scientific Reports (Nature)",
+    "Time": "Published: November, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1038/s41598-025-24877-w",
+        "DisplayText": "https://doi.org/10.1038/s41598-025-24877-w"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Prompt-Driven Multimodal Segmentation with Dynamic Fusion for Adaptive and Robust Medical Imaging with Applications to Cancer Diagnosis",
+    "Venue": "Cancers (MDPI)",
+    "Time": "Published: November, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.3390/cancers17223691",
+        "DisplayText": "https://doi.org/10.3390/cancers17223691"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Deep Learning for Pathology: YOLOv8 with EigenCAM for Reliable Colorectal Cancer Diagnostics",
+    "Venue": "Bioengineering (MDPI)",
+    "Time": "Published: November, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.3390/bioengineering12111203",
+        "DisplayText": "https://doi.org/10.3390/bioengineering12111203"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Empowering cognitive disabilities in transit: an explainable, emotion-aware ITS framework",
+    "Venue": "PeerJ Computer Science (PeerJ)",
+    "Time": "Published: November, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.7717/peerj-cs.3301",
+        "DisplayText": "https://doi.org/10.7717/peerj-cs.3301"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "AI-driven prognostics in pediatric bone marrow transplantation: a CAD approach with Bayesian and PSO optimization",
+    "Venue": "BMC Medical Informatics and Decision-Making (Springer)",
+    "Time": "Published: October, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1186/s12911-025-03133-1",
+        "DisplayText": "https://doi.org/10.1186/s12911-025-03133-1"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "LDD-VTS: an AI-based framework for lung disease diagnosis using vision transformers and SHAP",
+    "Venue": "Health Information Science and Systems (Springer)",
+    "Time": "Published: July, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s13755-025-00363-5",
+        "DisplayText": "https://doi.org/10.1007/s13755-025-00363-5"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Adaptive Traffic Light Management for Mobility and Accessibility in Smart Cities",
+    "Venue": "Sustainability (MDPI)",
+    "Time": "Published: July, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.3390/su17146462",
+        "DisplayText": "https://doi.org/10.3390/su17146462"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "XV-AMD: An Explainable Vision Transformer Detection Framework for Age-Related Macular Degeneration Using Fundus Imaging",
+    "Venue": "IEEE Access (IEEE)",
+    "Time": "Published: June, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ACCESS.2025.3583555",
+        "DisplayText": "https://doi.org/10.1109/ACCESS.2025.3583555"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "A Dual-Feature Framework for Enhanced Diagnosis of Myeloproliferative Neoplasm Subtypes Using Artificial Intelligence",
+    "Venue": "Bioengineering (MDPI)",
+    "Time": "Published: June, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.3390/bioengineering12060623",
+        "DisplayText": "https://doi.org/10.3390/bioengineering12060623"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "H2LFR: a hybrid two-layered feature ranking approach for enhanced data analysis",
+    "Venue": "Knowledge and Information Systems (Springer)",
+    "Time": "Published: May, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s10115-025-02463-w",
+        "DisplayText": "https://doi.org/10.1007/s10115-025-02463-w"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "ESARSA-MRFO-FS: Optimizing Manta-ray Foraging Optimizer using Expected-SARSA reinforcement learning for features selection",
+    "Venue": "Knowledge-Based Systems (Elsevier)",
+    "Time": "Published: May, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1016/j.knosys.2025.113695",
+        "DisplayText": "https://doi.org/10.1016/j.knosys.2025.113695"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Enhancing Breast Cancer Diagnosis With Multi-Resolution Vision Transformers and Robust Decision-Making",
+    "Venue": "IEEE Access (IEEE)",
+    "Time": "Published: May, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ACCESS.2025.3570840",
+        "DisplayText": "https://doi.org/10.1109/ACCESS.2025.3570840"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "H-UDMIR: A Hybrid Unsupervised Deep Learning Framework for Deformable Medical Image Registration",
+    "Venue": "IEEE Access (IEEE)",
+    "Time": "Published: April, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ACCESS.2025.3562092",
+        "DisplayText": "https://doi.org/10.1109/ACCESS.2025.3562092"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Challenging the status quo: Why artificial intelligence models must go beyond accuracy in cervical cancer diagnosis",
+    "Venue": "Biomedical Signal Processing and Control (Elsevier)",
+    "Time": "Published: February, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1016/j.bspc.2025.107620",
+        "DisplayText": "https://doi.org/10.1016/j.bspc.2025.107620"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "AOA-guided hyperparameter refinement for precise medical image segmentation",
+    "Venue": "Alexandria Engineering Journal (Elsevier)",
+    "Time": "Published: February, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1016/j.aej.2025.02.037",
+        "DisplayText": "https://doi.org/10.1016/j.aej.2025.02.037"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "A novel rotation and scale-invariant deep learning framework leveraging conical transformers for precise differentiation between meningioma and solitary fibrous tumor",
+    "Venue": "Journal of Pathology Informatics (Elsevier)",
+    "Time": "Published: February, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1016/j.jpi.2025.100422",
+        "DisplayText": "https://doi.org/10.1016/j.jpi.2025.100422"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Comprehensive multimodal approach for Parkinson's disease classification using artificial intelligence: insights and model explainability",
+    "Venue": "Soft Computing (Springer)",
+    "Time": "Published: February, 2025",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s00500-025-10463-9",
+        "DisplayText": "https://doi.org/10.1007/s00500-025-10463-9"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Advancing eye disease detection: A comprehensive study on computer-aided diagnosis with vision transformers and SHAP explainability techniques",
+    "Venue": "Biocybernetics and Biomedical Engineering (Elsevier)",
+    "Time": "Published: December, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1016/j.bbe.2024.11.005",
+        "DisplayText": "https://doi.org/10.1016/j.bbe.2024.11.005"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Explainable AI-Based Approach for Age-Related Macular Degeneration (AMD) Detection via Fundus Imaging",
+    "Venue": "IEEE Access (IEEE)",
+    "Time": "Published: December, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ACCESS.2024.3522862",
+        "DisplayText": "https://doi.org/10.1109/ACCESS.2024.3522862"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Incorporating Imaging, Clinical, Pathology, and Demographic Markers for Hormonal Therapy Prediction in Prostate Cancer",
+    "Venue": "IEEE Access (IEEE)",
+    "Time": "Published: December, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ACCESS.2024.3520160",
+        "DisplayText": "https://doi.org/10.1109/ACCESS.2024.3520160"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Cervical vertebral maturation assessment using an innovative artificial intelligence-based imaging analysis system",
+    "Venue": "Biomedical Signal Processing and Control (Elsevier)",
+    "Time": "Published: October, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1016/j.bspc.2024.107088",
+        "DisplayText": "https://doi.org/10.1016/j.bspc.2024.107088"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Early detection of monkeypox: Analysis and optimization of pretrained deep learning models using the Sparrow Search Algorithm",
+    "Venue": "Results in Engineering (Elsevier)",
+    "Time": "Published: October, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1016/j.rineng.2024.102985",
+        "DisplayText": "https://doi.org/10.1016/j.rineng.2024.102985"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Artificial intelligence can help individualize wilms tumor treatment by predicting tumor response to preoperative chemotherapy",
+    "Venue": "Investigative and Clinical Urology",
+    "Time": "Published: October, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://pc.icurology.org/DOIx.php?id=10.4111/icu.2025.66.e3",
+        "DisplayText": "10.4111/icu.2025.66.e3"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Artificial Intelligence-based Kidney Segmentation with Modified Cycle-Consistent Generative Adversarial Network and Appearance-based Shape Prior",
+    "Venue": "IEEE Access (IEEE)",
+    "Time": "Published: October, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ACCESS.2024.3483661",
+        "DisplayText": "https://doi.org/10.1109/ACCESS.2024.3483661"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Optimizing Vertebral Lesion Diagnosis: A CAD-Driven Machine Learning Classification System with Multi-Modal MRI Texture Analysis",
+    "Venue": "IEEE Access (IEEE)",
+    "Time": "Published: September, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ACCESS.2024.3456630",
+        "DisplayText": "https://doi.org/10.1109/ACCESS.2024.3456630"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "DMDRDF: diabetes mellitus and retinopathy detection framework using artificial intelligence and feature selection",
+    "Venue": "Application of Soft Computing (Springer)",
+    "Time": "Published: August, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s00500-024-09873-y",
+        "DisplayText": "https://doi.org/10.1007/s00500-024-09873-y"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "A Comprehensive Review of AI Diagnosis Strategies for Age-Related Macular Degeneration (AMD)",
+    "Venue": "Bioengineering (MDPI)",
+    "Time": "Published: July, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.3390/bioengineering11070711",
+        "DisplayText": "https://doi.org/10.3390/bioengineering11070711"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "An Automated Metaheuristic-optimized Approach for Diagnosing and Classifying Brain Tumors Based on a Convolutional Neural Network",
+    "Venue": "Results in Engineering (Elsevier)",
+    "Time": "Published: July, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1016/j.rineng.2024.102459",
+        "DisplayText": "https://doi.org/10.1016/j.rineng.2024.102459"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Advanced OCTA imaging segmentation: Unsupervised, non-linear retinal vessel detection using modified self-organizing maps and joint MGRF modeling",
+    "Venue": "Computer Methods and Programs in Biomedicine (Elsevier)",
+    "Time": "Published: June, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1016/j.cmpb.2024.108309",
+        "DisplayText": "https://doi.org/10.1016/j.cmpb.2024.108309"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Insights into Personalized Care Strategies for Wilms Tumor: A Narrative Literature Review",
+    "Venue": "Biomedicines (MDPI)",
+    "Time": "Published: June, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.3390/biomedicines12071455",
+        "DisplayText": "https://doi.org/10.3390/biomedicines12071455"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Precise Prostate Cancer Assessment Using IVIM-Based Parametric Estimation of Blood Diffusion from DW-MRI",
+    "Venue": "Bioengineering (MDPI)",
+    "Time": "Published: June, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.3390/bioengineering11060629",
+        "DisplayText": "https://doi.org/10.3390/bioengineering11060629"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "A Non-Invasive AI-Based System for Precise Grading of Anosmia in COVID-19 using Neuroimaging",
+    "Venue": "Heliyon (Elsevier)",
+    "Time": "Published: June, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1016/j.heliyon.2024.e32726",
+        "DisplayText": "https://doi.org/10.1016/j.heliyon.2024.e32726"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Advancing feature ranking with hybrid feature ranking weighted majority model: a weighted majority voting strategy enhanced by the Harris hawks optimizer",
+    "Venue": "Journal of Computational Design and Engineering (Oxford University Press)",
+    "Time": "Published: May, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1093/jcde/qwae051",
+        "DisplayText": "https://doi.org/10.1093/jcde/qwae051"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Prostate cancer grading framework based on deep transfer learning and Aquila optimizer",
+    "Venue": "Neural Computing and Applications (Springer)",
+    "Time": "Published: February, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s00521-024-09499-z",
+        "DisplayText": "https://doi.org/10.1007/s00521-024-09499-z"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "An aseptic approach towards skin lesion localization and grading using deep learning and harris hawks optimization",
+    "Venue": "Multimedia Tools and Applications (Springer)",
+    "Time": "Published: February, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s11042-023-16201-3",
+        "DisplayText": "https://doi.org/10.1007/s11042-023-16201-3"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "A concentrated machine learning-based classification system for age-related macular degeneration (AMD) diagnosis using fundus images",
+    "Venue": "Scientific Reports (Nature)",
+    "Time": "Published: January, 2024",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1038/s41598-024-52131-2",
+        "DisplayText": "https://doi.org/10.1038/s41598-024-52131-2"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Revolutionizing Oral Cancer Detection: An Approach Using Aquila and Gorilla Algorithms Optimized Transfer Learning-Based CNNs",
+    "Venue": "Biomimetics (MDPI)",
+    "Time": "Published: October, 2023",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.3390/biomimetics8060499",
+        "DisplayText": "https://doi.org/10.3390/biomimetics8060499"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Mathematical Modeling and Analysis of Credit Scoring Using the LIME Explainer: A Comprehensive Approach",
+    "Venue": "Mathematics (MDPI)",
+    "Time": "Published: October, 2023",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.3390/math11194055",
+        "DisplayText": "https://doi.org/10.3390/math11194055"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "A generic optimization and learning framework for Parkinson disease via speech and handwritten records",
+    "Venue": "Journal of Ambient Intelligence and Humanized Computing (Springer)",
+    "Time": "Published: August, 2023",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s12652-022-04342-6",
+        "DisplayText": "https://doi.org/10.1007/s12652-022-04342-6"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "A variate brain tumor segmentation, optimization, and recognition framework",
+    "Venue": "Artificial Intelligence Review (Springer)",
+    "Time": "Published: July, 2023",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s10462-022-10337-8",
+        "DisplayText": "https://doi.org/10.1007/s10462-022-10337-8"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "A comprehensive framework towards segmenting and classifying breast cancer patients using deep learning and Aquila optimizer",
+    "Venue": "Journal of Ambient Intelligence and Humanized Computing (Springer)",
+    "Time": "Published: 07 April, 2023",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s12652-023-04600-1",
+        "DisplayText": "https://doi.org/10.1007/s12652-023-04600-1"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "A two-stage renal disease classification based on transfer learning with hyperparameters optimization",
+    "Venue": "Frontiers in Medicine (Frontiers)",
+    "Time": "Published: 05 April, 2023",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.3389/fmed.2023.1106717",
+        "DisplayText": "https://doi.org/10.3389/fmed.2023.1106717"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Comprehensive machine and deep learning analysis of sensor-based human activity recognition",
+    "Venue": "Neural Computing and Applications (Springer)",
+    "Time": "Published: 08 March, 2023",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s00521-023-08374-7",
+        "DisplayText": "https://doi.org/10.1007/s00521-023-08374-7"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "A0198 - Tailored treatment of childhood renal tumors using artificial intelligence to predict tumor response to preoperative chemotherapy",
+    "Venue": "European Urology (Science Direct)",
+    "Time": "Published: February 2023",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1016/S0302-2838(23)00248-8",
+        "DisplayText": "https://doi.org/10.1016/S0302-2838(23)00248-8"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Prediction of Wilms' Tumor Susceptibility to Preoperative Chemotherapy Using a Novel Computer-Aided Prediction System",
+    "Venue": "Diagnostics (MDPI)",
+    "Time": "Published: 29 January, 2023",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.3390/diagnostics13030486",
+        "DisplayText": "https://doi.org/10.3390/diagnostics13030486"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "An Analysis of Burnout among Female Nurse Educators in Saudi Arabia Using K-Means Clustering",
+    "Venue": "European Journal of Investigation in Health, Psychology and Education (MDPI)",
+    "Time": "Published: 30 December, 2022",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.3390/ejihpe13010003",
+        "DisplayText": "https://doi.org/10.3390/ejihpe13010003"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "A variate brain tumor segmentation, optimization, and recognition framework",
+    "Venue": "Artificial Intelligence Review (Springer)",
+    "Time": "Published: 15 December, 2022",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s10462-022-10337-8",
+        "DisplayText": "https://doi.org/10.1007/s10462-022-10337-8"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Role of Imaging and AI in the Evaluation of COVID-19 Infection: A Comprehensive Survey",
+    "Venue": "Frontiers in Bioscience-Landmark (Landmark Edition)",
+    "Time": "Published: 30 September, 2022",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.31083/j.fbl2709276",
+        "DisplayText": "https://doi.org/10.31083/j.fbl2709276"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Skin cancer diagnosis based on deep transfer learning and sparrow search algorithm",
+    "Venue": "Neural Computing and Applications (Springer)",
+    "Time": "Published: 23 September, 2022",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s00521-022-07762-9",
+        "DisplayText": "https://doi.org/10.1007/s00521-022-07762-9"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Construction and Writing Flaws of the Multiple-Choice Questions in the Published Test Banks of Obstetrics and Gynecology: Adoption, Caution, or Mitigation?",
+    "Venue": "Avicenna Journal of Medicine",
+    "Time": "Published: 31 August, 2022",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1055/s-0042-1755332",
+        "DisplayText": "https://doi.org/10.1055/s-0042-1755332"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "A generic optimization and learning framework for Parkinson disease via speech and handwritten records",
+    "Venue": "Journal of Ambient Intelligence and Humanized Computing",
+    "Time": "Published: 26 August, 2022",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s12652-022-04342-6",
+        "DisplayText": "https://doi.org/10.1007/s12652-022-04342-6"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "An optimized deep learning approach for suicide detection through Arabic tweets",
+    "Venue": "PeerJ Computer Science",
+    "Time": "Published: 23 August, 2022",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.7717/peerj-cs.1070",
+        "DisplayText": "https://doi.org/10.7717/peerj-cs.1070"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Classification of breast cancer using a manta-ray foraging optimized transfer learning framework",
+    "Venue": "PeerJ Computer Science (PeerJ)",
+    "Time": "Published: 08 August, 2022",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.7717/peerj-cs.1054",
+        "DisplayText": "https://doi.org/10.7717/peerj-cs.1054"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "A vision-based deep learning approach for independent-users Arabic sign language interpretation",
+    "Venue": "Multimedia Tools and Applications",
+    "Time": "Published: 02 July, 2022",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s11042-022-13423-9",
+        "DisplayText": "https://doi.org/10.1007/s11042-022-13423-9"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "A3C-TL-GTO: Alzheimer Automatic Accurate Classification Using Transfer Learning and Artificial Gorilla Troops Optimizer",
+    "Venue": "Sensors (MDPI)",
+    "Time": "Published: 02 June, 2022",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.3390/s22114250",
+        "DisplayText": "https://doi.org/10.3390/s22114250"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "A multi-variate heart disease optimization and recognition framework",
+    "Venue": "Neural Computing and Applications (Springer)",
+    "Time": "Published: 02 May, 2022",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s00521-022-07241-1",
+        "DisplayText": "https://doi.org/10.1007/s00521-022-07241-1"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "An automated diagnosis and classification of COVID-19 from chest CT images using a transfer learning-based convolutional neural network",
+    "Venue": "Computers in Biology and Medicine (Elsevier)",
+    "Time": "Published: 12 March, 2022",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1016/j.compbiomed.2022.105383",
+        "DisplayText": "https://doi.org/10.1016/j.compbiomed.2022.105383"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Hybrid deep learning and genetic algorithms approach (HMB-DLGAHA) for the early ultrasound diagnoses of breast cancer",
+    "Venue": "Neural Computing and Applications (Springer)",
+    "Time": "Published: 31 January, 2022",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s00521-021-06851-5",
+        "DisplayText": "https://doi.org/10.1007/s00521-021-06851-5"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "A complete framework for accurate recognition and prognosis of COVID-19 patients based on deep transfer learning and feature classification approach",
+    "Venue": "Artificial Intelligence Review (Springer)",
+    "Time": "Published: 29 January, 2022",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s10462-021-10127-8",
+        "DisplayText": "https://doi.org/10.1007/s10462-021-10127-8"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "CovH2SD: A COVID-19 detection approach based on Harris Hawks Optimization and stacked deep learning",
+    "Venue": "Expert Systems with Applications (Elsevier)",
+    "Time": "Published: 09 September, 2021",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1016/j.eswa.2021.115805",
+        "DisplayText": "https://doi.org/10.1016/j.eswa.2021.115805"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Hybrid COVID-19 segmentation and recognition framework (HMB-HCF) using deep learning and genetic algorithms",
+    "Venue": "Artificial Intelligence in Medicine (Elsevier)",
+    "Time": "Published: 07 September, 2021",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1016/j.artmed.2021.102156",
+        "DisplayText": "https://doi.org/10.1016/j.artmed.2021.102156"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Recognizing arabic handwritten characters using deep learning and genetic algorithms",
+    "Venue": "Multimedia Tools and Applications (Springer)",
+    "Time": "Published: 31 July, 2021",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s11042-021-11185-4",
+        "DisplayText": "https://doi.org/10.1007/s11042-021-11185-4"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Human Action Recognition based on Transfer Learning Approach",
+    "Venue": "IEEE Access (IEEE)",
+    "Time": "Published: 04 June, 2021",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ACCESS.2021.3086668",
+        "DisplayText": "https://doi.org/10.1109/ACCESS.2021.3086668"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "An optimized transfer learning-based approach for automatic diagnosis of COVID-19 from chest x-ray images",
+    "Venue": "PeerJ Computer Science",
+    "Time": "Published: 27 May, 2021",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.7717/peerj-cs.555",
+        "DisplayText": "https://doi.org/10.7717/peerj-cs.555"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Automatic Exam Correction Framework (AECF) for the MCQs, Essays, and Equations Matching",
+    "Venue": "IEEE Access (IEEE)",
+    "Time": "Published: 22 February, 2021",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1109/ACCESS.2021.3060940",
+        "DisplayText": "https://doi.org/10.1109/ACCESS.2021.3060940"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "A new Arabic handwritten character recognition deep learning system (AHCR-DLS)",
+    "Venue": "Neural Computing and Applications (Springer)",
+    "Time": "Published: 23 October, 2020",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s00521-020-05397-2",
+        "DisplayText": "https://doi.org/10.1007/s00521-020-05397-2"
+      }
+    ]
+  },
+  {
+    "Kind": "Published-Papers",
+    "Title": "Automatic recognition of handwritten Arabic characters: a comprehensive review",
+    "Venue": "Neural Computing and Applications (Springer)",
+    "Time": "Published: 17 July, 2020",
+    "Links": [
+      {
+        "Label": "DOI",
+        "Url": "https://doi.org/10.1007/s00521-020-05137-6",
+        "DisplayText": "https://doi.org/10.1007/s00521-020-05137-6"
+      }
+    ]
+  }
+]

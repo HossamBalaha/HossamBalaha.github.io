@@ -42,6 +42,8 @@ const PRECACHE_URLS = [
 // List of certification PDFs to precache for offline use.
 // (Auto-discovered from the assets/certifications/ folder at build time;
 // this list is regenerated whenever the CV is rebuilt.)
+// The certification manifest (patched at build time). Kept for
+// offline diagnostics; the fetch route matches by path, not by list.
 const CERT_PDFS = [
   "assets/certifications/2024 IAPR BStP Track 6.pdf",
   "assets/certifications/2026 Student Champion Certificate - Hossam Balaha.pdf",
@@ -133,27 +135,10 @@ self.addEventListener("activate", function (event) {
           })
       );
     }).then(function () {
-      // Precache cert PDFs in the background — don't block activation.
-      caches.open(CACHE_VERSION).then(function (cache) {
-        // Process in small batches to avoid memory spikes.
-        let i = 0;
-
-        function nextBatch() {
-          let batch = CERT_PDFS.slice(i, i + 5);
-          if (batch.length === 0) return;
-          Promise.all(batch.map(function (pdf) {
-            return cache.match("./" + pdf).then(function (r) {
-              if (r) return;  // Already cached.
-              return cache.add("./" + pdf).catch(function (err) {
-                console.warn("[SW] Cert precache miss for", pdf);
-              });
-            });
-          })).then(nextBatch);
-          i += 5;
-        }
-
-        nextBatch();
-      });
+      // Certificates are no longer mass-precached at activation: 50+ PDF
+      // revalidation requests (the 304 storm) on every SW update starved
+      // first visits for no user benefit. They are runtime-cached on
+      // first actual open instead — see the fetch route below.
       return self.clients.claim();
     })
   );
@@ -207,6 +192,33 @@ self.addEventListener("fetch", function (event) {
               status: 503,
               headers: {"Content-Type": "text/plain"}
             });
+          });
+        });
+      })
+    );
+    return;
+  }
+
+  // --- Certification files (PDFs/images): runtime cache-first ---
+  // Cached on first actual open, never mass-precached. Offline revisits
+  // then serve instantly from the cache.
+  if (sameOrigin && url.pathname.indexOf("/assets/certifications/") !== -1) {
+    event.respondWith(
+      caches.match(req).then(function (cached) {
+        if (cached) return cached;
+        return fetch(req).then(function (resp) {
+          if (resp && resp.status === 200) {
+            let copy = resp.clone();
+            caches.open(CACHE_VERSION).then(function (cache) {
+              cache.put(req, copy).catch(function () {
+              });
+            });
+          }
+          return resp;
+        }).catch(function () {
+          return new Response("Certificate unavailable offline (open it once online first).", {
+            status: 503,
+            headers: {"Content-Type": "text/plain"}
           });
         });
       })

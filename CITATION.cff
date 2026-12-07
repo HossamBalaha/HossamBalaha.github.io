@@ -1,0 +1,46 @@
+# CITATION.cff — Hossam Balaha — Online CV
+# https://citation-file-format.github.io/
+
+cff-version: 1.2.0
+message: "If you reference this online CV in your work, please cite it as below."
+title: "Hossam Balaha — Online CV (Classic View and Modern React App)"
+version: "1.0.0"
+abstract: >-
+  The personal online CV of Hossam Magdy Balaha, published as two views over
+  one data layer: a classic single-page CV at the site root and a modern
+  React 18 + Vite 6 single-page application under /modern/, both built from
+  editable JSON data files by a GitHub Actions pipeline and deployed to
+  GitHub Pages. The CV covers the publication list (89 journal articles,
+  27 conference papers, 15 book chapters), authored books, conference talks,
+  35 projects and datasets, 45 certifications and examinations, the Top-1000
+  scholar rankings, the awards record, and the full professional profile.
+authors:
+  - family-names: Balaha
+    given-names: Hossam Magdy
+    email: hmbala01@louisville.edu
+    orcid: "https://orcid.org/0000-0002-0686-4411"
+    affiliation: "University of Louisville, Bioengineering Department"
+keywords:
+  - curriculum-vitae
+  - online-cv
+  - react
+  - vite
+  - data-driven
+  - github-pages
+  - machine-learning
+  - medical-imaging
+  - artificial-intelligence
+  - bioengineering
+license: CC-BY-NC-4.0
+type: software
+date-released: "2026-12-06"
+url: "https://hossambalaha.github.io/"
+repository-code: "https://github.com/HossamBalaha/HossamBalaha.github.io"
+preferred-citation:
+  type: software
+  title: "Hossam Balaha — Online CV (Classic View and Modern React App)"
+  authors:
+    - family-names: Balaha
+      given-names: Hossam Magdy
+  year: 2026
+  url: "https://hossambalaha.github.io/"
