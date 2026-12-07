@@ -28,12 +28,9 @@ function JumpSection(direction) {
     return;
   }
   const from = window.scrollY + 80;
-  let target = null;
-  if (direction > 0) {
-    target = headings.find((heading) => heading.offsetTop > from);
-  } else {
-    target = [...headings].reverse().find((heading) => heading.offsetTop < from - 40);
-  }
+  const target = direction > 0
+    ? headings.find((heading) => heading.offsetTop > from)
+    : [...headings].reverse().find((heading) => heading.offsetTop < from - 40);
   if (target) {
     window.scrollTo({ behavior: "smooth", top: target.offsetTop - 80 });
   }

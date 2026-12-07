@@ -617,3 +617,33 @@ builds, validation, smoke tests) · mobile 375px: no horizontal overflow on /, /
 /export, /toolbox, the 404 · the print PDF carries the footer on 10/10 pages (the
 analytics page grew with the new live charts) · FAB outside-click dismissal verified
 behaviorally.
+
+### Round 13 — the CI green pass (the case collision + the Dependabot bumps)
+
+**The CI failure, root-caused and fixed.** `npm --prefix modern run lint` failed on the runner
+with MODULE_NOT_FOUND for `modern/Scripts/LintWithBudget.mjs`. The repo had the file — but as
+`modern/scripts/` (lowercase). Round 12 had introduced a case collision: the original tooling
+lived in `modern/Scripts/` (capital S) and the new fixture test went to `modern/scripts/`
+(lowercase). A case-insensitive checkout (macOS/Windows) merges both into one physical
+directory, git committed the lowercase path, and the Linux CI (case-sensitive) could not find
+`Scripts/…`. Fixed by consolidating: all four tools now live in `modern/scripts/` (lowercase),
+`package.json` (`build`, `lint`) and every comment reference updated, and a project-wide scan
+confirms no other case-insensitive path collisions exist. `npm run lint` and `npm run build`
+verified locally from the merged path.
+
+**The Dependabot bumps, applied and verified.** react 19.3.1, react-dom 19.3.1, @eslint/js
+10.0.1, eslint-plugin-react-refresh 0.5.8, plus @vitejs/plugin-react 6.3.1 — which requires
+vite ^8, so vite is bumped to 8.4.1 (vite-plugin-pwa 2.0.0 already supports vite 8). Two
+toolchain changes came with them: vite 8's bundler takes `manualChunks` as a function (the
+object form was removed — converted, with the react/react-icons split preserved: react-vendor
+230 kB, chart-vendor 477 kB, icon-vendor 73 kB), and ESLint 10's recommended set adds
+`no-useless-assignment` (two dead stores removed). The workflow's actions are bumped to
+checkout@v7, setup-node@v7, setup-python@v7, configure-pages@v6, upload-pages-artifact@v5
+(deploy-pages@v4 unchanged — no bump requested). The lockfile is regenerated and in sync
+(`npm install --dry-run`: up to date), so `npm ci` on the runner resolves cleanly.
+
+**Verification:** `npm run lint` clean under the warning budget · `npm run build` green on
+vite 8 + react 19 · `bash scripts/Test.sh` 156/156 PASS · six-page browser smoke with zero
+console errors or unhandled rejections · the live analytics still renders all four live
+sections (Crossref 2,024/113, PubMed 37) · German spot check with zero leaks · mobile 375px
+clean on /, /analytics, /export · the print PDF carries the footer on 7/7 pages.

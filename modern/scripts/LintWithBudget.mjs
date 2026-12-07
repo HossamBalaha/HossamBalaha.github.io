@@ -10,7 +10,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-// Resolve the app root (this script lives in modern/Scripts/).
+// Resolve the app root (this script lives in modern/scripts/).
 const appDir = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const budgetPath = path.resolve(appDir, "../.lint-warning-budget");
 

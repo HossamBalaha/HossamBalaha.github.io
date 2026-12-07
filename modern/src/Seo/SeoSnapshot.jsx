@@ -1,6 +1,6 @@
 // Build-time crawlable content snapshot for the modern CV app.
 //
-// This component is rendered to static HTML by Scripts/PrerenderSeo.mjs
+// This component is rendered to static HTML by scripts/PrerenderSeo.mjs
 // right after the vite build and injected into dist/modern/index.html
 // inside #root. The React app replaces it when it mounts, but search
 // engine crawlers (and visitors without JavaScript) see the complete,

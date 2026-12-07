@@ -160,7 +160,7 @@ export default function ExportPage() {
       Run: () => {
         // The starred titles live in localStorage (set by the star
         // buttons); build BibTeX entries for the matching publications.
-        let starred = [];
+        let starred;
         try {
           starred = JSON.parse(window.localStorage.getItem("cv-starred-pubs") || "[]");
         } catch {

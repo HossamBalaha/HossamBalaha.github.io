@@ -74,10 +74,19 @@ export default defineConfig({
     // on their own cadence, and no single chunk crosses 500 kB.
     rollupOptions: {
       output: {
-        manualChunks: {
-          "react-vendor": ["react", "react-dom", "react-router-dom"],
-          "chart-vendor": ["recharts"],
-          "icon-vendor": ["react-icons"],
+        manualChunks(id) {
+          // Vite 8 (rolldown) takes a function; the module id decides the
+          // chunk. The trailing slash keeps react-icons out of react-vendor.
+          if (id.includes("node_modules/react/") || id.includes("node_modules/react-dom/") || id.includes("node_modules/react-router-dom/")) {
+            return "react-vendor";
+          }
+          if (id.includes("node_modules/recharts/")) {
+            return "chart-vendor";
+          }
+          if (id.includes("node_modules/react-icons/")) {
+            return "icon-vendor";
+          }
+          return undefined;
         },
       },
     },
