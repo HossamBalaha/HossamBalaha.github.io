@@ -5,6 +5,7 @@ dist/
 _build/
 
 # Python artifacts.
+scripts/__pycache__/
 __pycache__/
 *.py[cod]
 

@@ -59,6 +59,9 @@ jobs:
       - name: Validate the built site
         run: python3 scripts/Validate.py
 
+      - name: Install the repository governance surface dependencies
+        run: pip install -r requirements.txt
+
       - name: Check the repository governance surface
         run: python3 .github/scripts/check_repo.py
 
