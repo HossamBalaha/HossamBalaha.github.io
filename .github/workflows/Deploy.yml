@@ -8,9 +8,9 @@ name: Build and deploy
 
 on:
   push:
-    branches: [main]
+    branches: [ main ]
   pull_request:
-    branches: [main]
+    branches: [ main ]
   workflow_dispatch:
 
 # Least privilege: the deploy job gets exactly the Pages write it needs.
@@ -44,6 +44,14 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Install all Python dependencies early so every subsequent step can use them.
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      # Verify governance dependencies are present before any checks run.
+      - name: Verify governance dependencies
+        run: python3 -c "import yaml; print(f'PyYAML {yaml.__version__} OK')"
+
       - name: Install the modern app dependencies
         run: npm --prefix modern ci
 
@@ -58,9 +66,6 @@ jobs:
 
       - name: Validate the built site
         run: python3 scripts/Validate.py
-
-      - name: Install the repository governance surface dependencies
-        run: pip install -r requirements.txt
 
       - name: Check the repository governance surface
         run: python3 .github/scripts/check_repo.py
