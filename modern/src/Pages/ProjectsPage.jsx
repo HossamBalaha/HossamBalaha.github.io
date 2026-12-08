@@ -5,6 +5,7 @@ import { useMemo, useRef, useState } from "react";
 import { FaBriefcase, FaChevronLeft, FaChevronRight, FaCodeBranch, FaLaptopCode, FaRegStar } from "react-icons/fa";
 
 import { EntryCard, FilterBar, PageHeader } from "@/Components/Ui";
+import PageAnalytics from "@/Components/PageAnalytics";
 import Reveal from "@/Components/Reveal";
 import Seo from "@/Components/Seo";
 import { Applications, FilterByQuery, Freelance, Projects } from "@/Data/DataIndex";
@@ -86,6 +87,97 @@ export default function ProjectsPage() {
     return rows.sort((a, b) => b.Stars - a.Stars).slice(0, 6);
   }, [stats]);
   const reposLoaded = Object.keys(stats).length > 0;
+
+  // Derive the page analytics datasets once from the shared data.
+  const analytics = useMemo(() => {
+    // The stat strip totals.
+    const totalTasks = Freelance.reduce((sum, row) => sum + (parseInt(row.Tasks, 10) || 0), 0);
+    const bestRate = Freelance.reduce((best, row) => {
+      const rate = parseFloat(String(row.SuccessRate || "").replace("%", ""));
+      return Number.isFinite(rate) && rate > best ? rate : best;
+    }, 0);
+    const statsRow = [
+      { Value: Projects.length, Label: "Projects & Datasets" },
+      { Value: categories.length, Label: "Categories" },
+      { Value: Applications.length, Label: "Applications" },
+      { Value: totalTasks + "+", Label: "Freelance tasks delivered" },
+      { Value: (bestRate ? bestRate.toFixed(2) : "0") + "%", Label: "Best freelance success rate" },
+    ];
+    // The projects by category donut.
+    const categoryMap = new Map();
+    for (const project of Projects) {
+      const label = project.Badge ? project.Badge.Text : "";
+      if (label) {
+        categoryMap.set(label, (categoryMap.get(label) || 0) + 1);
+      }
+    }
+    const categoryData = Array.from(categoryMap.entries())
+      .map(([label, count]) => ({ Label: label, Value: count }))
+      .sort((a, b) => b.Value - a.Value);
+    // The freelance tasks per year and the success-rate trend.
+    const freelanceData = Freelance.map((row) => ({
+      Label: row.Year,
+      Tasks: parseInt(row.Tasks, 10) || 0,
+      Rate: parseFloat(String(row.SuccessRate || "").replace("%", "")) || 0,
+    })).reverse();
+    // The applications link coverage donut.
+    const withLinks = Applications.filter((app) => (app.Links || []).length > 0).length;
+    const appLinkData = [
+      { Label: "With live links", Value: withLinks },
+      { Label: "Archived / no link", Value: Applications.length - withLinks },
+    ];
+    return { statsRow, categoryData, freelanceData, appLinkData };
+  }, [categories.length]);
+
+  // The chart cards: the GitHub stars chart appears once the live stats land.
+  const analyticsCharts = [
+    {
+      Id: "projects-category-mix",
+      Type: "donut",
+      Title: "Projects by Category",
+      Note: "The repository, dataset, and package mix by project type.",
+      Data: analytics.categoryData,
+      XKey: "Label",
+      Series: [{ Key: "Value", Name: "Projects" }],
+    },
+    ...(reposLoaded && topRepos.length ? [{
+      Id: "projects-github-stars",
+      Type: "hbar",
+      Title: "Top Repositories by Live Stars",
+      Note: "Live stargazer counts from the GitHub API, refreshed daily.",
+      Data: topRepos.map((row) => ({ Label: row.Repo, Stars: row.Stars })),
+      XKey: "Label",
+      LabelWidth: 190,
+      Series: [{ Key: "Stars", Name: "Stars" }],
+    }] : []),
+    {
+      Id: "projects-freelance-tasks",
+      Type: "bar",
+      Title: "Freelance Tasks per Year",
+      Note: "Delivered tasks and projects across the active freelance years.",
+      Data: analytics.freelanceData,
+      XKey: "Label",
+      Series: [{ Key: "Tasks", Name: "Tasks" }],
+    },
+    {
+      Id: "projects-freelance-rate",
+      Type: "line",
+      Title: "Freelance Success Rate Trend",
+      Note: "The platforms' published success rates by year (percent).",
+      Data: analytics.freelanceData,
+      XKey: "Label",
+      Series: [{ Key: "Rate", Name: "Success rate (%)" }],
+    },
+    {
+      Id: "projects-app-links",
+      Type: "donut",
+      Title: "Applications with Live Links",
+      Note: "How many of the built applications still expose a public link.",
+      Data: analytics.appLinkData,
+      XKey: "Label",
+      Series: [{ Key: "Value", Name: "Applications" }],
+    },
+  ];
 
   // Render the page: the filtered project cards, the applications grid,
   // and the freelance record; every heading carries an id for the rail.
@@ -169,7 +261,7 @@ export default function ProjectsPage() {
       <h2 className="result-group-label" id="applications">{t("Desktop, Web & Mobile Applications")}</h2>
       <div className="carousel">
         <button
-            aria-label="Scroll the applications carousel back"
+            aria-label={t("Scroll the applications carousel back")}
             className="carousel-btn carousel-prev"
             onClick={() => appsRowRef.current && appsRowRef.current.scrollBy({ behavior: "smooth", left: -320 })}
             type="button"
@@ -204,7 +296,7 @@ export default function ProjectsPage() {
           ))}
         </div>
         <button
-            aria-label="Scroll the applications carousel forward"
+            aria-label={t("Scroll the applications carousel forward")}
             className="carousel-btn carousel-next"
             onClick={() => appsRowRef.current && appsRowRef.current.scrollBy({ behavior: "smooth", left: 320 })}
             type="button"
@@ -230,10 +322,18 @@ export default function ProjectsPage() {
       </Reveal>
       <Reveal>
         <p className="page-footnote">
-          <FaBriefcase aria-hidden="true"/> The freelance record counts delivered tasks and
-          projects across the active years, with the platforms' published success rates.
+          <FaBriefcase aria-hidden="true"/> {t("The freelance record counts delivered tasks and projects across the active years, with the platforms' published success rates.")}
         </p>
       </Reveal>
+
+      {/* 4. The page analytics: the state of the portfolio at a glance. */}
+      <PageAnalytics
+          Charts={analyticsCharts}
+          Id="projects-analytics"
+          Note="Every figure below is computed live from the shared CV data."
+          Stats={analytics.statsRow}
+          Title="Projects & Code Analytics"
+      />
     </div>
   );
 }

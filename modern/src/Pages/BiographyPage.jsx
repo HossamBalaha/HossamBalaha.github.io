@@ -42,13 +42,18 @@ export default function BiographyPage() {
         </article>
       </Reveal>
 
-      {/* The long biography paragraphs. */}
+      {/* The long biography paragraphs (the shared data layer joins the
+          JSON paragraph array into one text block with real double
+          newlines — split it back into paragraphs for rendering). */}
       <Reveal>
         <article className="card" id="long-biography">
           <h3 className="card-title">{t("Long Biography")}</h3>
-          {Profile.LongBiography.map((paragraph) => (
-            <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-          ))}
+          {String(Profile.LongBiography || "")
+            .split(/\n{2,}/)
+            .filter(Boolean)
+            .map((paragraph) => (
+              <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+            ))}
         </article>
       </Reveal>
 
@@ -85,7 +90,7 @@ export default function BiographyPage() {
             <span aria-hidden="true" className="xp-icon"><FaImages/></span>
             <div>
               <h3 className="xp-title">{t("CV Posters")}</h3>
-              <p className="xp-desc">The research poster collection on Flickr — conference posters and presentation materials.</p>
+              <p className="xp-desc">{t("The research poster collection on Flickr — conference posters and presentation materials.")}</p>
             </div>
             <img alt="CV posters album preview" loading="lazy" src={Galleries.PosterImage}/>
           </a>
@@ -95,7 +100,7 @@ export default function BiographyPage() {
             <span aria-hidden="true" className="xp-icon"><FaCamera/></span>
             <div>
               <h3 className="xp-title">{Galleries.AlbumTitle}</h3>
-              <p className="xp-desc">The achievements photo album on Flickr — awards, ceremonies, and event moments.</p>
+              <p className="xp-desc">{t("The achievements photo album on Flickr — awards, ceremonies, and event moments.")}</p>
             </div>
             <FaImage aria-hidden="true" className="album-fallback-icon"/>
           </a>
@@ -103,8 +108,7 @@ export default function BiographyPage() {
       </div>
       <Reveal>
         <p className="page-footnote">
-          <FaUserCircle aria-hidden="true"/> The classic view also carries the full Flickr
-          galleries; these cards open the same albums.
+          <FaUserCircle aria-hidden="true"/> {t("The classic view also carries the full Flickr galleries; these cards open the same albums.")}
         </p>
       </Reveal>
     </div>

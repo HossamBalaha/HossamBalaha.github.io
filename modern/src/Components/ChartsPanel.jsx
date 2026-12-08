@@ -68,7 +68,9 @@ function ChartTooltip({ active, label, payload }) {
 // on a 2x canvas for a crisp image, and save it through a blob link.
 function DownloadChart(event) {
   const card = event.currentTarget.closest(".chart-card");
-  const svg = card && card.querySelector("svg");
+  // Scope to the chart body's own svg — the first svg in the card is the
+  // download button's own icon, which must never be the exported image.
+  const svg = card && (card.querySelector(".chart-box svg") || card.querySelector(".chart-pie-row svg") || card.querySelectorAll("svg")[1]);
   if (!svg) {
     return;
   }
@@ -234,7 +236,7 @@ export default function ChartsPanel() {
             <BarChart data={datasets.years} margin={{ bottom: 18, left: -16, right: 12, top: 18 }}>
               <CartesianGrid stroke={theme.Border} strokeDasharray="3 3" vertical={false}/>
               <XAxis dataKey="Label" stroke={theme.Muted} tick={{ fill: theme.Muted, fontSize: 12 }} tickMargin={14}/>
-              <YAxis allowDecimals={false} label={{ angle: -90, fill: theme.Muted, fontSize: 11, position: "insideLeft", textAnchor: "middle", value: "Publications" }} stroke={theme.Muted} tick={{ fill: theme.Muted, fontSize: 12 }}/>
+              <YAxis allowDecimals={false} label={{ angle: -90, fill: theme.Muted, fontSize: 11, position: "insideLeft", textAnchor: "middle", value: t("Publications") }} stroke={theme.Muted} tick={{ fill: theme.Muted, fontSize: 12 }}/>
               <Tooltip content={<ChartTooltip/>} cursor={{ fill: theme.Primary + "14" }}/>
               <Bar dataKey="Publications" fill={theme.Primary} name={t("Publications")} radius={[4, 4, 0, 0]}>
                 <LabelList dataKey="Publications" fill={theme.Ink} fontSize={11} position="top"/>
@@ -273,7 +275,7 @@ export default function ChartsPanel() {
               </defs>
               <CartesianGrid stroke={theme.Border} strokeDasharray="3 3" vertical={false}/>
               <XAxis dataKey="Label" stroke={theme.Muted} tick={{ fill: theme.Muted, fontSize: 12 }} tickMargin={14}/>
-              <YAxis allowDecimals={false} label={{ angle: -90, fill: theme.Muted, fontSize: 11, position: "insideLeft", textAnchor: "middle", value: "Total publications" }} stroke={theme.Muted} tick={{ fill: theme.Muted, fontSize: 12 }}/>
+              <YAxis allowDecimals={false} label={{ angle: -90, fill: theme.Muted, fontSize: 11, position: "insideLeft", textAnchor: "middle", value: t("Total publications") }} stroke={theme.Muted} tick={{ fill: theme.Muted, fontSize: 12 }}/>
               <Tooltip content={<ChartTooltip/>}/>
               <Area dataKey="Cumulative" fill="url(#trajectoryFill)" name={t("Cumulative total")} stroke={theme.Accent} strokeWidth={2.5} type="monotone"/>
             </AreaChart>
@@ -322,7 +324,7 @@ export default function ChartsPanel() {
             {datasets.types.map((entry, index) => (
               <li key={entry.Label}>
                 <span aria-hidden="true" className="chart-tooltip-dot" style={{ background: palette[index % palette.length] }}/>
-                {entry.Label} — <strong>{entry.Value}</strong>
+                {t(entry.Label)} — <strong>{entry.Value}</strong>
               </li>
             ))}
           </ul>

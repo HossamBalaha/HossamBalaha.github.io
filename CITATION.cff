@@ -4,7 +4,7 @@
 cff-version: 1.2.0
 message: "If you reference this online CV in your work, please cite it as below."
 title: "Hossam Balaha — Online CV (Classic View and Modern React App)"
-version: "1.0.0"
+version: "1.1.1"
 abstract: >-
   The personal online CV of Hossam Magdy Balaha, published as two views over
   one data layer: a classic single-page CV at the site root and a modern
@@ -33,7 +33,7 @@ keywords:
   - bioengineering
 license: CC-BY-NC-4.0
 type: software
-date-released: "2026-12-06"
+date-released: "2026-12-08"
 url: "https://hossambalaha.github.io/"
 repository-code: "https://github.com/HossamBalaha/HossamBalaha.github.io"
 preferred-citation:

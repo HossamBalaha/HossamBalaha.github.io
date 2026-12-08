@@ -16,6 +16,7 @@ import {
 import Reveal from "@/Components/Reveal";
 import Seo from "@/Components/Seo";
 import SyllabusModal from "@/Components/SyllabusModal";
+import PageAnalytics from "@/Components/PageAnalytics";
 import { FilterBar, PageHeader } from "@/Components/Ui";
 import {
   EducationalContent,
@@ -102,6 +103,114 @@ export default function ExperiencePage() {
     [mentorQuery],
   );
 
+  // Derive the experience analytics datasets once from the shared data.
+  const analytics = useMemo(() => {
+    // The professional roles by year: current roles, instructor roles,
+    // and mentorships stacked per calendar year.
+    const yearMap = new Map();
+    const AddRole = (timeText, field) => {
+      const year = ExtractYear(timeText || "");
+      if (!year) {
+        return;
+      }
+      const row = yearMap.get(year) || { Label: year, Roles: 0, Teaching: 0, Mentorships: 0 };
+      row[field] += 1;
+      yearMap.set(year, row);
+    };
+    for (const role of Profile.Experience || []) {
+      AddRole(role.Time, "Roles");
+    }
+    for (const role of InstructorRoles) {
+      AddRole(role.Time, "Teaching");
+    }
+    for (const mentorship of Mentorships) {
+      AddRole(mentorship.Time, "Mentorships");
+    }
+    const rolesByYear = Array.from(yearMap.values()).sort((a, b) => Number(a.Label) - Number(b.Label));
+    // The teaching roles by academic year (from the term lines).
+    const teachMap = new Map();
+    for (const course of Teaching) {
+      const termLine = (course.Details || []).find((line) => /terms?:/i.test(line));
+      const years = (termLine || (course.Details || []).join(" ")).match(/(19|20)\d{2}/g) || [];
+      const year = years.length ? years[years.length - 1] : "";
+      if (year) {
+        teachMap.set(year, (teachMap.get(year) || 0) + 1);
+      }
+    }
+    const teachingByYear = Array.from(teachMap.entries())
+      .map(([year, count]) => ({ Label: year, Courses: count }))
+      .sort((a, b) => Number(a.Label) - Number(b.Label));
+    // The mentorship status mix.
+    const ongoing = Mentorships.filter((m) => /present/i.test(m.Time || "")).length;
+    const mentorStatus = [
+      { Label: "Ongoing", Value: ongoing },
+      { Label: "Completed", Value: Mentorships.length - ongoing },
+    ];
+    // The course series by level.
+    const levelMap = new Map();
+    for (const course of EducationalContent.Courses || []) {
+      const level = course.Level || "Other";
+      levelMap.set(level, (levelMap.get(level) || 0) + 1);
+    }
+    const coursesByLevel = Array.from(levelMap.entries())
+      .map(([level, count]) => ({ Label: level, Series: count }))
+      .sort((a, b) => b.Series - a.Series);
+    // The stat strip totals.
+    const statsRow = [
+      { Value: (Profile.Experience || []).length, Label: "Professional Roles" },
+      { Value: (Profile.Education || []).length, Label: "Degrees" },
+      { Value: Teaching.length, Label: "Courses Taught" },
+      { Value: Mentorships.length, Label: "Students Mentored" },
+      { Value: Languages.length, Label: "Languages" },
+    ];
+    return { statsRow, rolesByYear, teachingByYear, mentorStatus, coursesByLevel };
+  }, []);
+
+  // The chart cards for the experience analytics section.
+  const analyticsCharts = [
+    {
+      Id: "roles-by-year",
+      Type: "bar",
+      Title: "Roles by Year",
+      Note: "Professional roles, instructional roles, and mentorships stacked per year.",
+      Data: analytics.rolesByYear,
+      XKey: "Label",
+      Series: [
+        { Key: "Roles", Name: "Professional Roles" },
+        { Key: "Teaching", Name: "Instructional Roles" },
+        { Key: "Mentorships", Name: "Mentorships" },
+      ],
+      Stacked: true,
+    },
+    {
+      Id: "teaching-by-year",
+      Type: "bar",
+      Title: "Teaching by Academic Year",
+      Note: "Course sections and assistantships per teaching year.",
+      Data: analytics.teachingByYear,
+      XKey: "Label",
+      Series: [{ Key: "Courses", Name: "Courses" }],
+    },
+    {
+      Id: "mentorship-status",
+      Type: "donut",
+      Title: "Mentorship Status",
+      Note: "Ongoing versus completed graduate mentorships.",
+      Data: analytics.mentorStatus,
+      XKey: "Label",
+      Series: [{ Key: "Value", Name: "Mentorships" }],
+    },
+    {
+      Id: "courses-by-level",
+      Type: "hbar",
+      Title: "Course Series by Level",
+      Note: "The educational content catalog by academic level and language.",
+      Data: analytics.coursesByLevel,
+      XKey: "Label",
+      Series: [{ Key: "Series", Name: "Course series" }],
+    },
+  ];
+
   // Render the page sections; every heading carries an id so the
   // On-this-page rail can list them.
   return (
@@ -128,7 +237,7 @@ export default function ExperiencePage() {
                   <span className="xp-org">{role.Org}</span>
                 </div>
               </div>
-              <div className="xp-time">{role.Time}</div>
+              <div className="xp-time">{role.Time}{role.TimeNote ? " " + role.TimeNote : ""}</div>
               {(role.Bullets || []).length ? (
                 <ul className="xp-bullets">
                   {role.Bullets.map((bullet) => (
@@ -341,6 +450,15 @@ export default function ExperiencePage() {
 
       {/* The teaching syllabus viewer. */}
       <SyllabusModal Course={syllabusCourse} OnClose={() => setSyllabusCourse(null)}/>
+
+      {/* The page analytics: the academic journey at a glance. */}
+      <PageAnalytics
+          Charts={analyticsCharts}
+          Id="experience-analytics"
+          Note="Every figure below is computed live from the shared CV data."
+          Stats={analytics.statsRow}
+          Title="Experience & Education Analytics"
+      />
     </div>
   );
 }

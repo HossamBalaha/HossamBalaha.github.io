@@ -3,23 +3,40 @@
 // shared data files (honoring the full classic option set: typeface,
 // size, accent color, paper, margins, heading scale, paragraph spacing,
 // DOI display, date format, bullet style, publication range, watermark,
-// contact layout, document language, the 55 processing flags, and the
-// classic's 32-section catalog), then converts it to a native .docx with
-// html-docx-js — the exact library the classic view uses. The same HTML
-// feeds the export modal's live preview, so the preview is the document.
+// contact layout, document language, the 60 processing flags, and the
+// classic's complete 32-section catalog), then converts it to a native
+// .docx with html-docx-js — the exact library the classic view uses.
+// The same HTML feeds the export modal's live preview, so the preview is
+// the document. All 32 classic sections render from the shared data —
+// the exported document matches the classic view's default content.
 import {
+  Academies,
+  Applications,
   BookChapters,
   Books,
   CareerCertifications,
   Certifications,
+  Communities,
+  Competitions,
   ConferencePapers,
   ConferenceTalks,
+  EducationalContent,
+  Freelance,
+  InstructorRoles,
+  Judgments,
+  Languages,
+  Mentorships,
   Papers,
+  Patents,
   Profile,
   Projects,
   ScholarRankings,
+  ScholarService,
   ScholarStats,
+  SciInterests,
   Skills,
+  Teaching,
+  Volunteering,
 } from "@/Data/DataIndex";
 
 // ---------------------------------------------------------------------------
@@ -193,17 +210,17 @@ export const WordLanguageOptions = [
 // The processing flags with their labels, tooltips, defaults, and panes —
 // ported one-for-one from the classic view's modal.
 export const WordCheckboxOptions = [
-  { Key: "IsTight", Label: "Ultra-Tight Layout", Tip: "Reduces line spacing and paragraph margins to fit more content onto fewer pages.", Default: false, Pane: "advanced" },
-  { Key: "JustifyText", Label: "Justify Text Alignment", Tip: "Aligns text to both left and right margins for a formal look.", Default: false, Pane: "advanced" },
-  { Key: "HighContrast", Label: "High Contrast Accessibility", Tip: "Forces black text and maximizes readability.", Default: false, Pane: "advanced" },
-  { Key: "RemoveShadows", Label: "Remove Visual Shadows", Tip: "Strips shadows and visual effects for cleaner print output.", Default: true, Pane: "advanced" },
-  { Key: "ShowUrls", Label: "Show Hyperlink URLs", Tip: "Appends the raw URL in brackets next to clickable text.", Default: false, Pane: "advanced" },
-  { Key: "SmartUrls", Label: "Smart URL Beautifier", Tip: "Strips https:// and www. from link text for a cleaner appearance.", Default: true, Pane: "advanced" },
-  { Key: "Grayscale", Label: "Grayscale / Ink-Saver Mode", Tip: "Forces black and white output and removes background colors.", Default: false, Pane: "advanced" },
-  { Key: "NoArabic", Label: "Exclude Non-English Text", Tip: "Strips Arabic and other non-Latin characters that may cause parsing issues.", Default: false, Pane: "advanced" },
-  { Key: "Altmetric", Label: "Include Altmetric Badges", Tip: "Embeds Altmetric donut badges next to publications with a DOI. Off by default — many papers have no Altmetric score.", Default: false, Pane: "advanced" },
-  { Key: "CleanWhitespace", Label: "Normalize Whitespace", Tip: "Removes extra spaces and non-breaking spaces for cleaner output.", Default: true, Pane: "advanced" },
-  { Key: "StableTables", Label: "ATS Safe Tables", Tip: "Uses fixed table behavior for more predictable Word rendering.", Default: true, Pane: "advanced" },
+  { Key: "IsTight", Label: "Ultra-Tight Layout", Tip: "Reduces line spacing and paragraph margins to fit more content onto fewer pages.", Default: false, Pane: "layout" },
+  { Key: "JustifyText", Label: "Justify Text Alignment", Tip: "Aligns text to both left and right margins for a formal look.", Default: true, Pane: "layout" },
+  { Key: "HighContrast", Label: "High Contrast Accessibility", Tip: "Forces black text and maximizes readability.", Default: false, Pane: "layout" },
+  { Key: "RemoveShadows", Label: "Remove Visual Shadows", Tip: "Strips shadows and visual effects for cleaner print output.", Default: true, Pane: "layout" },
+  { Key: "ShowUrls", Label: "Show Hyperlink URLs", Tip: "Appends the raw URL in brackets next to clickable text.", Default: false, Pane: "content" },
+  { Key: "SmartUrls", Label: "Smart URL Beautifier", Tip: "Strips https:// and www. from link text for a cleaner appearance.", Default: true, Pane: "content" },
+  { Key: "Grayscale", Label: "Grayscale / Ink-Saver Mode", Tip: "Forces black and white output and removes background colors.", Default: false, Pane: "content" },
+  { Key: "NoArabic", Label: "Exclude Non-English Text", Tip: "Strips Arabic and other non-Latin characters that may cause parsing issues.", Default: false, Pane: "content" },
+  { Key: "Altmetric", Label: "Include Altmetric Badges", Tip: "Embeds Altmetric donut badges next to publications with a DOI. Off by default — many papers have no Altmetric score.", Default: false, Pane: "content" },
+  { Key: "CleanWhitespace", Label: "Normalize Whitespace", Tip: "Removes extra spaces and non-breaking spaces for cleaner output.", Default: true, Pane: "content" },
+  { Key: "StableTables", Label: "ATS Safe Tables", Tip: "Uses fixed table behavior for more predictable Word rendering.", Default: true, Pane: "content" },
   { Key: "CareerSnapshot", Label: "Dynamic Career Snapshot Table", Tip: "Inserts a summary table with experience, publications, and patents.", Default: false, Pane: "advanced" },
   { Key: "UrlDirectory", Label: "Smart Print-Friendly URL Directory", Tip: "Compiles all hyperlinks into a clean appendix at the end.", Default: true, Pane: "advanced" },
   { Key: "AcronymGlossary", Label: "Automated Acronym Glossary", Tip: "Appends a glossary table for technical acronyms.", Default: false, Pane: "advanced" },
@@ -211,31 +228,31 @@ export const WordCheckboxOptions = [
   { Key: "RemoveDois", Label: "Remove Publication DOIs (Save Space)", Tip: "Strips DOI links from publication lists.", Default: false, Pane: "advanced" },
   { Key: "ExcludeExternal", Label: "Exclude External Platform Links", Tip: "Strips GitHub and YouTube URLs from the text body.", Default: false, Pane: "advanced" },
   { Key: "ExcludeFreelance", Label: "Exclude Freelance Stats Section", Tip: "Hides the Freelance statistics section.", Default: false, Pane: "advanced" },
-  { Key: "YearsOnly", Label: "Years-Only Dates", Tip: "Shows only years in dates to reduce age bias.", Default: false, Pane: "advanced" },
-  { Key: "NoUnderlines", Label: "Disable Link Underlines", Tip: "Removes underlines from hyperlinks.", Default: false, Pane: "advanced" },
-  { Key: "BwLinks", Label: "Black & White Links (Ink Saver)", Tip: "Forces all hyperlinks to print in solid black.", Default: true, Pane: "advanced" },
-  { Key: "MonoBadges", Label: "Monochrome Badges", Tip: "Forces badges and tags into black and gray outline style.", Default: true, Pane: "advanced" },
-  { Key: "ConsistentIndent", Label: "Consistent List Indent", Tip: "Applies a uniform indentation level to all lists.", Default: true, Pane: "advanced" },
-  { Key: "OrphanControl", Label: "Orphan & Widow Protection", Tip: "Prevents single lines from dangling at page boundaries.", Default: true, Pane: "advanced" },
-  { Key: "UppercaseHeadings", Label: "Uppercase Section Headings", Tip: "Transforms section titles to ALL CAPS.", Default: true, Pane: "executive" },
-  { Key: "HeadingBorders", Label: "Section Heading Borders", Tip: "Adds a solid underline beneath section headers.", Default: true, Pane: "executive" },
-  { Key: "Pagebreaks", Label: "Force Page Breaks", Tip: "Ensures every major section starts on a new page.", Default: false, Pane: "executive" },
-  { Key: "Closing", Label: "Standard Closing & Timestamp", Tip: "Adds references note and generation date.", Default: true, Pane: "executive" },
-  { Key: "HideStats", Label: "Hide Stats & Metrics Bars", Tip: "Removes visual progress bars and statistical graphics.", Default: true, Pane: "executive" },
-  { Key: "IncludePhoto", Label: "Include Profile Photo", Tip: "Retains the headshot. Photos are often discouraged in North American ATS submissions.", Default: false, Pane: "executive" },
-  { Key: "BoldActions", Label: "Bold Action Verbs", Tip: "Bolds the first word of every bullet point.", Default: true, Pane: "executive" },
-  { Key: "HighlightSkills", Label: "Highlight Hard Skills", Tip: "Bolds critical hard skills in the skills section.", Default: true, Pane: "executive" },
-  { Key: "ConfidentialityNotice", Label: "Confidentiality Notice", Tip: "Appends a formal legal confidentiality notice.", Default: false, Pane: "executive" },
-  { Key: "QrCode", Label: "Include Live CV QR Code", Tip: "Generates a scannable QR code in the footer.", Default: false, Pane: "executive" },
-  { Key: "Toc", Label: "Inject Clickable Table of Contents", Tip: "Creates a table of contents with internal links.", Default: false, Pane: "executive" },
-  { Key: "HighlightTopTier", Label: "Highlight Top-Tier Publishers", Tip: "Bolds prestigious publishers such as IEEE and Nature.", Default: true, Pane: "executive" },
-  { Key: "HighlightMetrics", Label: "Academic Impact Metrics Highlight", Tip: "Bolds H-Index and citation counts.", Default: true, Pane: "executive" },
-  { Key: "ExcludeDob", Label: "Exclude Date of Birth (US/CA)", Tip: "Removes date of birth for anti-discrimination compliance.", Default: true, Pane: "executive" },
-  { Key: "ExcludeDemographics", Label: "Exclude Demographics (Bias Prevention)", Tip: "Removes religion, military status, and pronouns.", Default: true, Pane: "executive" },
-  { Key: "FlattenSnapshot", Label: "Flatten Snapshot Table (ATS Safe)", Tip: "Converts the snapshot table into a single line of text.", Default: true, Pane: "executive" },
-  { Key: "HighlightName", Label: "Highlight Candidate Name in Pubs", Tip: "Bolds your name in publication author lists.", Default: true, Pane: "executive" },
-  { Key: "CompactEdu", Label: "Compact Education Details", Tip: "Removes GPA, credit hours, and thesis titles.", Default: false, Pane: "executive" },
-  { Key: "ExcludeCoursework", Label: "Exclude Coursework Lists", Tip: "Removes seminar and coursework lists.", Default: false, Pane: "executive" },
+  { Key: "YearsOnly", Label: "Years-Only Dates", Tip: "Shows only years in dates to reduce age bias.", Default: false, Pane: "executive" },
+  { Key: "NoUnderlines", Label: "Disable Link Underlines", Tip: "Removes underlines from hyperlinks.", Default: false, Pane: "executive" },
+  { Key: "BwLinks", Label: "Black & White Links (Ink Saver)", Tip: "Forces all hyperlinks to print in solid black.", Default: true, Pane: "executive" },
+  { Key: "MonoBadges", Label: "Monochrome Badges", Tip: "Forces badges and tags into black and gray outline style.", Default: true, Pane: "executive" },
+  { Key: "ConsistentIndent", Label: "Consistent List Indent", Tip: "Applies a uniform indentation level to all lists.", Default: true, Pane: "executive" },
+  { Key: "OrphanControl", Label: "Orphan & Widow Protection", Tip: "Prevents single lines from dangling at page boundaries.", Default: true, Pane: "executive" },
+  { Key: "UppercaseHeadings", Label: "Uppercase Section Headings", Tip: "Transforms section titles to ALL CAPS.", Default: true, Pane: "content" },
+  { Key: "HeadingBorders", Label: "Section Heading Borders", Tip: "Adds a solid underline beneath section headers.", Default: true, Pane: "content" },
+  { Key: "Pagebreaks", Label: "Force Page Breaks", Tip: "Ensures every major section starts on a new page.", Default: false, Pane: "content" },
+  { Key: "Closing", Label: "Standard Closing & Timestamp", Tip: "Adds references note and generation date.", Default: true, Pane: "content" },
+  { Key: "HideStats", Label: "Hide Stats & Metrics Bars", Tip: "Removes visual progress bars and statistical graphics.", Default: true, Pane: "content" },
+  { Key: "IncludePhoto", Label: "Include Profile Photo", Tip: "Retains the headshot. Photos are often discouraged in North American ATS submissions.", Default: false, Pane: "content" },
+  { Key: "BoldActions", Label: "Bold Action Verbs", Tip: "Bolds the first word of every bullet point.", Default: true, Pane: "advanced" },
+  { Key: "HighlightSkills", Label: "Highlight Hard Skills", Tip: "Bolds critical hard skills in the skills section.", Default: true, Pane: "advanced" },
+  { Key: "ConfidentialityNotice", Label: "Confidentiality Notice", Tip: "Appends a formal legal confidentiality notice.", Default: false, Pane: "advanced" },
+  { Key: "QrCode", Label: "Include Live CV QR Code", Tip: "Generates a scannable QR code in the footer.", Default: false, Pane: "advanced" },
+  { Key: "Toc", Label: "Inject Clickable Table of Contents", Tip: "Creates a table of contents with internal links.", Default: false, Pane: "advanced" },
+  { Key: "HighlightTopTier", Label: "Highlight Top-Tier Publishers", Tip: "Bolds prestigious publishers such as IEEE and Nature.", Default: true, Pane: "advanced" },
+  { Key: "HighlightMetrics", Label: "Academic Impact Metrics Highlight", Tip: "Bolds H-Index and citation counts.", Default: true, Pane: "advanced" },
+  { Key: "ExcludeDob", Label: "Exclude Date of Birth (US/CA)", Tip: "Removes date of birth for anti-discrimination compliance.", Default: true, Pane: "advanced" },
+  { Key: "ExcludeDemographics", Label: "Exclude Demographics (Bias Prevention)", Tip: "Removes religion, military status, and pronouns.", Default: true, Pane: "advanced" },
+  { Key: "FlattenSnapshot", Label: "Flatten Snapshot Table (ATS Safe)", Tip: "Converts the snapshot table into a single line of text.", Default: true, Pane: "advanced" },
+  { Key: "HighlightName", Label: "Highlight Candidate Name in Pubs", Tip: "Bolds your name in publication author lists.", Default: true, Pane: "advanced" },
+  { Key: "CompactEdu", Label: "Compact Education Details", Tip: "Removes GPA, credit hours, and thesis titles.", Default: false, Pane: "advanced" },
+  { Key: "ExcludeCoursework", Label: "Exclude Coursework Lists", Tip: "Removes seminar and coursework lists.", Default: false, Pane: "advanced" },
   { Key: "SectionNumbers", Label: "Roman Numeral Section Numbering", Tip: "Prepends Roman numerals to section headings.", Default: false, Pane: "executive" },
   { Key: "SummaryBullets", Label: "Executive Summary Bullets", Tip: "Converts the Professional Summary into bullet points.", Default: false, Pane: "executive" },
   { Key: "FontKerning", Label: "Premium Font Kerning & Ligatures", Tip: "Enables superior typographic rendering.", Default: true, Pane: "executive" },
@@ -243,9 +260,9 @@ export const WordCheckboxOptions = [
   { Key: "FormalRanges", Label: "Formalize Date Ranges", Tip: "Replaces dashes in date ranges with the word to.", Default: true, Pane: "executive" },
   { Key: "CleanEmpty", Label: "Remove Empty List Items & Badges", Tip: "Removes empty list items and broken badges.", Default: true, Pane: "executive" },
   { Key: "RemoveDesigner", Label: "Remove Designer Credit", Tip: "Removes the designer footer credit.", Default: true, Pane: "executive" },
-  { Key: "HighlightFirstAuthor", Label: "Highlight First-Author Pubs", Tip: "Highlights publications where you are first author.", Default: false, Pane: "executive" },
+  { Key: "HighlightFirstAuthor", Label: "Highlight First-Author Pubs", Tip: "Highlights publications where you are first author.", Default: true, Pane: "executive" },
   { Key: "RemoveEmpty", Label: "Remove Empty Sections", Tip: "Hides section headers with no remaining content.", Default: true, Pane: "executive" },
-  { Key: "FlattenSkills", Label: "Flatten Skills Grid", Tip: "Converts the skills grid into a comma-separated paragraph.", Default: false, Pane: "executive" },
+  { Key: "FlattenSkills", Label: "Flatten Skills Grid", Tip: "Converts the skills grid into a comma-separated paragraph.", Default: true, Pane: "executive" },
   { Key: "ExcludeSocials", Label: "Exclude Social Media Links", Tip: "Removes social links from the header.", Default: false, Pane: "executive" },
   { Key: "ExcludeTimeNotes", Label: "Exclude Time Notes", Tip: "Removes parenthetical notes from dates.", Default: true, Pane: "executive" },
   { Key: "ItemDividers", Label: "Executive Item Dividers", Tip: "Adds subtle divider lines between major items.", Default: false, Pane: "executive" },
@@ -255,44 +272,81 @@ export const WordCheckboxOptions = [
   { Key: "StripRedundant", Label: "Strip Redundant Link Texts", Tip: "Removes generic link texts such as Click to Open.", Default: true, Pane: "executive" },
 ];
 
-// The classic 32-section catalog. Sections without a shared data source
-// are marked NoData: they exist only in the classic view's bespoke HTML,
-// so the shared-data export emits nothing for them (the modal marks them
-// accordingly instead of pretending they export).
+// The classic 32-section catalog — the exact order and labels of the
+// classic view's SectionMapping, so both exports offer (and default to)
+// the identical section set. Every section renders from the shared data
+// files, matching the classic view's default exported content. The
+// ExportName is the heading the classic document actually prints (the
+// classic's export step renames Experience-style headings to
+// "WORK EXPERIENCE" and Sci. Interests to "SKILLS & EXPERTISE").
 export const WordSectionCatalog = [
-  { Key: "ProfessionalSummary", Name: "Professional Summary" },
-  { Key: "Biography", Name: "Biography" },
-  { Key: "LongBiography", Name: "Long Biography" },
-  { Key: "Experience", Name: "Experience" },
-  { Key: "Education", Name: "Education" },
-  { Key: "OfficialScientificAwards", Name: "Honors & Awards" },
-  { Key: "AuthoredBooks", Name: "Authored Books" },
-  { Key: "ScholarRankings", Name: "Top-1000 Scholar Rankings" },
-  { Key: "ConferencesTalks", Name: "Conferences & Talks" },
-  { Key: "CodesDatasets", Name: "Projects, Codes & Datasets" },
-  { Key: "PublishedPapers", Name: "Published Journal Articles" },
-  { Key: "PublishedConferences", Name: "Published Conference Papers" },
-  { Key: "PublishedBookChapters", Name: "Published Book Chapters" },
-  { Key: "SkillsTools", Name: "Skills & Tools" },
-  { Key: "RecentCertifications", Name: "Recent Certifications" },
-  { Key: "CareerCertificationsExaminations", Name: "Career Certifications" },
-  { Key: "ScientificInterests", Name: "Scientific Interests", NoData: true },
-  { Key: "Languages", Name: "Languages", NoData: true },
-  { Key: "Patents", Name: "Patents", NoData: true },
-  { Key: "GraduateMentorship", Name: "Graduate Mentorship", NoData: true },
-  { Key: "Communities", Name: "Communities", NoData: true },
-  { Key: "ScientificAcademiesWorkshops", Name: "Scientific Academies & Workshops", NoData: true },
-  { Key: "TeachingExperience", Name: "Teaching Experience", NoData: true },
-  { Key: "FeaturedPublications", Name: "Featured Publications", NoData: true },
-  { Key: "ActivitiesVolunteering", Name: "Activities & Volunteering", NoData: true },
-  { Key: "PeerReviews", Name: "Scholarly Service (Peer Reviews)", NoData: true },
-  { Key: "YouTubeCourses", Name: "YouTube Courses", NoData: true },
-  { Key: "WorkExperience", Name: "Work Experience", NoData: true },
-  { Key: "DesktopWebMobileApplications", Name: "Applications", NoData: true },
-  { Key: "Freelance", Name: "Freelance Stats", NoData: true },
-  { Key: "Judgment", Name: "Judgment", NoData: true },
-  { Key: "Competitions", Name: "Competitions", NoData: true },
+  { Key: "ProfessionalSummary", Name: "Professional Summary", ExportName: "Professional Summary" },
+  { Key: "Biography", Name: "Biography", ExportName: "Biography" },
+  { Key: "LongBiography", Name: "Long Biography", ExportName: "Long Biography" },
+  { Key: "Experience", Name: "Experience", ExportName: "WORK EXPERIENCE" },
+  { Key: "ScientificInterests", Name: "Scientific Interests", ExportName: "SKILLS & EXPERTISE" },
+  { Key: "Education", Name: "Education", ExportName: "Education" },
+  { Key: "Languages", Name: "Languages", ExportName: "Languages" },
+  { Key: "Patents", Name: "Patents", ExportName: "Patents" },
+  { Key: "AuthoredBooks", Name: "Authored Books", ExportName: "Authored Books" },
+  { Key: "GraduateMentorship", Name: "Graduate Mentorship", ExportName: "Graduate Mentorship & Co-Supervision" },
+  { Key: "Communities", Name: "Communities", ExportName: "Communities" },
+  { Key: "OfficialScientificAwards", Name: "Official Scientific Awards", ExportName: "Official Scientific Awards" },
+  { Key: "ScholarRankings", Name: "Top-1000 Scholar Rankings (October 2026 Edition)", ExportName: "Top-1000 Scholar Rankings (October 2026 Edition)" },
+  { Key: "ScientificAcademiesWorkshops", Name: "Scientific Academies & Workshops", ExportName: "Scientific Academies and Workshops" },
+  { Key: "ConferencesTalks", Name: "Conferences & Talks", ExportName: "Conferences and Talks" },
+  { Key: "TeachingExperience", Name: "Teaching Experience", ExportName: "WORK EXPERIENCE" },
+  { Key: "CodesDatasets", Name: "Codes & Datasets", ExportName: "Codes & Datasets" },
+  { Key: "FeaturedPublications", Name: "Featured Publications", ExportName: "Featured Publications" },
+  { Key: "PublishedPapers", Name: "Published Journal Articles", ExportName: "Published Journal Articles" },
+  { Key: "PublishedConferences", Name: "Published Conference Papers", ExportName: "Published Conference Papers" },
+  { Key: "SkillsTools", Name: "Skills & Tools", ExportName: "Skills & Tools" },
+  { Key: "PublishedBookChapters", Name: "Published Book Chapters", ExportName: "Published Book Chapters" },
+  { Key: "ActivitiesVolunteering", Name: "Activities & Volunteering", ExportName: "Activities and Volunteering" },
+  { Key: "RecentCertifications", Name: "Recent Certifications", ExportName: "Recent Certifications" },
+  { Key: "CareerCertificationsExaminations", Name: "Career Certifications", ExportName: "Career Certifications & Examinations" },
+  { Key: "PeerReviews", Name: "Scholarly Service (Peer Reviews)", ExportName: "Scholarly Service" },
+  { Key: "YouTubeCourses", Name: "YouTube Courses", ExportName: "Educational Content & Courses" },
+  { Key: "WorkExperience", Name: "Work Experience", ExportName: "WORK EXPERIENCE" },
+  { Key: "DesktopWebMobileApplications", Name: "Applications", ExportName: "Desktop, Web, and Mobile Applications" },
+  { Key: "Freelance", Name: "Freelance Stats", ExportName: "Freelance" },
+  { Key: "Judgment", Name: "Judgment", ExportName: "Judgment" },
+  { Key: "Competitions", Name: "Competitions", ExportName: "Competitions" },
 ];
+
+// The guide sections mirroring the classic export modal's comprehensive
+// guide: every option, grouped exactly like the classic's guide tab.
+export const WordGuideGroups = [
+  { Key: "layout", Title: "1. Layout & Theme", Selects: ["Font", "Size", "Color", "Paper", "Margin", "HeadingScale", "ParagraphSpacing"], Flags: ["IsTight", "JustifyText", "HighContrast", "RemoveShadows"] },
+  { Key: "content", Title: "2. Content & Format", Selects: ["DoiStyle", "DateFormat", "BulletStyle", "PubLimit", "Watermark", "FilenameSuffix", "TargetPosition"], Flags: ["IncludePhoto", "ShowUrls", "SmartUrls", "Grayscale", "NoArabic", "CleanWhitespace", "UppercaseHeadings", "HeadingBorders", "Pagebreaks", "Closing", "HideStats", "StableTables"] },
+  { Key: "advanced", Title: "3. Advanced & ATS", Selects: [], Flags: ["CareerSnapshot", "UrlDirectory", "AcronymGlossary", "BoldActions", "HighlightSkills", "ConfidentialityNotice", "QrCode", "Toc", "HighlightTopTier", "HighlightMetrics", "AtsInject", "ExcludeDob", "ExcludeDemographics", "RemoveDois", "FlattenSnapshot", "ExcludeExternal", "ExcludeFreelance", "HighlightName", "CompactEdu", "ExcludeCoursework"], Texts: [{ Label: "Job Description Matcher (Optional)", Tip: "Paste a target job description to automatically highlight matching skills and inject keywords into the ATS block." }] },
+  { Key: "executive", Title: "4. Executive Polish", Selects: ["ContactLayout", "DocumentLanguage", "FooterVersion"], Flags: ["BwLinks", "OrphanControl", "ReplacePresent", "StripRedundant", "SectionNumbers", "SummaryBullets", "FontKerning", "HideMorePhotos", "FormalRanges", "CleanEmpty", "RemoveDesigner", "HighlightFirstAuthor", "YearsOnly", "RemoveEmpty", "FlattenSkills", "NoUnderlines", "ExcludeSocials", "MonoBadges", "ExcludeTimeNotes", "ConsistentIndent", "ItemDividers", "NameFooter", "DocumentControl"] },
+];
+
+// Resolve a guide entry's display info (label and tip) for one select key.
+export function GetSelectGuideEntry(SelectKey) {
+  // Map every guide-relevant select key to its label and tip text.
+  const map = {
+    Font: { Label: "Font Family", Tip: "Selects the primary typeface (e.g., Calibri, Arial). Calibri is the gold standard for ATS parsing." },
+    Size: { Label: "Font Size", Tip: "Adjusts the base text size for the entire document (e.g., 11pt, 12pt)." },
+    Color: { Label: "Accent Color", Tip: "Sets the theme color for headings, links, and accents (e.g., #000000, Navy Blue). Black is safest for strict ATS." },
+    Paper: { Label: "Paper Size", Tip: "Defines the physical page dimensions (e.g., US Letter, A4)." },
+    Margin: { Label: "Page Margins", Tip: "Controls the white space around the page edges (e.g., 0.75in, 1in)." },
+    HeadingScale: { Label: "Heading Scale", Tip: "Controls the visual scale and prominence of section headings (e.g., Compact, Standard)." },
+    ParagraphSpacing: { Label: "Paragraph Spacing", Tip: "Controls spacing between paragraphs and list items (e.g., Standard, Comfortable)." },
+    DoiStyle: { Label: "DOI / Citation Links", Tip: "Controls how academic DOIs are displayed (e.g., Show as Links, Plain Text, or Hide)." },
+    DateFormat: { Label: "Date Format", Tip: "Standardizes employment and publication dates to a consistent format (e.g., Month YYYY, MM/YYYY)." },
+    BulletStyle: { Label: "Bullet Style", Tip: "Changes list markers (e.g., Standard Disc, Professional Dash, or None)." },
+    PubLimit: { Label: "Publication Limit", Tip: "Truncates extensive publication lists (e.g., Last 3 Years, Top 10)." },
+    Watermark: { Label: "Document Status Watermark", Tip: "Overlays a faint watermark across every page (e.g., DRAFT, CONFIDENTIAL)." },
+    FilenameSuffix: { Label: "File Name Suffix", Tip: "Appends custom text to the downloaded filename (e.g., Academic_2026)." },
+    TargetPosition: { Label: "Target Position (Optional)", Tip: "Injects a targeted job title below your name (e.g., Senior AI Computer Vision Engineer)." },
+    ContactLayout: { Label: "Contact Layout", Tip: "Controls how contact information is arranged (e.g., Inline Centered, Stacked Left)." },
+    DocumentLanguage: { Label: "Document Language", Tip: "Sets the HTML language attribute (e.g., en-US, ar-EG)." },
+    FooterVersion: { Label: "Footer Version (Optional)", Tip: "Adds a version label to the footer (e.g., v2.0)." },
+  };
+  return map[SelectKey] || null;
+}
 
 // ---------------------------------------------------------------------------
 // The default options object (mirrors the classic modal's initial state).
@@ -329,7 +383,7 @@ export const DefaultWordOptions = {
   FooterVersion: "",
   JobDescription: "",
   QrDataUri: "",
-  Sections: Object.fromEntries(WordSectionCatalog.map((section) => [section.Key, !section.NoData])),
+  Sections: Object.fromEntries(WordSectionCatalog.map((section) => [section.Key, true])),
   ...BuildDefaultFlags(),
 };
 
@@ -387,18 +441,16 @@ function LatinOnly(Text, Options) {
 function FormatTime(TimeText, Options) {
   // Start from the cleaned original.
   let value = CleanText(TimeText, Options);
-  // Drop parenthetical notes when ExcludeTimeNotes is set.
-  if (Options.ExcludeTimeNotes) {
-    value = value.replace(/\s*\([^)]*\)/g, "");
-  }
   // Reduce to years only when YearsOnly is set.
   if (Options.YearsOnly) {
     const years = value.match(/\d{4}/g) || [];
     return years.join(" \u2013 ") || value;
   }
-  // Formalize dashes into the word to when FormalRanges is set.
+  // Formalize dashes into the word to when FormalRanges is set — the
+  // classic's exact replacements: the en dash anywhere, a spaced hyphen
+  // (an unspaced "2025-2026" stays a hyphen, like the classic's output).
   if (Options.FormalRanges) {
-    value = value.replace(/\s*[\u2013\u2014-]\s*/g, " to ");
+    value = value.replace(/\u2013/g, " to ").replace(/ - /g, " to ");
   }
   // Apply the selected date format.
   if (Options.DateFormat === "mm-yyyy") {
@@ -439,6 +491,15 @@ function PrettyUrl(Url, Options) {
   return String(Url).replace(/^https?:\/\//, "").replace(/^www\./, "");
 }
 
+// Extract a URL's bare hostname (the classic's directory fallback).
+function HostnameOf(Url) {
+  try {
+    return String(Url).replace(/^[a-z]+:\/\//i, "").split("/")[0].replace(/^www\./, "");
+  } catch {
+    return String(Url);
+  }
+}
+
 // Build a link element honoring the URL display flags.
 function BuildLink(Url, Label, Options) {
   // Strip redundant link texts like "Click to Open" when asked.
@@ -469,6 +530,70 @@ function BuildItem(Title, Meta, BodyHtml) {
     "<div class=\"resume-position-title\">" + Title + "</div>" +
     (Meta ? "<div class=\"resume-company-name\">" + Meta + "</div>" : "") +
     "</div>" + (BodyHtml || "") + "</div>";
+}
+
+// Build the classic-style links list: each link renders as
+// "Label: url" list item (the classic view's RenderTimelineEntry list).
+function BuildLinksList(Links, Options) {
+  // Map every link to its list item line.
+  const items = (Links || []).map((link) => {
+    const url = String(link.Url || "");
+    if (!url) {
+      return "";
+    }
+    // External platform links disappear when excluded.
+    if (Options.ExcludeExternal && /github\.com|youtube\.com|youtu\.be/i.test(url)) {
+      return "";
+    }
+    // The label strips a trailing colon (the classic's convention).
+    const label = String(link.Label || "Link").replace(/:\s*$/, "");
+    // The visible text honors the smart URL beautifier and the
+    // redundant-text stripper exactly like the classic link lines.
+    let display = Options.ShowUrls ? url : PrettyUrl(url, Options);
+    if (!Options.ShowUrls && Options.StripRedundant && /click to open/i.test(label)) {
+      display = PrettyUrl(url, Options);
+    }
+    return "<li>" + EscapeHtml(CleanText(label, Options)) + ': <a href="' + EscapeHtml(url) + '">' + EscapeHtml(CleanText(display, Options)) + "</a></li>";
+  }).filter(Boolean);
+  return items.length ? "<div class=\"resume-timeline-item-desc\"><ul>" + items.join("") + "</ul></div>" : "";
+}
+
+// Compute the classic view's "(10 mos)" / "(3 yrs 4 mos)" duration suffix
+// from a time text — the exact algorithm the classic export runs over
+// every .resume-position-time element: skip any text containing
+// "Present" (the hold-for-scholarship note counts), parse the first two
+// lenient date tokens, and render whole years plus months.
+function DurationSuffix(TimeText) {
+  const value = String(TimeText || "");
+  // The classic skips ranges whose text mentions Present.
+  if (/present/i.test(value)) {
+    return "";
+  }
+  // The classic's lenient date matcher: "Aug 13, 2017", "Summer 2024",
+  // or a bare "2017".
+  const dates = value.match(/([A-Za-z]+ \d{1,2}, \d{4}|[A-Za-z]+ \d{4}|\d{4})/g);
+  if (!dates || dates.length < 2) {
+    return "";
+  }
+  const start = new Date(dates[0]);
+  const end = new Date(dates[1]);
+  if (isNaN(start.getTime()) || isNaN(end.getTime())) {
+    return "";
+  }
+  const months = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
+  if (months <= 0) {
+    return "";
+  }
+  const years = Math.floor(months / 12);
+  const remMonths = months % 12;
+  let durationStr = "";
+  if (years > 0) {
+    durationStr += years + " yr" + (years > 1 ? "s" : "");
+  }
+  if (remMonths > 0) {
+    durationStr += (durationStr ? " " : "") + remMonths + " mo" + (remMonths > 1 ? "s" : "");
+  }
+  return " (" + durationStr + ")";
 }
 
 // Bold venue names from top-tier publishers when HighlightTopTier is set.
@@ -636,23 +761,42 @@ function ApplyPubLimit(Entries, Options) {
 
 // Render one publication list section.
 function BuildPublications(Entries, Options) {
+  // Read the session-cached citation counts and work ids (live badge
+  // parity with the classic's per-paper citation badges; absent offline).
+  let citedByTitle = null;
+  let workIdByTitle = null;
+  try {
+    const cached = JSON.parse(window.sessionStorage.getItem("cv-scholar-api") || "null");
+    if (cached && cached.Data && cached.Data.WorksInventory) {
+      citedByTitle = cached.Data.WorksInventory.CitedByTitle || null;
+      workIdByTitle = cached.Data.WorksInventory.WorkIdByTitle || null;
+    }
+  } catch {
+    citedByTitle = null;
+  }
   // Map each entry to the classic timeline structure.
   return ApplyPubLimit(Entries, Options).map((entry) => {
-    // The DOI line per the DoiStyle and RemoveDois flags.
-    let doiLine = "";
-    const doi = DoiOf(entry);
-    if (doi && !Options.RemoveDois) {
-      if (Options.DoiStyle === "plain") {
-        doiLine = "<div class=\"doi-link\">DOI: " + EscapeHtml(doi) + "</div>";
-      } else {
-        doiLine = "<div><a class=\"doi-link\" href=\"https://doi.org/" + EscapeHtml(doi) + "\">doi.org/" + EscapeHtml(doi) + "</a></div>";
+    // The DOI renders once, through the entry's links list ("DOI:
+    // doi.org/…"), exactly like the classic's timeline entries.
+    // The live citation badge line, exactly like the classic's badge: the
+    // per-paper OpenAlex work link with the count as the anchor text.
+    let badgeLine = "";
+    if (citedByTitle) {
+      const key = String(entry.Title || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      const count = citedByTitle[key];
+      if (Number.isFinite(count)) {
+        const workId = workIdByTitle && workIdByTitle[key];
+        const href = workId ? "https://openalex.org/" + workId : "https://scholar.google.com/citations?user=S_EDE0QAAAAJ";
+        badgeLine = " <a class=\"citation-badge\" href=\"" + EscapeHtml(href) + "\" title=\"" + count + " citations (Semantic Scholar)\">" + count + "</a>";
       }
     }
-    // Compose the item: title, venue, time, and the DOI line.
+    // The full links list, exactly like the classic's timeline entries.
+    const linksList = BuildLinksList(entry.Links, Options);
+    // Compose the item: title, venue, time + badge, and the links.
     return BuildItem(
       EscapeHtml(CleanText(entry.Title, Options)),
       MaybeTopTier(entry.Venue, Options),
-      "<div class=\"resume-position-time\">" + EscapeHtml(FormatTime(entry.Time, Options)) + "</div>" + doiLine,
+      "<div class=\"resume-position-time\">" + EscapeHtml(FormatTime(entry.Time, Options)) + badgeLine + "</div>" + linksList,
     );
   }).join("");
 }
@@ -677,116 +821,545 @@ function BuildSkills(Options) {
   }).join("");
 }
 
-// Build the experience section from the profile data.
+// Build the experience section from the profile data (with the classic's
+// formalized ranges, time-note handling, and duration suffixes).
 function BuildExperience(Options) {
   // Map each role to the classic timeline structure.
   return (Profile.Experience || []).map((role) => {
     // Render the role bullets when present.
     const bullets = (role.Bullets || []).filter(Boolean).map((bullet) => BuildBullet(bullet, Options)).join("");
+    // The classic computes the duration from the raw text INCLUDING the
+    // time note ("Present as Hold…" skips the suffix), then drops the note
+    // from the exported line when ExcludeTimeNotes is set.
+    const rawTime = String(role.Time || "") + (role.TimeNote ? " " + role.TimeNote : "");
+    const shownTime = FormatTime(role.Time, Options) + (Options.ExcludeTimeNotes ? "" : (role.TimeNote ? " " + role.TimeNote : ""));
+    const time = shownTime + DurationSuffix(rawTime);
     return BuildItem(
       EscapeHtml(CleanText(role.Title, Options)),
       EscapeHtml(CleanText(role.Org || "", Options)),
-      "<div class=\"resume-position-time\">" + EscapeHtml(FormatTime(role.Time || "", Options)) + "</div>" +
+      "<div class=\"resume-position-time\">" + EscapeHtml(time) + "</div>" +
         (bullets ? "<div class=\"resume-timeline-item-desc\"><ul>" + bullets + "</ul></div>" : ""),
     );
   }).join("");
 }
 
-// Build the education section from the profile data.
+// Build the education section from the profile data (mirroring the
+// classic template: every degree's detail bullets, the WES badge's links
+// and description, and the classic's duration suffixes).
 function BuildEducation(Options) {
   // Map each degree to a timeline item.
   return (Profile.Education || []).map((degree) => {
     // Compact education drops the institution details line.
     const meta = Options.CompactEdu ? "" : EscapeHtml(CleanText(degree.Org || "", Options));
+    // The time line gains the classic's formalized range and computed
+    // duration suffix.
+    const time = FormatTime(degree.Time || "", Options) + DurationSuffix(degree.Time || "");
+    // The degree's detail bullets (Country, GPA, thesis, coursework…).
+    const bullets = (degree.Bullets || []).filter(Boolean).map((bullet) => BuildBullet(bullet, Options)).join("");
+    // The WES badge lines: verification badge + evidence links.
+    const badgeLinks = [];
+    if (degree.BadgeUrl) {
+      badgeLinks.push("<div class=\"resume-position-time\">Verification Badge: <a href=\"" + EscapeHtml(degree.BadgeUrl) + "\">Click to Open</a></div>");
+    }
+    if (degree.BadgeEvidenceUrl) {
+      badgeLinks.push("<div class=\"resume-position-time\">Badge Evidence: <a href=\"" + EscapeHtml(degree.BadgeEvidenceUrl) + "\">Click to Open</a></div>");
+    }
+    // The WES badge description paragraph (blockquote in the classic).
+    const badgeDescription = degree.Description
+      ? "<div class=\"resume-timeline-item-desc\"><p>" + EscapeHtml(CleanText(degree.Description, Options)) + "</p></div>"
+      : "";
     return BuildItem(
       EscapeHtml(CleanText(degree.Title, Options)),
       meta,
-      "<div class=\"resume-position-time\">" + EscapeHtml(FormatTime(degree.Time || "", Options)) + "</div>",
+      "<div class=\"resume-position-time\">" + EscapeHtml(time) + "</div>" +
+        badgeLinks.join("") +
+        (bullets ? "<div class=\"resume-timeline-item-desc\"><ul>" + bullets + "</ul></div>" : "") +
+        badgeDescription,
     );
   }).join("");
 }
 
-// Build the awards section from the profile data.
+// Build the awards section from the profile data (the classic renders
+// each award's From line, its long selection note with the runtime
+// duration suffix, and its certification/announcement/profile links).
 function BuildAwards(Options) {
   // Map each award to a timeline item.
-  return (Profile.Awards || []).map((award) => BuildItem(
-    EscapeHtml(CleanText(award.Title, Options)),
-    EscapeHtml(CleanText(award.Org || "", Options)),
-    "<div class=\"resume-position-time\">" + EscapeHtml(FormatTime(award.Time || "", Options)) + "</div>",
-  )).join("");
+  return (Profile.Awards || []).map((award) => {
+    // The award's detail bullets (citation and conferral notes).
+    const bullets = (award.Bullets || []).filter(Boolean).map((bullet) => BuildBullet(bullet, Options)).join("");
+    // The award's links (certification, announcement, profile, badge).
+    const links = (award.Links || []).map((link) => {
+      // The classic renders these as "Label: <a>Open or Download</a>" lines.
+      const label = String(link.Label || "").replace(/:\s*$/, "");
+      const display = /open or download/i.test(String(link.DisplayText || "")) ? "Open or Download" : (link.DisplayText || link.Label || "Open");
+      return "<div class=\"resume-position-time\">" + EscapeHtml(CleanText(label, Options)) +
+        ": <a href=\"" + EscapeHtml(link.Url) + "\">" + EscapeHtml(CleanText(display, Options)) + "</a></div>";
+    }).join("");
+    // The classic's duration suffix (computed on the full raw text, so
+    // the "2025-2026 academic year" in a selection note yields "(1 yr)").
+    const time = FormatTime(award.Time || "", Options) + DurationSuffix(award.Time || "");
+    return BuildItem(
+      EscapeHtml(CleanText(award.Title, Options)),
+      EscapeHtml(CleanText(award.Org || "", Options)),
+      (bullets ? "<div class=\"resume-timeline-item-desc\"><ul>" + bullets + "</ul></div>" : "") +
+        "<div class=\"resume-position-time\">" + EscapeHtml(time) + "</div>" +
+        links,
+    );
+  }).join("");
 }
 
-// Build the scholar rankings table.
+// Build the scholar rankings block: the classic always renders the intro
+// paragraph and the full nine-column table with certificate links (the
+// FlattenSnapshot and HideStats flags never touch this table — exactly
+// like the classic view's document).
 function BuildRankings(Options) {
-  // Skip the table entirely when stats are hidden.
-  if (Options.HideStats) {
-    return "";
-  }
-  // The flattened single-line variant for ATS parsers.
-  if (Options.FlattenSnapshot) {
-    const line = ScholarRankings.Rows.slice(0, 3).map((row) => row.Topic + " (World " + row.WorldRank + ", " + row.Percentile + "th percentile)").join("; ");
-    return "<p>" + EscapeHtml(line) + "</p>";
-  }
-  // The full table with the classic's stable-table CSS.
-  const rows = ScholarRankings.Rows.map((row) =>
-    "<tr><td>" + EscapeHtml(row.Topic) + "</td><td>" + EscapeHtml(row.Window) + "</td><td>" + EscapeHtml(String(row.WorldRank)) + "</td><td>" + EscapeHtml(String(row.Percentile)) + "</td></tr>").join("");
-  return "<table><thead><tr><th>Field</th><th>Window</th><th>World Rank</th><th>Percentile</th></tr></thead><tbody>" + rows + "</tbody></table>";
+  // The intro paragraph from the shared data.
+  const intro = ScholarRankings.Intro
+    ? "<p class=\"resume-section-content\">" + EscapeHtml(CleanText(ScholarRankings.Intro, Options)) + "</p>"
+    : "";
+  // The full table with the classic's nine columns.
+  const rows = (ScholarRankings.Rows || []).map((row) => {
+    // The certificate cell renders a Download link when present.
+    const certificate = row.CertificateUrl
+      ? "<td><a class=\"doi-link\" href=\"" + EscapeHtml(row.CertificateUrl) + "\">Download</a></td>"
+      : "<td></td>";
+    return "<tr><td>" + EscapeHtml(row.Topic || "") + "</td><td>" + EscapeHtml(row.Window || "") +
+      "</td><td>" + EscapeHtml(String(row.WorldRank || "")) + "</td><td>" + EscapeHtml(String(row.NationalRank || "")) +
+      "</td><td>" + EscapeHtml(String(row.Percentile || "")) + "</td><td>" + EscapeHtml(String(row.ImpactScore || "")) +
+      "</td><td>" + EscapeHtml(String(row.DIndex || "")) + "</td><td>" + EscapeHtml(String(row.HIndex || "")) +
+      "</td>" + certificate + "</tr>";
+  }).join("");
+  const table = "<table><thead><tr>" +
+    ["Research Topic", "Window", "World Rank", "National Rank", "Percentile", "Impact Score", "D-Index", "H-Index", "Certificate"]
+      .map((header) => "<th>" + EscapeHtml(header) + "</th>").join("") +
+    "</tr></thead><tbody>" + rows + "</tbody></table>";
+  return intro + table;
 }
 
-// Build the projects section with its links.
+// Build the projects section with the classic's per-project description
+// and full links list (the shared data field is Description).
 function BuildProjects(Options) {
   // Map each project to a timeline item with its links.
   return Projects.map((project) => {
-    // Render the project links per the URL flags.
-    const links = (project.Links || [])
-      .map((link) => BuildLink(link.Url, link.Label, Options))
-      .filter(Boolean)
-      .map((html) => "<span class=\"tech-tag\">" + html + "</span>")
-      .join(" ");
+    // The badge text prefixes the title (the classic's category chip).
     const badge = project.Badge && project.Badge.Text ? "<span class=\"badge\">" + EscapeHtml(project.Badge.Text) + "</span> " : "";
+    // The description paragraph (field name matches the shared data).
+    const description = project.Description
+      ? "<div class=\"resume-timeline-item-desc\"><p>" + EscapeHtml(CleanText(project.Description, Options)) + "</p></div>"
+      : "";
     return BuildItem(
       badge + EscapeHtml(CleanText(project.Title, Options)),
-      links,
-      (project.Desc ? "<div class=\"resume-timeline-item-desc\"><p>" + EscapeHtml(CleanText(project.Desc, Options)) + "</p></div>" : ""),
+      "",
+      description + BuildLinksList(project.Links, Options),
     );
   }).join("");
 }
 
-// Build a certifications section.
+// Build a certifications section (the recent-certifications entries
+// carry TimeBlocks: per-line date text plus open-or-download links —
+// the exact fields the classic renders).
 function BuildCertifications(Entries, Options) {
   // Map each certificate to a timeline item.
-  return Entries.map((entry) => BuildItem(
-    EscapeHtml(CleanText(entry.Title, Options)),
-    EscapeHtml(CleanText(entry.Issuer || "", Options)),
-    "<div class=\"resume-position-time\">" + EscapeHtml(FormatTime(entry.Time || "", Options)) + "</div>",
-  )).join("");
+  return Entries.map((entry) => {
+    // The time blocks: each renders its text, and blocks with a URL
+    // render as a "Text: link" line like the classic.
+    const blocks = (entry.TimeBlocks || []).map((block) => {
+      if (block.Url) {
+        const label = String(block.Text || "").replace(/:\s*$/, "");
+        return "<div class=\"resume-position-time\">" + EscapeHtml(CleanText(label, Options)) +
+          ": <a href=\"" + EscapeHtml(block.Url) + "\">" + EscapeHtml(CleanText(block.LinkLabel || "Open", Options)) + "</a></div>";
+      }
+      return "<div class=\"resume-position-time\">" + EscapeHtml(CleanText(block.Text || "", Options)) + "</div>";
+    }).join("");
+    // Career certifications keep their plain Time line.
+    const fallback = entry.Time ? "<div class=\"resume-position-time\">" + EscapeHtml(FormatTime(entry.Time, Options)) + "</div>" : "";
+    return BuildItem(
+      EscapeHtml(CleanText(entry.Title, Options)),
+      EscapeHtml(CleanText(entry.Issuer || "", Options)),
+      blocks || fallback,
+    );
+  }).join("");
 }
 
 // Build the books section.
 function BuildBooks(Options) {
-  // Map each book to a timeline item.
+  // Map each book to a timeline item with its full links list.
   return Books.map((book) => BuildItem(
     EscapeHtml(CleanText(book.Title, Options)),
     EscapeHtml(CleanText(book.Publisher || book.Venue || "", Options)),
-    "<div class=\"resume-position-time\">" + EscapeHtml(FormatTime(book.Time || "", Options)) + "</div>",
+    "<div class=\"resume-position-time\">" + EscapeHtml(FormatTime(book.Time || "", Options)) + "</div>" +
+      BuildLinksList(book.Links, Options),
   )).join("");
 }
 
-// Build the talks section.
+// Build the talks section (the shared data carries Descriptions lines
+// and a link block URL/label — exactly what the classic renders).
 function BuildTalks(Options) {
   // Map each talk to a timeline item.
   return ConferenceTalks.map((talk) => {
-    // Render the talk links per the URL flags.
-    const links = (talk.Links || [])
-      .map((link) => BuildLink(link.Url, link.Label, Options))
-      .filter(Boolean)
-      .join(" ");
+    // The talk's description lines (presented paper, dates, etc.).
+    const lines = (talk.Descriptions || []).filter(Boolean).map((line) => BuildBullet(line, Options)).join("");
+    // The trailing link block (the organization's site).
+    const linkBlock = talk.LinkBlockUrl
+      ? "<div class=\"resume-timeline-item-desc\"><ul><li>" +
+        EscapeHtml(CleanText(talk.LinkBlockLabel || "Link", Options)).replace(/\s*\(Click to Open\)\s*$/i, "") +
+        ": <a href=\"" + EscapeHtml(talk.LinkBlockUrl) + "\">" + EscapeHtml(CleanText(talk.LinkBlockLabel || "Link", Options)) + "</a></li></ul></div>"
+      : "";
     return BuildItem(
       EscapeHtml(CleanText(talk.Title, Options)),
-      EscapeHtml(CleanText(talk.Venue || "", Options)) + (links ? " \u2014 " + links : ""),
-      "<div class=\"resume-position-time\">" + EscapeHtml(FormatTime(talk.Time || "", Options)) + "</div>",
+      EscapeHtml(CleanText(talk.Venue || "", Options)),
+      (lines ? "<div class=\"resume-timeline-item-desc\"><ul>" + lines + "</ul></div>" : "") + linkBlock,
     );
   }).join("");
+}
+
+// Drop the placeholder junk that survives in some scraped data fields.
+function CleanJunk(Text) {
+  // Remove HTML-extraction placeholders and comment markers.
+  return String(Text || "").replace(/-->\s*<!--/g, "").replace(/\s{2,}/g, " ").trim();
+}
+
+// Build a links row honoring the URL display flags.
+function BuildLinksRow(Links, Options) {
+  // Map each link through the shared builder and join with spaces.
+  const links = (Links || [])
+    .map((link) => BuildLink(link.Url, link.Label, Options))
+    .filter(Boolean)
+    .join(" ");
+  return links ? "<div class=\"resume-timeline-item-desc\"><p>" + links + "</p></div>" : "";
+}
+
+// Build the scientific interests section from the shared data.
+function BuildSciInterests(Options) {
+  // Render every interest as a bullet item.
+  const items = SciInterests
+    .map((interest) => interest.Name)
+    .filter(Boolean)
+    .map((name) => "<li>" + EscapeHtml(CleanText(name, Options)) + "</li>")
+    .join("");
+  return items ? "<ul>" + items + "</ul>" : "";
+}
+
+// Build the languages section from the shared data.
+function BuildLanguages(Options) {
+  // Render each language with its proficiency level.
+  const items = Languages
+    .map((language) => language.Name + (language.Level ? " (" + language.Level + ")" : ""))
+    .map((line) => "<li>" + EscapeHtml(CleanText(line, Options)) + "</li>")
+    .join("");
+  return items ? "<ul>" + items + "</ul>" : "";
+}
+
+// Build the patents section from the shared data.
+function BuildPatents(Options) {
+  // Map each patent to a timeline item with its registry link.
+  return Patents.map((patent) => {
+    // The patent link line per the URL flags.
+    const link = patent.Url ? BuildLinksRow([{ Label: "Google Patents", Url: patent.Url }], Options) : "";
+    return BuildItem(
+      EscapeHtml(CleanText(patent.Title, Options)),
+      EscapeHtml(CleanText(patent.Type || "", Options)),
+      link,
+    );
+  }).join("");
+}
+
+// Build the graduate mentorship section from the shared data (each
+// mentee's time line, focus, description, detail lines, and bullets).
+function BuildMentorships(Options) {
+  // Map each mentorship to a timeline item.
+  return Mentorships.map((mentorship) => {
+    // The focus line renders above the description when present.
+    const focus = mentorship.Focus ? "<p><strong>" + EscapeHtml(CleanText(mentorship.Focus, Options)) + "</strong></p>" : "";
+    const description = mentorship.Description ? "<p>" + EscapeHtml(LatinOnly(CleanText(mentorship.Description, Options), Options)) + "</p>" : "";
+    // The time line and the extra detail lines from the shared data.
+    const time = mentorship.Time
+      ? "<div class=\"resume-position-time\">" + EscapeHtml(FormatTime(mentorship.Time, Options)) + "</div>"
+      : "";
+    const details = (mentorship.Details || []).filter(Boolean).map((line) => BuildBullet(line, Options)).join("");
+    // The mentee's supplementary bullets.
+    const bullets = (mentorship.Bullets || []).filter(Boolean).map((line) => BuildBullet(line, Options)).join("");
+    return BuildItem(
+      EscapeHtml(CleanText(mentorship.Title, Options)),
+      EscapeHtml(CleanText(mentorship.Org || "", Options)),
+      time +
+        "<div class=\"resume-timeline-item-desc\">" + focus + description +
+        ((details || bullets) ? "<ul>" + details + bullets + "</ul>" : "") +
+        "</div>",
+    );
+  }).join("");
+}
+
+// Build the communities section from the shared data.
+function BuildCommunities(Options) {
+  // Map each community membership to a timeline item.
+  return Communities.map((community) => {
+    // The classic renders the membership term and link as a plain
+    // bullet list (the Bullets field), followed by the link line.
+    const bullets = (community.Bullets || []).filter(Boolean).map((bullet) => BuildBullet(bullet, Options)).join("");
+    return BuildItem(
+      EscapeHtml(CleanText(community.Title, Options)),
+      EscapeHtml(CleanText(community.Org || "", Options)),
+      (bullets ? "<div class=\"resume-timeline-item-desc\"><ul>" + bullets + "</ul></div>" : "") +
+        BuildLinksRow(community.Links, Options),
+    );
+  }).join("");
+}
+
+// Build the scientific academies section (each program's description,
+// cohort/date details, and links — mirroring the classic template).
+function BuildAcademies(Options) {
+  // Map each academy program to a timeline item.
+  return Academies.map((academy) => {
+    // The program's detail lines (cohort and dates).
+    const details = (academy.Details || []).filter((line) => line && !/^\s*-->\s*<!--\s*$/.test(line))
+      .map((line) => BuildBullet(line, Options)).join("");
+    // The program's description paragraph from the shared data.
+    const description = academy.Description
+      ? "<div class=\"resume-timeline-item-desc\"><p>" + EscapeHtml(CleanText(academy.Description, Options)) + "</p></div>"
+      : "";
+    return BuildItem(
+      EscapeHtml(CleanText(academy.Title, Options)),
+      EscapeHtml(CleanText(academy.Org || "", Options)),
+      description +
+        (details ? "<div class=\"resume-timeline-item-desc\"><ul>" + details + "</ul></div>" : "") +
+        BuildLinksList(academy.Links, Options),
+    );
+  }).join("");
+}
+
+// Build the teaching experience section from the shared data.
+function BuildTeaching(Options) {
+  // Map each teaching role to a timeline item; every detail line renders
+  // as its own time line exactly like the classic's resume-position-time
+  // divs (formalized ranges + runtime duration suffixes), with link lines
+  // paired to the course's Links in order.
+  return Teaching.map((course) => {
+    const links = course.Links || [];
+    let next = 0;
+    const lines = (course.Details || [])
+      .map((line) => CleanJunk(line))
+      .filter(Boolean)
+      .map((line) => {
+        // A "…: Click to Open" line pairs with the next link entry.
+        if (/:\s*click to open\s*$/i.test(line) && next < links.length) {
+          const link = links[next++];
+          const label = line.replace(/:\s*Click to Open\s*$/i, "");
+          return "<div class=\"resume-position-time\">" + EscapeHtml(CleanText(FormatTime(label, Options), Options)) +
+            ": <a href=\"" + EscapeHtml(link.Url) + "\">Click to Open</a></div>";
+        }
+        // The classic appends its computed duration suffix to every
+        // time line — the Terms lines gain their "(2 yrs)" totals here.
+        return "<div class=\"resume-position-time\">" + EscapeHtml(CleanText(FormatTime(line, Options), Options)) + DurationSuffix(line) + "</div>";
+      }).join("");
+    return BuildItem(
+      EscapeHtml(CleanText(course.Title, Options)),
+      EscapeHtml(CleanText(course.Org || "", Options)),
+      lines,
+    );
+  }).join("");
+}
+
+// Build the featured publications section — the top five by citation count
+// from the live scholar cache, falling back to year recency (the exact
+// ranking rule the classic view's carousel uses), with the classic's
+// intro line, rank markers, and citation counts.
+function BuildFeaturedPublications(Options) {
+  // The classic's section intro line.
+  const intro = "<p>A curated selection of high-impact papers, ranked by citation count (data via Semantic Scholar).</p>";
+  // Read the session-cached citation counts, when present.
+  let citedByTitle = null;
+  try {
+    const cached = JSON.parse(window.sessionStorage.getItem("cv-scholar-api") || "null");
+    if (cached && cached.Data && cached.Data.WorksInventory) {
+      citedByTitle = cached.Data.WorksInventory.CitedByTitle || null;
+    }
+  } catch {
+    citedByTitle = null;
+  }
+  // Rank every publication by citations, then by year.
+  const scored = [...Papers, ...ConferencePapers].map((entry) => {
+    // Normalize the title the same way the scholar cache keys do.
+    const key = String(entry.Title || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const citations = citedByTitle ? (citedByTitle[key] || 0) : 0;
+    return { Entry: entry, Citations: citations, Year: YearOf(entry) };
+  });
+  scored.sort((a, b) => (b.Citations !== a.Citations ? b.Citations - a.Citations : b.Year - a.Year));
+  // Render the top five like the classic's featured carousel: rank
+  // badges for the first three, the venue — year — citations line (the
+  // count always shows, zero included), and the DOI link line.
+  const items = scored.slice(0, 5).map((row, index) => {
+    // The classic's rank marker (#N) only for the medal positions.
+    const rank = index < 3 ? " (#" + (index + 1) + ")" : "";
+    // The DOI link line — the classic prints the full href as the text.
+    const doi = DoiOf(row.Entry);
+    const doiLine = doi && !Options.RemoveDois && Options.DoiStyle !== "hide"
+      ? "<div class=\"doi-link\">DOI: <a href=\"https://doi.org/" + EscapeHtml(doi) + "\">https://doi.org/" + EscapeHtml(doi) + "</a></div>"
+      : "";
+    return BuildItem(
+      EscapeHtml(CleanText(row.Entry.Title, Options)) + rank,
+      MaybeTopTier(row.Entry.Venue, Options) +
+        " \u2014 " + row.Year + " \u2014 " + row.Citations + " citations",
+      doiLine,
+    );
+  }).join("");
+  return intro + items;
+}
+
+// Build the activities and volunteering section from the shared data.
+function BuildVolunteering(Options) {
+  // Map each volunteering role to a timeline item.
+  return Volunteering.map((role) => {
+    // The role's meta badges (term, constituency) from the shared data.
+    const badges = (role.Details || []).filter(Boolean).map((line) => BuildBullet(line, Options)).join("");
+    // The description carries placeholder junk in some entries.
+    const description = CleanJunk(role.Description);
+    return BuildItem(
+      EscapeHtml(CleanText(role.Title, Options)),
+      EscapeHtml(CleanText(role.Org || "", Options)),
+      (badges ? "<div class=\"resume-timeline-item-desc\"><ul>" + badges + "</ul></div>" : "") +
+        (description ? "<div class=\"resume-timeline-item-desc\"><p>" + EscapeHtml(LatinOnly(CleanText(description, Options), Options)) + "</p></div>" : "") +
+        BuildLinksRow(role.Links, Options),
+    );
+  }).join("");
+}
+
+// Build the scholarly service (peer reviews) section from the shared data.
+function BuildScholarlyService(Options) {
+  // The stats headline as a single paragraph.
+  const stats = (ScholarService.Stats || []).map((stat) => stat.Value + " " + stat.Label).join(" \u00b7 ");
+  const statsLine = Options.HideStats ? "" : "<p><strong>" + EscapeHtml(stats) + "</strong></p>";
+  // The editorial appointments as timeline items (the classic renders the
+  // time with the location badge and the certificate link line).
+  const roles = (ScholarService.EditorialRoles || []).map((role) => {
+    const links = (role.Links || []).map((link) => {
+      const label = String(link.Label || "").replace(/:\s*$/, "");
+      const display = /open or download/i.test(String(link.DisplayText || "")) ? "Open or Download" : (link.DisplayText || link.Label || "Open");
+      return "<div class=\"resume-position-time\">" + EscapeHtml(CleanText(label, Options)) +
+        ": <a href=\"" + EscapeHtml(link.Url) + "\">" + EscapeHtml(CleanText(display, Options)) + "</a></div>";
+    }).join("");
+    const meta = FormatTime(role.Time || "", Options) + (role.Location ? " | " + EscapeHtml(CleanText(role.Location, Options)) : "");
+    return BuildItem(
+      EscapeHtml(CleanText(role.Title, Options)),
+      EscapeHtml(CleanText(role.Org || "", Options)),
+      "<div class=\"resume-position-time\">" + meta + "</div>" +
+        (role.Description ? "<div class=\"resume-timeline-item-desc\"><p>" + EscapeHtml(LatinOnly(CleanText(role.Description, Options), Options)) + "</p></div>" : "") +
+        links,
+    );
+  }).join("");
+  // The journals served exactly like the classic's peer-review list: every
+  // journal renders with its publisher tag and its "Journal" homepage
+  // link (whose aria-label resolves the URL-directory label).
+  const journals = (ScholarService.JournalsServed || []).map((journal) =>
+    "<li>" + EscapeHtml(CleanText(journal.Name, Options)) +
+      (journal.Publisher ? " (" + EscapeHtml(CleanText(journal.Publisher, Options)) + ")" : "") +
+      " \u2014 " +
+      (journal.Url ? "<a href=\"" + EscapeHtml(journal.Url) + "\" aria-label=\"Visit " + EscapeHtml(CleanText(journal.Name, Options)) + "\">Journal</a>" : "") +
+      "</li>").join("");
+  const journalsLine = journals ? "<h3>Peer Review Activities (Just a Selection of Journals)</h3><ul>" + journals + "</ul>" : "";
+  return statsLine + roles + journalsLine;
+}
+
+// Build the educational content (YouTube courses) section from the shared data.
+function BuildEducationalContent(Options) {
+  // The stats headline as a single paragraph.
+  const stats = (EducationalContent.Stats || [])
+    .filter((stat) => stat.Label)
+    .map((stat) => stat.Value + " " + stat.Label)
+    .join(" \u00b7 ");
+  const statsLine = Options.HideStats ? "" : (stats ? "<p><strong>" + EscapeHtml(stats) + "</strong></p>" : "");
+  // Every course series as a timeline item.
+  const courses = (EducationalContent.Courses || []).map((course) => {
+    // The language, term, and level compose the meta line.
+    const meta = [course.Language, course.Term, course.Level].filter(Boolean).join(" \u00b7 ");
+    return BuildItem(
+      EscapeHtml(CleanText(course.Title, Options)),
+      EscapeHtml(CleanText(meta, Options)),
+      (course.Description ? "<div class=\"resume-timeline-item-desc\"><p>" + EscapeHtml(LatinOnly(CleanText(course.Description, Options), Options)) + "</p></div>" : "") +
+        BuildLinksRow(course.Links, Options),
+    );
+  }).join("");
+  return statsLine + courses;
+}
+
+// Build the work experience section from the shared data (with the
+// classic's duration suffixes on the time ranges).
+function BuildWorkExperience(Options) {
+  // Map each instructor role to a timeline item.
+  return InstructorRoles.map((role) => {
+    // The role's extra detail lines (dates and cohorts).
+    const details = (role.Details || []).filter((line) => line && line !== role.Time).map((line) => BuildBullet(line, Options)).join("");
+    // Formalized range plus the classic's duration suffix.
+    const time = FormatTime(role.Time || "", Options) + DurationSuffix(role.Time || "");
+    return BuildItem(
+      EscapeHtml(CleanText(role.Title, Options)),
+      EscapeHtml(CleanText(role.Org || "", Options)),
+      "<div class=\"resume-position-time\">" + EscapeHtml(time) + "</div>" +
+        (role.Description ? "<div class=\"resume-timeline-item-desc\"><p>" + EscapeHtml(LatinOnly(CleanText(role.Description, Options), Options)) + "</p></div>" : "") +
+        (details ? "<div class=\"resume-timeline-item-desc\"><ul>" + details + "</ul></div>" : ""),
+    );
+  }).join("");
+}
+
+// Build the applications section from the shared data.
+function BuildApplications(Options) {
+  // Map each application to a timeline item.
+  return Applications.map((app) => BuildItem(
+    EscapeHtml(CleanText(app.Title, Options)),
+    EscapeHtml(LatinOnly(CleanText(app.Time || "", Options), Options)),
+    BuildLinksRow(app.Links, Options),
+  )).join("");
+}
+
+// Build the freelance stats section from the shared data.
+function BuildFreelance(Options) {
+  // Render each year as its own item with its detail lines (mirroring the
+  // classic's per-year blocks).
+  const items = Freelance.map((row) => {
+    // Compose the headline: the year with its task count and success rate.
+    const headline = row.Year + ": " + row.Tasks + "+ tasks, " + row.SuccessRate + " success rate";
+    // The year's detail lines from the shared data.
+    const lines = (row.Lines || []).filter(Boolean).map((line) => BuildBullet(line, Options)).join("");
+    return BuildItem(
+      EscapeHtml(CleanText(headline, Options)),
+      "",
+      (lines ? "<div class=\"resume-timeline-item-desc\"><ul>" + lines + "</ul></div>" : ""),
+    );
+  }).join("");
+  return items;
+}
+
+// Build the judgment section from the shared data.
+function BuildJudgments(Options) {
+  // Map each judging role to a timeline item.
+  return Judgments.map((judgment) => BuildItem(
+    EscapeHtml(CleanText(judgment.Title, Options)),
+    EscapeHtml(CleanText(judgment.Location || "", Options)),
+    "<div class=\"resume-position-time\">" + EscapeHtml(FormatTime(judgment.Date || "", Options)) + "</div>",
+  )).join("");
+}
+
+// Build the competitions section from the shared data.
+function BuildCompetitions(Options) {
+  // Map each competition entry to a timeline item.
+  return Competitions.map((competition) => BuildItem(
+    EscapeHtml(CleanText(competition.Name, Options)),
+    "",
+    "<div class=\"resume-position-time\">" + EscapeHtml(FormatTime(competition.Date || "", Options)) + "</div>",
+  )).join("");
+}
+
+// Build a multi-paragraph text block (Biography, Long Biography): the
+// shared data layer joins the JSON paragraph arrays into one text block
+// with real double newlines — split it back into one <p> per paragraph,
+// exactly like the classic view's rendered markup.
+function BuildTextParagraphs(Text, Options) {
+  return String(Text || "")
+    .split(/\n{2,}/)
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => "<p>" + EscapeHtml(LatinOnly(CleanText(part, Options), Options)) + "</p>")
+    .join("");
 }
 
 // Build one section's body by key.
@@ -801,35 +1374,67 @@ function BuildSectionBody(Key, Options) {
       return "<p>" + EscapeHtml(LatinOnly(CleanText(Profile.Summary, Options), Options)) + "</p>";
     }
     case "Biography":
-      return "<p>" + EscapeHtml(LatinOnly(CleanText(Profile.Biography || "", Options), Options)) + "</p>";
+      return BuildTextParagraphs(Profile.Biography || "", Options);
     case "LongBiography":
-      return "<p>" + EscapeHtml(LatinOnly(CleanText(Profile.LongBiography || "", Options), Options)) + "</p>";
+      return BuildTextParagraphs(Profile.LongBiography || "", Options);
     case "Experience":
       return BuildExperience(Options);
+    case "ScientificInterests":
+      return BuildSciInterests(Options);
     case "Education":
       return BuildEducation(Options);
-    case "OfficialScientificAwards":
-      return BuildAwards(Options);
+    case "Languages":
+      return BuildLanguages(Options);
+    case "Patents":
+      return BuildPatents(Options);
     case "AuthoredBooks":
       return BuildBooks(Options);
+    case "GraduateMentorship":
+      return BuildMentorships(Options);
+    case "Communities":
+      return BuildCommunities(Options);
+    case "OfficialScientificAwards":
+      return BuildAwards(Options);
     case "ScholarRankings":
       return BuildRankings(Options);
+    case "ScientificAcademiesWorkshops":
+      return BuildAcademies(Options);
     case "ConferencesTalks":
       return BuildTalks(Options);
+    case "TeachingExperience":
+      return BuildTeaching(Options);
     case "CodesDatasets":
       return BuildProjects(Options);
+    case "FeaturedPublications":
+      return BuildFeaturedPublications(Options);
     case "PublishedPapers":
       return BuildPublications(Papers, Options);
     case "PublishedConferences":
       return BuildPublications(ConferencePapers, Options);
-    case "PublishedBookChapters":
-      return BuildPublications(BookChapters, Options);
     case "SkillsTools":
       return BuildSkills(Options);
+    case "PublishedBookChapters":
+      return BuildPublications(BookChapters, Options);
+    case "ActivitiesVolunteering":
+      return BuildVolunteering(Options);
     case "RecentCertifications":
       return BuildCertifications(Certifications, Options);
     case "CareerCertificationsExaminations":
       return BuildCertifications(CareerCertifications, Options);
+    case "PeerReviews":
+      return BuildScholarlyService(Options);
+    case "YouTubeCourses":
+      return BuildEducationalContent(Options);
+    case "WorkExperience":
+      return BuildWorkExperience(Options);
+    case "DesktopWebMobileApplications":
+      return BuildApplications(Options);
+    case "Freelance":
+      return BuildFreelance(Options);
+    case "Judgment":
+      return BuildJudgments(Options);
+    case "Competitions":
+      return BuildCompetitions(Options);
     default:
       return "";
   }
@@ -851,21 +1456,49 @@ export function BuildWordHtml(Options, ForPreview = false) {
   // The roman numerals for optional section numbering.
   const roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"];
   // Build the header block.
-  const emails = (Profile.Contact || []).filter((item) => (item.Url || "").startsWith("mailto:")).map((item) => item.Url.replace("mailto:", ""));
-  const contactLine = options.ExcludeSocials ? emails.join(" | ") : [...emails, "hossambalaha.github.io"].join(" | ");
+  // The contact paragraph mirrors the classic's rebuilt header row: every
+  // contact entry becomes "Email: <a>…</a> | Phone: <a>…</a> | <text>"
+  // joined with the classic's separator.
+  const contactSeparator = options.ContactLayout === "stacked" ? "<br>" : " | ";
+  const contactParts = (Profile.Contact || []).map((item) => {
+    const text = String(item.Text || "").trim();
+    const url = String(item.Url || "");
+    // Emails render as "Email: <a>address</a>".
+    if (url.startsWith("mailto:")) {
+      const address = url.replace("mailto:", "");
+      return "Email: <a href=\"" + EscapeHtml(url) + "\">" + EscapeHtml(address) + "</a>";
+    }
+    // Phones render as "Phone: <a>number</a>".
+    if (url.startsWith("tel:")) {
+      return "Phone: <a href=\"" + EscapeHtml(url) + "\">" + EscapeHtml(text) + "</a>";
+    }
+    // The scholar metrics line keeps its own anchor text.
+    if (url.startsWith("http")) {
+      return "<a href=\"" + EscapeHtml(url) + "\">" + EscapeHtml(text) + "</a>";
+    }
+    // Plain demographic lines (DOB, military status, religion).
+    return EscapeHtml(text);
+  }).filter(Boolean);
+  // The profiles line mirrors the classic's secondary-info paragraph.
+  const profileLinks = options.ExcludeSocials ? [] : (Profile.Socials || []).map((social) =>
+    "<a href=\"" + EscapeHtml(social.Url) + "\">" + EscapeHtml(social.Label) + "</a>");
+  const profilesParagraph = profileLinks.length
+    ? "<p style=\"text-align:center\"><strong>Profiles: </strong>" + profileLinks.join(" | ") + "</p>"
+    : "";
   const header =
     "<h1>" + EscapeHtml(Profile.Name) + "</h1>" +
     (options.TargetPosition ? "<p style=\"text-align:center\"><strong>" + EscapeHtml(options.TargetPosition) + "</strong></p>" : "") +
     "<p style=\"text-align:center\">" + EscapeHtml(Profile.Headline) + "</p>" +
     "<p style=\"text-align:center\">" + EscapeHtml(Profile.SecondaryHeadline) + "</p>" +
-    "<p style=\"text-align:center\" class=\"resume-position-time\">" + contactLine + "</p>" +
+    (contactParts.length ? "<p style=\"text-align:center\" class=\"resume-position-time\">" + contactParts.join(contactSeparator) + "</p>" : "") +
+    profilesParagraph +
     (options.IncludePhoto ? "<p style=\"text-align:center\"><img alt=\"\" src=\"avatar.jpg\" style=\"width:96px;height:96px\"></p>" : "");
   // Build the enabled sections in the classic's order.
   let sectionIndex = 0;
   const sections = [];
   for (const section of WordSectionCatalog) {
-    // Skip disabled and data-less sections.
-    if (!enabled(section.Key) || section.NoData) {
+    // Skip sections the user turned off.
+    if (!enabled(section.Key)) {
       continue;
     }
     const body = BuildSectionBody(section.Key, options);
@@ -873,9 +1506,10 @@ export function BuildWordHtml(Options, ForPreview = false) {
     if (options.RemoveEmpty && !body) {
       continue;
     }
-    // Prefix the roman numeral when section numbering is on.
+    // Prefix the roman numeral when section numbering is on. The heading
+    // text is the classic document's printed heading (ExportName).
     const numeral = options.SectionNumbers ? roman[sectionIndex] + ". " : "";
-    sections.push({ Id: "sec-" + section.Key, Title: numeral + section.Name, Body: body });
+    sections.push({ Id: "sec-" + section.Key, Title: numeral + (section.ExportName || section.Name), Body: body });
     sectionIndex += 1;
   }
   const sectionHtml = sections.map((section) =>
@@ -902,21 +1536,65 @@ export function BuildWordHtml(Options, ForPreview = false) {
         "</tbody></table>";
     }
   }
-  // Build the optional URL directory appendix.
+  // Build the optional URL directory appendix — every unique http(s) link
+  // in the document, exactly like the classic's print-friendly directory:
+  // the classic's ExtractLinkLabel resolves each anchor by priority —
+  // its title attribute (the citation badges become "0 citations
+  // (Semantic Scholar)"), its aria-label, then the visible text, with
+  // generic texts ("Repository", "Open", bare URLs…) resolved to the
+  // owning item's heading, so the directory reads with the item titles.
   let directoryHtml = "";
   if (options.UrlDirectory) {
-    // Collect every project link not excluded.
+    // The classic's generic link texts that resolve to the parent item.
+    const genericTexts = ["click to open", "open", "playlist", "learn more", "review portal", "read more", "journal", "repository", "code", "docs", "open or download", "more information (click to open)", "more information", ""];
+    // Walk the composed content sequentially, tracking the current
+    // item's title (the last resume-position-title before each link).
+    const content = header + tocHtml + snapshotHtml + sectionHtml;
+    const seen = new Set();
     const directory = [];
-    for (const project of Projects) {
-      for (const link of project.Links || []) {
-        if (!options.ExcludeExternal || !/github\.com|youtube\.com|youtu\.be/i.test(link.Url)) {
-          directory.push({ Label: project.Title, Url: link.Url });
-        }
+    let currentTitle = Profile.Name;
+    const tokenRe = /<div class="resume-position-title">([\s\S]*?)<\/div>|<a([^>]*)href="(https?:[^"\\]+)"([^>]*)>([\s\S]*?)<\/a>/g;
+    for (const match of content.matchAll(tokenRe)) {
+      if (match[1] !== undefined) {
+        // A new item heading becomes the fallback label context.
+        currentTitle = match[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+        continue;
       }
+      const before = match[2] || "";
+      const url = match[3];
+      const after = match[4] || "";
+      const text = match[5].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+      if (seen.has(url)) {
+        continue;
+      }
+      seen.add(url);
+      if (options.ExcludeExternal && /github\.com|youtube\.com|youtu\.be/i.test(url)) {
+        continue;
+      }
+      // The classic's label priority: the anchor's title attribute (the
+      // citation badges' "N citations (Semantic Scholar)"), then its
+      // aria-label (action verbs stripped), then non-generic text, else
+      // the owning item's heading, else the hostname.
+      const attrs = before + " " + after;
+      const titleAttr = (attrs.match(/title="([^"]*)"/) || [])[1];
+      const ariaLabel = (attrs.match(/aria-label="([^"]*)"/) || [])[1];
+      const lower = text.toLowerCase();
+      const isGeneric = !text || genericTexts.includes(lower) || /^(https?:|doi\.org|link\.springer)/i.test(text);
+      let label;
+      if (titleAttr && !genericTexts.includes(String(titleAttr).toLowerCase())) {
+        label = titleAttr;
+      } else if (ariaLabel && !genericTexts.includes(String(ariaLabel).toLowerCase())) {
+        label = String(ariaLabel).replace(/^(visit|view|watch|access|open|download)\s+/i, "").trim();
+      } else if (!isGeneric) {
+        label = text;
+      } else {
+        label = currentTitle || HostnameOf(url);
+      }
+      directory.push({ Label: label || url, Url: url });
     }
     if (directory.length) {
-      directoryHtml = "<h2 class=\"resume-section-title\" id=\"url-directory\">URL Directory</h2>" +
-        "<ul>" + directory.map((item) => "<li>" + EscapeHtml(item.Label) + ": <a href=\"" + EscapeHtml(item.Url) + "\">" + EscapeHtml(PrettyUrl(item.Url, options)) + "</a></li>").join("") + "</ul>";
+      directoryHtml = "<h2 class=\"resume-section-title\" id=\"url-directory\">URL Directory (For Printed Copies)</h2>" +
+        "<ul>" + directory.map((item) => "<li><strong>" + EscapeHtml(CleanText(item.Label, options)) + ": </strong><span>" + EscapeHtml(CleanText(item.Url, options)) + "</span></li>").join("") + "</ul>";
     }
   }
   // Build the optional acronym glossary appendix.
@@ -984,8 +1662,8 @@ export function BuildWordHtml(Options, ForPreview = false) {
     const marginPt = ConvertMarginToPoints(options.Margin || "0.75in");
     const pageSize = String(paperSize).trim().split(/\s+/);
     return "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>Live Preview</title><style>" +
-      "html { background: #f3f2f1; } " +
-      "body { margin: 0; padding: 16px; background: #f3f2f1; } " +
+      "html { background: #f3f2f1; overscroll-behavior: none; } " +
+      "body { margin: 0; padding: 16px; background: #f3f2f1; overscroll-behavior: none; } " +
       ".WordPage { width: " + pageSize[0] + "; min-height: " + (pageSize[1] || pageSize[0]) + "; padding: " + marginPt + "; background: #ffffff; box-shadow: 0 0 10px rgba(0,0,0,0.15); margin: 0 auto 16px; box-sizing: border-box; } " +
       GetWordFriendlyStyles(options) + "</style></head><body><div class=\"WordPage\">" +
       watermarkVml + pageContent + "</div></body></html>";

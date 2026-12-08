@@ -3,10 +3,16 @@
 // a co-author network loaded on demand from the Crossref API.
 //
 // The map is honest about what it shows: dots sit on the publishers'
-// headquarters cities, sized by how many of the CV's outputs ran there.
-// The network is real data when the visitor clicks load: every fetched
-// DOI returns its author list on api.crossref.org.
-import { useMemo, useState } from "react";
+// headquarters cities, sized by how many of the CV's outputs ran there,
+// and it auto-zooms and scales to the plotted cities so the cluster of
+// publisher homes fills the box instead of shrinking into a corner of an
+// empty world map.
+//
+// The network is real data when the visitor clicks load: every DOI is
+// asked about on api.crossref.org in a handful of batched filter queries
+// (far friendlier to Crossref's rate limits than one request per DOI —
+// one-per-DOI is what used to 429 and report "34 lookups failed").
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { FaGlobeAmericas, FaProjectDiagram } from "react-icons/fa";
 
 import { BookChapters, ConferencePapers, Papers } from "@/Data/DataIndex";
@@ -29,6 +35,10 @@ const Homes = [
   { Key: "acm", City: "New York, USA", Lat: 40.71, Lon: -74.01 },
 ];
 
+// The whole-world map box every city is projected onto.
+const WorldWidth = 720;
+const WorldHeight = 300;
+
 // Project a latitude/longitude pair onto the SVG map box.
 function Project(lat, lon, width, height) {
   const x = ((lon + 180) / 360) * width;
@@ -36,9 +46,31 @@ function Project(lat, lon, width, height) {
   return { X: x, Y: y };
 }
 
-// The world map card: publisher-home dots sized by output counts.
+// The world map card: publisher-home dots sized by output counts, with
+// the viewBox auto-zoomed onto the plotted cities (the publishers cluster
+// in Europe and the US Northeast — on the full world map they all crowd
+// into one corner; the zoom scales the dots, labels, and graticule to
+// fill the card).
 function PublicationMap() {
   const { t } = useLang();
+  // Track the rendered map-box width so the dots and labels can be
+  // scaled to readable on-screen sizes whatever the column width is
+  // (the auto-zoomed viewBox maps onto the full box, never a horizontal
+  // scroll strip).
+  const boxRef = useRef(null);
+  const [boxWidth, setBoxWidth] = useState(0);
+  useLayoutEffect(() => {
+    const box = boxRef.current;
+    if (!box || typeof ResizeObserver === "undefined") {
+      return undefined;
+    }
+    const observer = new ResizeObserver((entries) => {
+      const width = entries[0] ? entries[0].contentRect.width : 0;
+      setBoxWidth(width > 0 ? width : 0);
+    });
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, []);
   // Count the outputs per publisher home from the venue strings.
   const cities = useMemo(() => {
     const venues = [...Papers, ...ConferencePapers, ...BookChapters].map((entry) => entry.Venue || "");
@@ -50,15 +82,13 @@ function PublicationMap() {
       counts.set(label, (counts.get(label) || 0) + 1);
     }
     // Project every home city onto the map box.
-    const width = 720;
-    const height = 300;
     return Array.from(counts.entries())
       .map(([label, count]) => {
         const home = Homes.find((entry) => entry.City === label);
         if (!home) {
           return null;
         }
-        const point = Project(home.Lat, home.Lon, width, height);
+        const point = Project(home.Lat, home.Lon, WorldWidth, WorldHeight);
         return { Count: count, Label: label, X: point.X, Y: point.Y };
       })
       .filter(Boolean)
@@ -67,36 +97,186 @@ function PublicationMap() {
   const max = Math.max(1, ...cities.map((city) => city.Count));
   const others = (Papers.length + ConferencePapers.length + BookChapters.length) - cities.reduce((sum, city) => sum + city.Count, 0);
 
-  // Render the map: a light graticule, the home dots, and the legend.
+  // Auto-zoom and scale: bound the plotted cities, pad the box, keep the
+  // world's 12:5 aspect (so nothing distorts), and clamp it to the world.
+  const zoom = useMemo(() => {
+    if (!cities.length) {
+      return { X: 0, Y: 0, W: WorldWidth, H: WorldHeight };
+    }
+    const xs = cities.map((city) => city.X);
+    const ys = cities.map((city) => city.Y);
+    const minX = Math.min(...xs);
+    const maxX = Math.max(...xs);
+    const minY = Math.min(...ys);
+    const maxY = Math.max(...ys);
+    const padX = Math.max(34, (maxX - minX) * 0.26);
+    const padY = Math.max(26, (maxY - minY) * 0.26);
+    let needW = (maxX - minX) + padX * 2;
+    let needH = (maxY - minY) + padY * 2;
+    // Fit to the world's aspect ratio (720:300 = 12:5) so the zoom never
+    // stretches the map; the larger requirement wins.
+    if (needW / needH < WorldWidth / WorldHeight) {
+      needW = needH * (WorldWidth / WorldHeight);
+    } else {
+      needH = needW / (WorldWidth / WorldHeight);
+    }
+    // A floor on the zoom: a single-city cluster still keeps context.
+    if (needW < 210) {
+      needW = 210;
+      needH = needW / (WorldWidth / WorldHeight);
+    }
+    // Never zoom past the whole world.
+    needW = Math.min(needW, WorldWidth);
+    needH = Math.min(needH, WorldHeight);
+    // Center on the cities' centroid, clamped inside the world box.
+    const centerX = (minX + maxX) / 2;
+    const centerY = (minY + maxY) / 2;
+    const X = Math.max(0, Math.min(WorldWidth - needW, centerX - needW / 2));
+    const Y = Math.max(0, Math.min(WorldHeight - needH, centerY - needH / 2));
+    return { X, Y, W: needW, H: needH };
+  }, [cities]);
+
+  // The graticule inside the zoomed box: meridians every 72 units and
+  // parallels every 75 units (the world's 30-degree steps) that intersect
+  // the visible window.
+  const meridians = useMemo(() => {
+    const lines = [];
+    for (let x = 0; x <= WorldWidth; x += 72) {
+      if (x >= zoom.X - 1 && x <= zoom.X + zoom.W + 1) {
+        lines.push(x);
+      }
+    }
+    return lines;
+  }, [zoom]);
+  const parallels = useMemo(() => {
+    const lines = [];
+    for (let y = 0; y <= WorldHeight; y += 75) {
+      if (y >= zoom.Y - 1 && y <= zoom.Y + zoom.H + 1) {
+        lines.push(y);
+      }
+    }
+    return lines;
+  }, [zoom]);
+  const equatorVisible = 150 >= zoom.Y - 1 && 150 <= zoom.Y + zoom.H + 1;
+
+  // The render scale: how many screen pixels one map unit occupies once
+  // the zoomed viewBox is stretched over the measured box width. Every
+  // on-screen size below is authored in pixels and divided by it, so the
+  // dots, labels, and spacing stay readable at every column width.
+  const scale = Math.min(2.2, Math.max(0.45, (boxWidth > 0 ? boxWidth / zoom.W : 1)));
+  const ToUnits = (px) => px / scale;
+
+  // The label layout: each city's name sits beside its dot, clamped
+  // inside the zoomed box (a label that would run past the right edge
+  // flips to the dot's left side), placed into one of three vertical
+  // bands (below, above, and higher above the dot) through greedy
+  // collision checks so the dense European cluster never stacks into
+  // one unreadable line. The width estimate (5.6 px per character at
+  // the 10px label font) is what the clamps check against. The
+  // computation is a handful of arithmetic per city — recomputing it on
+  // render (no memo) keeps the scale dependency honest and warning-free.
+  const labels = (() => {
+    const rightEdge = zoom.X + zoom.W;
+    const leftEdge = zoom.X;
+    const sorted = [...cities].sort((a, b) => a.X - b.X);
+    // The occupied horizontal spans per band: below, above, higher.
+    const bands = [[], [], []];
+    const placed = new Map();
+    for (const city of sorted) {
+      const radiusU = ToUnits(4 + (city.Count / max) * 10);
+      const text = city.Label.split(",")[0];
+      const widthU = ToUnits(text.length * 5.6);
+      const gapU = ToUnits(5);
+      let x = city.X + radiusU + gapU;
+      let anchor = "start";
+      if (x + widthU > rightEdge - ToUnits(6)) {
+        // Not enough room on the right — flip to the left of the dot.
+        x = city.X - radiusU - gapU;
+        anchor = "end";
+        if (x - widthU < leftEdge + ToUnits(6)) {
+          // Not enough room on either side — center over the dot.
+          x = city.X;
+          anchor = "middle";
+        }
+      }
+      // The label's horizontal span (accounting for the anchor).
+      const x1 = anchor === "end" ? x - widthU : (anchor === "middle" ? x - widthU / 2 : x);
+      const x2 = x1 + widthU;
+      // The three candidate bands: below the dot, just above it, and
+      // one step higher; take the first without a horizontal collision.
+      const candidates = [
+        city.Y + radiusU + ToUnits(9),
+        city.Y - radiusU - ToUnits(6),
+        city.Y - radiusU - ToUnits(22),
+      ];
+      let y = candidates[0];
+      for (let bandIndex = 0; bandIndex < candidates.length; bandIndex += 1) {
+        const candidateY = candidates[bandIndex];
+        const clash = bands[bandIndex].some(([a, b]) => x1 < b + gapU && a - gapU < x2);
+        if (!clash) {
+          y = candidateY;
+          break;
+        }
+      }
+      // Clamp the chosen band inside the zoomed box.
+      if (y < zoom.Y + ToUnits(12)) {
+        y = city.Y + radiusU + ToUnits(9);
+      } else if (y > zoom.Y + zoom.H - ToUnits(6)) {
+        y = city.Y - radiusU - ToUnits(6);
+      }
+      // Record the occupied span in the band the label actually sits in.
+      const chosenBand = y > city.Y ? 0 : (y < city.Y - ToUnits(15) ? 2 : 1);
+      bands[chosenBand].push([x1, x2]);
+      placed.set(city.Label, { Anchor: anchor, FontUnits: ToUnits(10), Key: city.Label, Text: text, X: x, Y: y });
+    }
+    // Return the labels in the cities' (count-sorted) order.
+    return cities.map((city) => placed.get(city.Label)).filter(Boolean);
+  })();
+
+  // Render the map: the zoomed graticule, the home dots, and the legend.
   return (
     <div className="card">
       <h3 className="card-title">{t("Where It Is Published")}</h3>
       <p className="chart-sub">
         {t("The")} {Papers.length + ConferencePapers.length + BookChapters.length} {t("indexed outputs by publisher home city — hover a dot for the exact count.")}
       </p>
-      <div className="map-box">
-        <svg aria-label={t("Publisher home cities world map")} role="img" viewBox="0 0 720 300">
-          {/* The graticule: meridians and parallels every 30 degrees. */}
-          {Array.from({ length: 11 }, (_, index) => (
-            <line className="map-grid" key={"v" + index} x1={index * 72} x2={index * 72} y1={0} y2={300}/>
+      <div className="map-box" ref={boxRef}>
+        <svg aria-label={t("Publisher home cities world map")} role="img" viewBox={zoom.X + " " + zoom.Y + " " + zoom.W + " " + zoom.H}>
+          {/* The graticule: the meridians and parallels visible in the
+              zoomed window, every 30 degrees of the world. */}
+          {meridians.map((x) => (
+            <line className="map-grid" key={"v" + x} x1={x} x2={x} y1={zoom.Y} y2={zoom.Y + zoom.H}/>
           ))}
-          {Array.from({ length: 5 }, (_, index) => (
-            <line className="map-grid" key={"h" + index} x1={0} x2={720} y1={index * 75} y2={index * 75}/>
+          {parallels.map((y) => (
+            <line className="map-grid" key={"h" + y} x1={zoom.X} x2={zoom.X + zoom.W} y1={y} y2={y}/>
           ))}
-          {/* The equator, slightly stronger. */}
-          <line className="map-grid map-equator" x1={0} x2={720} y1={150} y2={150}/>
+          {/* The equator, slightly stronger, when the zoom shows it. */}
+          {equatorVisible ? (
+            <line className="map-grid map-equator" x1={zoom.X} x2={zoom.X + zoom.W} y1={150} y2={150}/>
+          ) : null}
           {cities.map((city) => (
             <g key={city.Label}>
               <circle
                   className="map-dot"
                   cx={city.X}
                   cy={city.Y}
-                  r={4 + (city.Count / max) * 10}
+                  r={ToUnits(4 + (city.Count / max) * 10)}
               >
                 <title>{city.Label + " — " + city.Count + " outputs"}</title>
               </circle>
-              <text className="map-label" x={city.X + 10} y={city.Y + 4}>{city.Label.split(",")[0]}</text>
             </g>
+          ))}
+          {/* The labels render after the dots so their halo sits on top
+              of every dot it touches. */}
+          {labels.map((label) => (
+            <text
+                className="map-label"
+                key={label.Key}
+                style={{ fontSize: label.FontUnits.toFixed(2) + "px" }}
+                textAnchor={label.Anchor}
+                x={label.X}
+                y={label.Y}
+            >{label.Text}</text>
           ))}
         </svg>
       </div>
@@ -104,14 +284,38 @@ function PublicationMap() {
         {cities.slice(0, 8).map((city) => (
           <li key={city.Label}>{city.Label} — <strong>{city.Count}</strong></li>
         ))}
-        {others > 0 ? <li>Other venues — <strong>{others}</strong></li> : null}
+        {others > 0 ? <li>{t("Other venues — ")}<strong>{others}</strong></li> : null}
       </ul>
     </div>
   );
 }
 
-// The co-author network: fetch author lists from Crossref for each DOI,
-// then draw the authors who share the most papers with the CV owner.
+// Ask Crossref about a batch of DOIs in ONE filter query (the filter ORs
+// repeated doi: clauses), returning the matched works or null on any
+// failure. One request per ~40 DOIs instead of one per DOI keeps the
+// load inside Crossref's rate limits — the per-DOI pattern is what
+// tripped 429s and left the graph built from a fraction of the data.
+async function FetchAuthorBatch(dois) {
+  const url = "https://api.crossref.org/works?filter="
+    + dois.map((doi) => "doi:" + doi).join(",")
+    + "&rows=100&select=DOI,author&mailto=cv@hossambalaha.github.io";
+  try {
+    const response = await fetch(url, { headers: { Accept: "application/json" } });
+    if (!response.ok) {
+      return null;
+    }
+    const payload = await response.json();
+    const items = payload && payload.message && payload.message.items;
+    return Array.isArray(items) ? items : null;
+  } catch {
+    // Network failure, timeout, or CORS block for this whole batch.
+    return null;
+  }
+}
+
+// The co-author network: fetch author lists from Crossref for every DOI
+// (batched), then draw the authors who share the most papers with the
+// CV owner.
 function CoAuthorNetwork() {
   const { t } = useLang();
   // Hold the load state and the computed graph.
@@ -124,28 +328,55 @@ function CoAuthorNetwork() {
     setState("loading");
     setError("");
     try {
-      // Take every DOI-bearing output (the journal papers carry most).
-      const withDoi = [...Papers, ...ConferencePapers, ...BookChapters]
-        .flatMap((entry) => (entry.Links || [])
-          .filter((link) => /doi\.org/i.test(link.Url))
-          .map((link) => link.Url.replace(/^https?:\/\/doi\.org\//i, "")))
-        .slice(0, 40);
+      // Collect the unique DOI-bearing outputs (deduped — the same DOI
+      // can appear on more than one link).
+      const seen = new Set();
+      const withDoi = [];
+      for (const entry of [...Papers, ...ConferencePapers, ...BookChapters]) {
+        for (const link of entry.Links || []) {
+          const match = String(link.Url || "").match(/doi\.org\/(10\.[^\s?#]+)/i);
+          if (!match) {
+            continue;
+          }
+          const doi = match[1].replace(/\/$/, "");
+          if (!seen.has(doi)) {
+            seen.add(doi);
+            withDoi.push(doi);
+          }
+        }
+      }
+      // Fetch in serialized batches of forty with a pause and one retry
+      // each — a burst of parallel queries can trip a 429 and silently
+      // undercount the graph.
       const authorSets = [];
-      for (const doi of withDoi) {
-        const response = await fetch("https://api.crossref.org/works/" + encodeURIComponent(doi) + "?mailto=cv@hossambalaha.github.io");
-        if (!response.ok) {
+      let matched = 0;
+      let failed = 0;
+      for (let index = 0; index < withDoi.length; index += 40) {
+        const batch = withDoi.slice(index, index + 40);
+        let items = await FetchAuthorBatch(batch);
+        if (!items) {
+          await new Promise((resolve) => window.setTimeout(resolve, 1200));
+          items = await FetchAuthorBatch(batch);
+        }
+        if (!items) {
+          failed += batch.length;
           continue;
         }
-        const payload = await response.json();
-        const authors = (payload.message.author || []).map((author) =>
-          [author.given, author.family].filter(Boolean).join(" ")).filter(Boolean);
-        if (authors.length) {
-          authorSets.push(authors);
+        matched += items.length;
+        for (const item of items) {
+          const authors = (item.author || []).map((author) =>
+            [author.given, author.family].filter(Boolean).join(" ")).filter(Boolean);
+          if (authors.length) {
+            authorSets.push(authors);
+          }
+        }
+        if (index + 40 < withDoi.length) {
+          await new Promise((resolve) => window.setTimeout(resolve, 600));
         }
       }
       if (!authorSets.length) {
         setState("idle");
-        setError("No author data came back from Crossref (offline or rate-limited) — try again later.");
+        setError(t("Could not reach api.crossref.org — the network, an extension, or the browser blocked it (or Crossref rate-limited it). Try again later."));
         return;
       }
       // Count the co-appearances of every author with the owner.
@@ -176,7 +407,9 @@ function CoAuthorNetwork() {
         X: cx + Math.cos(node.Angle) * radius,
         Y: cy + Math.sin(node.Angle) * radius,
       }));
-      setGraph({ Nodes: nodes, Papers: authorSets.length });
+      // The reported figure: how many DOI lookups built this graph and
+      // how many were skipped (unmatched or unreachable batches).
+      setGraph({ Nodes: nodes, Papers: matched, Failed: failed, Total: withDoi.length });
       setState("loaded");
     } catch (loadError) {
       setState("idle");
@@ -221,7 +454,8 @@ function CoAuthorNetwork() {
             ))}
           </svg>
           <p className="page-footnote">
-            Built from {graph.Papers} DOI lookups on api.crossref.org. Node size = shared papers.
+            {t("Built from")} {graph.Papers} {t("DOI lookups. Node size = shared papers.")}
+            {graph.Failed ? " " + graph.Failed + " " + t("lookups failed and were skipped.") : ""}
           </p>
         </div>
       )}

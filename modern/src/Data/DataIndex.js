@@ -39,15 +39,49 @@ const ScholarTokens = {
 };
 
 function ResolveScholarTokens(text) {
+  // Null-safe: an absent field must stay absent — String(undefined) would
+  // leak the literal text "undefined" into the page and every export.
+  if (text == null) {
+    return text;
+  }
   return String(text).replace(/\{\{(Scholar:[A-Za-z0-9]+)\}\}/g, (whole, key) => (
     Object.prototype.hasOwnProperty.call(ScholarTokens, key) ? ScholarTokens[key] : whole
   ));
 }
 
+// Join a value that may be a paragraph array into one text block with
+// real paragraph breaks (JSON exports store multi-paragraph text as a
+// list; a raw array would render comma-joined in React and in exports).
+function JoinParagraphs(value) {
+  if (Array.isArray(value)) {
+    return value.map((part) => String(part || "").trim()).filter(Boolean).join("\n\n");
+  }
+  return value;
+}
+
 const ProfileResolved = {
   ...ProfileRaw,
+  // Text blocks that may arrive as paragraph arrays join with real
+  // paragraph breaks (React would comma-join a raw array child).
+  Biography: ResolveScholarTokens(JoinParagraphs(ProfileRaw.Biography)),
+  LongBiography: ResolveScholarTokens(JoinParagraphs(ProfileRaw.LongBiography)),
+  Summary: ResolveScholarTokens(JoinParagraphs(ProfileRaw.Summary)),
+  Headline: ResolveScholarTokens(JoinParagraphs(ProfileRaw.Headline)),
+  SecondaryHeadline: ResolveScholarTokens(JoinParagraphs(ProfileRaw.SecondaryHeadline)),
   Contact: (ProfileRaw.Contact || []).map((item) => ({ ...item, Text: ResolveScholarTokens(item.Text) })),
-  Awards: (ProfileRaw.Awards || []).map((award) => ({ ...award, Title: ResolveScholarTokens(award.Title) })),
+  Awards: (ProfileRaw.Awards || []).map((award) => ({
+    ...award,
+    Title: ResolveScholarTokens(award.Title),
+    Org: ResolveScholarTokens(JoinParagraphs(award.Org)),
+    Time: ResolveScholarTokens(JoinParagraphs(award.Time)),
+  })),
+  Experience: (ProfileRaw.Experience || []).map((role) => ({ ...role, Org: ResolveScholarTokens(JoinParagraphs(role.Org)) })),
+  Education: (ProfileRaw.Education || []).map((degree) => ({
+    ...degree,
+    Title: ResolveScholarTokens(JoinParagraphs(degree.Title)),
+    Org: ResolveScholarTokens(JoinParagraphs(degree.Org)),
+    Description: ResolveScholarTokens(JoinParagraphs(degree.Description)),
+  })),
 };
 import ScholarService from "@data/ScholarlyService.json";
 import ScholarStats from "@data/ScholarStats.json";

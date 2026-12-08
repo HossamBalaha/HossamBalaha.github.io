@@ -23,15 +23,22 @@
       "Org": "Mansoura Engineering Journal",
       "Time": "2026-Present",
       "Location": "Mansoura University, Egypt",
-      "Description": "Oversee manuscript evaluation workflows, coordinate peer review processes, and ensure adherence to publication ethics and quality standards for engineering research submissions. Certificate of Appreciation (August 2026): In sincere recognition of outstanding dedication and valuable contributions as an Associate Editor of Mansoura Engineering Journal, signed by Prof. Sherif El Badawy, Editor-in-Chief. Open or Download",
-      "CertificateUrl": "assets/certifications/MansouraEngineeringJournalCertificateOfAppreciation.pdf"
+      "Description": "Oversee manuscript evaluation workflows, coordinate peer review processes, and ensure adherence to publication ethics and quality standards for engineering research submissions.",
+      "CertificateUrl": "assets/certifications/MansouraEngineeringJournalCertificateOfAppreciation.pdf",
+      "Links": [
+        {
+          "Label": "Certificate of Appreciation (August 2026): In sincere recognition of outstanding dedication and valuable contributions as an Associate Editor of Mansoura Engineering Journal, signed by Prof. Sherif El Badawy, Editor-in-Chief",
+          "DisplayText": "Open or Download",
+          "Url": "assets/certifications/MansouraEngineeringJournalCertificateOfAppreciation.pdf"
+        }
+      ]
     },
     {
       "Title": "Editorial Community Member",
       "Org": "Discover Editorial Community (Springer Nature)",
       "Time": "2026-Present",
       "Location": "Online / Global",
-      "Description": "Contribute to Springer Nature's open scholarly network, participating in editorial discussions, reviewer training initiatives, and community-driven improvements to peer-review practices. IEEE Access IEEE IEEE Transactions on Cybernetics IEEE Journal of Ambient Intelligence and Humanized Computing Springer Multimedia Tools and Applications Springer Soft Computing Springer Cognitive Computation Springer Environment, Systems and Decisions Springer Arabian Journal for Science and Engineering Springer Artificial Intelligence Review Springer Processes MDPI Electronics MDPI Informatics in Medicine Unlocked Elsevier Computers in Biology and Medicine Elsevier ISA Transactions Elsevier Frontiers in Neuroinformatics Frontiers Frontiers in Public Health Frontiers Applied Artificial Intelligence Taylor & Francis Connection Science Taylor & Francis PeerJ Computer Science PeerJ International Journal of Intelligent Systems Wiley Computational Intelligence and Neuroscience Hindawi Machine Graphics and Vision SGGW The Imaging Science Journal Taylor & Francis",
+      "Description": "Contribute to Springer Nature's open scholarly network, participating in editorial discussions, reviewer training initiatives, and community-driven improvements to peer-review practices.",
       "CertificateUrl": ""
     }
   ],

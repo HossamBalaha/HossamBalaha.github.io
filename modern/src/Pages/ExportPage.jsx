@@ -6,6 +6,7 @@
 // view, and the live CV QR code.
 import { useMemo, useState } from "react";
 import { FaAddressBook, FaBookOpen, FaBoxOpen, FaChartLine, FaCode, FaCopy, FaDice, FaDownload, FaEnvelope, FaEnvelopeOpenText, FaFileAlt, FaFileCode, FaFileCsv, FaFileWord, FaMarkdown, FaPrint, FaQrcode, FaQuoteRight, FaStar } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 import { DownloadExportBundle } from "@/Utils/Bundle";
 import { toast } from "sonner";
 
@@ -30,29 +31,30 @@ import {
   CopyToClipboard,
   DownloadTextFile,
   PickRandomPublication,
+  PublicationSlug,
 } from "@/Utils/Exports";
 import { DownloadWordDocument } from "@/Utils/WordExport";
 
 import { useLang } from "@/Data/LanguageContext";
 
 // Run a named text export with a success toast.
-function RunExport(builder, fileName, mime, label) {
+function RunExport(builder, fileName, mime, label, t) {
   try {
     DownloadTextFile(fileName, builder(), mime);
-    toast.success(label + " downloaded.");
+    toast.success(label + " " + t("downloaded."));
   } catch {
-    toast.error("The " + label + " export failed.");
+    toast.error(t("The") + " " + label + " " + t("export failed."));
   }
 }
 
 // Copy a built text with a toast.
-function CopyBuilt(builder, label) {
+function CopyBuilt(builder, label, t) {
   try {
     CopyToClipboard(builder()).then((ok) => {
-      toast[ok ? "success" : "error"](ok ? label + " copied to the clipboard." : "Could not copy the " + label + ".");
+      toast[ok ? "success" : "error"](ok ? label + " " + t("copied to the clipboard.") : t("Could not copy the") + " " + label + ".");
     });
   } catch {
-    toast.error("Could not copy the " + label + ".");
+    toast.error(t("Could not copy the") + " " + label + ".");
   }
 }
 
@@ -87,12 +89,15 @@ export default function ExportPage() {
   // Hold the citation tool state: paper, style, and the copied text.
   const [paperIndex, setPaperIndex] = useState(0);
   const [style, setStyle] = useState("apa");
-  // Hold the email composer state.
+  // Hold the email composer state: the active template plus its subject
+  // and body, translated into the active interface language.
   const [template, setTemplate] = useState("collaboration");
-  const [emailSubject, setEmailSubject] = useState(EmailTemplates.collaboration.Subject);
-  const [emailBody, setEmailBody] = useState(EmailTemplates.collaboration.Body);
+  const [emailSubject, setEmailSubject] = useState(() => t(EmailTemplates.collaboration.Subject));
+  const [emailBody, setEmailBody] = useState(() => t(EmailTemplates.collaboration.Body));
   // Hold the random paper pick.
   const [randomPaper, setRandomPaper] = useState(null);
+  // The router navigator for the random-paper browse action.
+  const navigate = useNavigate();
 
   // The live cover letter for the current form.
   const letter = useMemo(() => BuildCoverLetter(form), [form]);
@@ -108,10 +113,10 @@ export default function ExportPage() {
     setBusy(true);
     try {
       await DownloadWordDocument(options);
-      toast.success("Word CV downloaded.");
+      toast.success(t("Word CV downloaded."));
       setWordOpen(false);
     } catch (error) {
-      toast.error("The Word export failed: " + (error && error.message ? error.message : "unknown error"));
+      toast.error(t("The Word export failed:") + " " + (error && error.message ? error.message : t("unknown error")));
     } finally {
       setBusy(false);
     }
@@ -122,11 +127,12 @@ export default function ExportPage() {
     setForm((current) => ({ ...current, [key]: value }));
   }
 
-  // Switch the email template and its subject/body.
+  // Switch the email template and its subject/body (translated into the
+  // active interface language).
   function UpdateTemplate(key) {
     setTemplate(key);
-    setEmailSubject(EmailTemplates[key].Subject);
-    setEmailBody(EmailTemplates[key].Body);
+    setEmailSubject(t(EmailTemplates[key].Subject));
+    setEmailBody(t(EmailTemplates[key].Body));
   }
 
   // The export cards, grouped by purpose.
@@ -137,8 +143,8 @@ export default function ExportPage() {
       Desc: "One click: the Word CV plus BibTeX, RIS, CSV, and the JSON Resume, zipped together.",
       Run: () => {
         DownloadExportBundle()
-          .then(() => toast.success("Complete bundle downloaded."))
-          .catch((error) => toast.error("The bundle failed: " + (error && error.message ? error.message : "unknown error")));
+          .then(() => toast.success(t("Complete bundle downloaded.")))
+          .catch((error) => toast.error(t("The bundle failed:") + " " + (error && error.message ? error.message : t("unknown error"))));
       },
     },
     {
@@ -151,7 +157,7 @@ export default function ExportPage() {
       Icon: FaBookOpen,
       Name: t("BibTeX (.bib)"),
       Desc: "Every journal article, conference paper, and book chapter with DOIs.",
-      Run: () => RunExport(BuildBibTeX, "Hossam_Magdy_Balaha_Publications.bib", "text/plain;charset=utf-8", "BibTeX"),
+      Run: () => RunExport(BuildBibTeX, "Hossam_Magdy_Balaha_Publications.bib", "text/plain;charset=utf-8", "BibTeX", t),
     },
     {
       Icon: FaStar,
@@ -168,41 +174,41 @@ export default function ExportPage() {
         }
         const entries = BuildStarredBibTeX(starred);
         if (!entries) {
-          toast.error("No starred publications yet — star a few on the Publications page first.");
+          toast.error(t("No starred publications yet — star a few on the Publications page first."));
           return;
         }
-        RunExport(() => entries, "Hossam_Magdy_Balaha_Starred.bib", "text/plain;charset=utf-8", "Starred BibTeX");
+        RunExport(() => entries, "Hossam_Magdy_Balaha_Starred.bib", "text/plain;charset=utf-8", "Starred BibTeX", t);
       },
     },
     {
       Icon: FaFileAlt,
       Name: t("RIS (.ris)"),
       Desc: "Import the full publication list into Zotero, EndNote, or Mendeley.",
-      Run: () => RunExport(BuildRIS, "Hossam_Magdy_Balaha_Publications.ris", "text/plain;charset=utf-8", "RIS"),
+      Run: () => RunExport(BuildRIS, "Hossam_Magdy_Balaha_Publications.ris", "text/plain;charset=utf-8", "RIS", t),
     },
     {
       Icon: FaFileCsv,
       Name: t("Publications (.csv)"),
       Desc: "A spreadsheet-ready table of type, venue, year, DOI, and URL.",
-      Run: () => RunExport(BuildPublicationsCSV, "Hossam_Magdy_Balaha_Publications.csv", "text/csv;charset=utf-8", "CSV"),
+      Run: () => RunExport(BuildPublicationsCSV, "Hossam_Magdy_Balaha_Publications.csv", "text/csv;charset=utf-8", "CSV", t),
     },
     {
       Icon: FaFileCode,
       Name: t("JSON Resume"),
       Desc: "The standard schema (jsonresume.org) for resume tooling and pipelines.",
-      Run: () => RunExport(() => JSON.stringify(BuildJSONResume(), null, 2), "Hossam_Magdy_Balaha_Resume.json", "application/json", "JSON Resume"),
+      Run: () => RunExport(() => JSON.stringify(BuildJSONResume(), null, 2), "Hossam_Magdy_Balaha_Resume.json", "application/json", "JSON Resume", t),
     },
     {
       Icon: FaMarkdown,
       Name: t("Markdown CV"),
       Desc: "The complete CV as portable Markdown — perfect for GitHub profiles and READMEs.",
-      Run: () => RunExport(BuildMarkdownCV, "Hossam_Magdy_Balaha_CV.md", "text/markdown;charset=utf-8", "Markdown CV"),
+      Run: () => RunExport(BuildMarkdownCV, "Hossam_Magdy_Balaha_CV.md", "text/markdown;charset=utf-8", "Markdown CV", t),
     },
     {
       Icon: FaAddressBook,
       Name: t("vCard (.vcf)"),
       Desc: "Save the contact card straight into a phone or mail client's address book.",
-      Run: () => RunExport(BuildVCard, "Hossam_Magdy_Balaha.vcf", "text/vcard;charset=utf-8", "vCard"),
+      Run: () => RunExport(BuildVCard, "Hossam_Magdy_Balaha.vcf", "text/vcard;charset=utf-8", "vCard", t),
     },
     {
       Icon: FaPrint,
@@ -251,7 +257,7 @@ export default function ExportPage() {
       <section className="card export-tool" id="citation-formatter">
         <h2 className="card-title" id="citation-formatter"><FaQuoteRight aria-hidden="true"/> {t("Citation Formatter")}</h2>
         <p className="export-desc">
-          Pick any journal article and a citation style — the formatted citation updates live and copies in one click.
+          {t("Pick any journal article and a citation style — the formatted citation updates live and copies in one click.")}
         </p>
         <div className="citation-tool">
           <label>
@@ -284,6 +290,7 @@ export default function ExportPage() {
               onClick={() => CopyBuilt(
                 () => (style === "bibtex" ? BuildBibTeXEntry(Papers[paperIndex]) : citationText),
                 "citation",
+                t,
               )}
               type="button"
           >
@@ -299,15 +306,15 @@ export default function ExportPage() {
           <h2 className="card-title" id="metrics-snippet"><FaChartLine aria-hidden="true"/> {t("Metrics Snippet")}</h2>
           <p className="export-desc">{t("One line with the live citation metrics, ready to paste anywhere.")}</p>
           <div className="citation-output citation-output-sm">{BuildMetricsLine()}</div>
-          <button className="btn-ghost" onClick={() => CopyBuilt(BuildMetricsLine, "metrics line")} type="button">
-            <FaCopy aria-hidden="true"/> Copy metrics line
+          <button className="btn-ghost" onClick={() => CopyBuilt(BuildMetricsLine, "metrics line", t)} type="button">
+            <FaCopy aria-hidden="true"/> {t("Copy metrics line")}
           </button>
         </div>
         <div className="card export-tool">
           <h2 className="card-title" id="embed-badges"><FaCode aria-hidden="true"/> {t("Embed Badges")}</h2>
           <p className="export-desc">{t("Live citation-stat badges (shields.io) to embed in GitHub READMEs or websites.")}</p>
           <div className="citation-output citation-output-sm"><code>{BuildEmbedBadge()}</code></div>
-          <button className="btn-ghost" onClick={() => CopyBuilt(BuildEmbedBadge, "embed badge")} type="button">
+          <button className="btn-ghost" onClick={() => CopyBuilt(BuildEmbedBadge, "embed badge", t)} type="button">
             <FaCopy aria-hidden="true"/> {t("Copy embed snippet")}
           </button>
         </div>
@@ -326,7 +333,7 @@ export default function ExportPage() {
               <span>{t("Target role")}</span>
               <input
                   onChange={(event) => UpdateField("TargetRole", event.target.value)}
-                  placeholder="e.g., Postdoctoral Researcher in Medical AI"
+                  placeholder={t("e.g., Postdoctoral Researcher in Medical AI")}
                   type="text"
                   value={form.TargetRole}
               />
@@ -335,7 +342,7 @@ export default function ExportPage() {
               <span>{t("Institution / company")}</span>
               <input
                   onChange={(event) => UpdateField("Institution", event.target.value)}
-                  placeholder="e.g., Stanford University"
+                  placeholder={t("e.g., Stanford University")}
                   type="text"
                   value={form.Institution}
               />
@@ -344,7 +351,7 @@ export default function ExportPage() {
               <span>{t("Focus area (optional)")}</span>
               <input
                   onChange={(event) => UpdateField("Focus", event.target.value)}
-                  placeholder="e.g., digital pathology and explainable AI"
+                  placeholder={t("e.g., digital pathology and explainable AI")}
                   type="text"
                   value={form.Focus}
               />
@@ -353,7 +360,7 @@ export default function ExportPage() {
               <span>{t("Extra highlights (optional)")}</span>
               <input
                   onChange={(event) => UpdateField("Highlight", event.target.value)}
-                  placeholder="e.g., Top 2% scientist globally (Stanford/Elsevier)"
+                  placeholder={t("e.g., Top 2% scientist globally (Stanford/Elsevier)")}
                   type="text"
                   value={form.Highlight}
               />
@@ -435,12 +442,21 @@ export default function ExportPage() {
       <section className="card export-tool">
         <h2 className="card-title" id="random-paper"><FaDice aria-hidden="true"/> {t("Random Paper Explorer")}</h2>
         <p className="export-desc">
-          Discover a random publication from the {Papers.length} journal articles — a quick way to sample the research.
+          {t("Discover a random publication from the")} {Papers.length} {t("journal articles — a quick way to sample the research.")}
         </p>
         <div className="letter-actions">
           <button className="btn-primary" onClick={() => setRandomPaper(PickRandomPublication())} type="button">
             <FaDice aria-hidden="true"/> {t("Pick a random paper")}
           </button>
+          {randomPaper ? (
+            <button
+                className="btn-ghost"
+                onClick={() => navigate("/publications#pub-" + PublicationSlug(randomPaper.Title))}
+                type="button"
+            >
+              <FaBookOpen aria-hidden="true"/> {t("Browse this paper")}
+            </button>
+          ) : null}
         </div>
         {randomPaper ? (
           <div className="random-paper-card">

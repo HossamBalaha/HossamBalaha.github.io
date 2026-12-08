@@ -6,11 +6,12 @@
       {
         "Label": "Learn More",
         "Url": "https://delphi.louisville.edu/about-us/advisory-boards"
-      },
-      {
-        "Label": "Roster",
-        "Url": "assets/certifications/UofLDelphiCenterFacultyAdvisoryBoard20262027.pdf"
       }
+    ],
+    "Org": "Delphi Center for Teaching and Learning, University of Louisville 2026-2027",
+    "Details": [
+      "2026-2027",
+      "Speed School of Engineering Representative (Graduate Teaching Assistant)"
     ]
   },
   {
@@ -21,6 +22,11 @@
         "Label": "Review Portal",
         "Url": "https://cflouisville.awardspring.com"
       }
+    ],
+    "Org": "Community Foundation of Louisville 2024-Present (2 Years)",
+    "Details": [
+      "2024-Present (2 Years)",
+      "General Scholarship Program"
     ]
   },
   {
@@ -30,6 +36,11 @@
         "Label": "Learn More",
         "Url": "https://student.louisville.edu/involvement/student-involvement-special-programs/student-involvement-cardinal-cupboard"
       }
+    ],
+    "Org": "University of Louisville",
+    "Details": [
+      "2025-Present",
+      "Food Security Initiative"
     ]
   },
   {
@@ -39,6 +50,11 @@
         "Label": "Learn More",
         "Url": "https://graduate.louisville.edu/admission/connect/ambassadors"
       }
+    ],
+    "Org": "University of Louisville Graduate School 2024-Present",
+    "Details": [
+      "2024-Present",
+      "Student Outreach"
     ]
   },
   {
@@ -48,6 +64,11 @@
         "Label": "Learn More",
         "Url": "https://louisville.campuslabs.com/engage/organization/oasis"
       }
+    ],
+    "Org": "International OASIS, University of Louisville 2024-2025",
+    "Details": [
+      "2024-2025",
+      "International Student Support"
     ]
   },
   {
@@ -57,6 +78,10 @@
         "Label": "Learn More",
         "Url": "https://www.redcrossblood.org/"
       }
+    ],
+    "Org": "American Red Cross (Louisville, KY) Recurring Volunteer",
+    "Details": [
+      "Recurring Volunteer"
     ]
   }
 ]

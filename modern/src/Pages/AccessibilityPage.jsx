@@ -158,8 +158,7 @@ export default function AccessibilityPage() {
             ))}
           </ul>
           <p className="page-footnote">
-            <FaUniversalAccess aria-hidden="true"/> The live rows re-compute every time this page
-            loads, so they always reflect the current palette and content.
+            <FaUniversalAccess aria-hidden="true"/> {t("The live rows re-compute every time this page loads, so they always reflect the current palette and settings.")}
           </p>
         </div>
       </Reveal>

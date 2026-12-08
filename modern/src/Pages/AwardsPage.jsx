@@ -1,6 +1,7 @@
 // The Awards page: scientific awards and recognitions, plus the classic
 // view's neighboring sections — communities and memberships, activities
 // and volunteering, competitions, judging, and scientific academies.
+import { useMemo } from "react";
 import {
   FaBuilding,
   FaHandHoldingHeart,
@@ -9,6 +10,7 @@ import {
 } from "react-icons/fa";
 
 import { EntryCard, PageHeader } from "@/Components/Ui";
+import PageAnalytics from "@/Components/PageAnalytics";
 import Reveal from "@/Components/Reveal";
 import Seo from "@/Components/Seo";
 import { Academies, Communities, Competitions, Galleries, Judgments, Profile, Volunteering } from "@/Data/DataIndex";
@@ -18,6 +20,106 @@ import { useLang } from "@/Data/LanguageContext";
 // Export the Awards page component.
 export default function AwardsPage() {
   const { t } = useLang();
+  // Derive the awards analytics datasets once from the shared data.
+  const analytics = useMemo(() => {
+    // The award years: titles carry the year in parentheses; the Time
+    // field falls back when the title has none.
+    const AwardYear = (award) => {
+      const match = String(award.Title || "").match(/\((\d{4})/);
+      if (match) {
+        return match[1];
+      }
+      return String(award.Time || "").match(/(19|20)\d{2}/)?.[0] || "";
+    };
+    const yearMap = new Map();
+    for (const award of Profile.Awards || []) {
+      const year = AwardYear(award);
+      if (year) {
+        yearMap.set(year, (yearMap.get(year) || 0) + 1);
+      }
+    }
+    const awardsByYear = Array.from(yearMap.entries())
+      .map(([year, count]) => ({ Label: year, Awards: count }))
+      .sort((a, b) => Number(a.Label) - Number(b.Label));
+    // The awarding organizations (top eight by count).
+    const orgMap = new Map();
+    for (const award of Profile.Awards || []) {
+      const org = String(award.Org || "").split(" (")[0];
+      if (org) {
+        orgMap.set(org, (orgMap.get(org) || 0) + 1);
+      }
+    }
+    const awardsByOrg = Array.from(orgMap.entries())
+      .map(([org, count]) => ({ Label: org.length > 26 ? org.slice(0, 24) + "…" : org, Value: count }))
+      .sort((a, b) => b.Value - a.Value)
+      .slice(0, 8);
+    // The recognition timeline: awards, competitions, and judging by year.
+    const timelineMap = new Map();
+    const AddToTimeline = (year, field) => {
+      if (!year) {
+        return;
+      }
+      const row = timelineMap.get(year) || { Label: year, Awards: 0, Competitions: 0, Judging: 0 };
+      row[field] += 1;
+      timelineMap.set(year, row);
+    };
+    for (const award of Profile.Awards || []) {
+      AddToTimeline(AwardYear(award), "Awards");
+    }
+    for (const competition of Competitions) {
+      AddToTimeline(String(competition.Date || "").match(/(19|20)\d{2}/)?.[0] || "", "Competitions");
+    }
+    for (const judgment of Judgments) {
+      AddToTimeline(String(judgment.Date || "").match(/(19|20)\d{2}/)?.[0] || "", "Judging");
+    }
+    const timeline = Array.from(timelineMap.values()).sort((a, b) => Number(a.Label) - Number(b.Label));
+    // The stat strip totals.
+    const statsRow = [
+      { Value: (Profile.Awards || []).length, Label: "Awards & Honors" },
+      { Value: Communities.length, Label: "Communities" },
+      { Value: Volunteering.length, Label: "Volunteering Roles" },
+      { Value: Academies.length, Label: "Academies & Workshops" },
+      { Value: Competitions.length + Judgments.length, Label: "Competitions & Judging" },
+    ];
+    return { statsRow, awardsByYear, awardsByOrg, timeline };
+  }, []);
+
+  // The chart cards for the awards analytics section.
+  const analyticsCharts = [
+    {
+      Id: "awards-by-year",
+      Type: "bar",
+      Title: "Awards by Year",
+      Note: "Official scientific awards and honors by the year they were received.",
+      Data: analytics.awardsByYear,
+      XKey: "Label",
+      Series: [{ Key: "Awards", Name: "Awards" }],
+    },
+    {
+      Id: "awards-by-organization",
+      Type: "hbar",
+      Title: "Awards by Organization",
+      Note: "The institutions and societies behind the honors.",
+      Data: analytics.awardsByOrg,
+      XKey: "Label",
+      LabelWidth: 170,
+      Series: [{ Key: "Value", Name: "Awards" }],
+    },
+    {
+      Id: "recognition-timeline",
+      Type: "bar",
+      Title: "Recognition Timeline",
+      Note: "Awards, competitions, and judging roles stacked by year.",
+      Data: analytics.timeline,
+      XKey: "Label",
+      Series: [
+        { Key: "Awards", Name: "Awards" },
+        { Key: "Competitions", Name: "Competitions" },
+        { Key: "Judging", Name: "Judging" },
+      ],
+      Stacked: true,
+    },
+  ];
   // Render one section per recognition group; every heading carries an id
   // for the On-this-page rail.
   return (
@@ -183,7 +285,7 @@ export default function AwardsPage() {
             <div className="gallery-preview-body">
               <h3 className="card-title">{Galleries.AlbumTitle}</h3>
               <p className="xp-desc">
-                Photos and posters from conferences, ceremonies, and award moments — hosted on Flickr.
+                {t("Photos and posters from conferences, ceremonies, and award moments — hosted on Flickr.")}
               </p>
               <div className="link-row">
                 <a href={Galleries.PhotosAlbumUrl} rel="noopener noreferrer" target="_blank">
@@ -199,6 +301,15 @@ export default function AwardsPage() {
           </article>
         </Reveal>
       ) : null}
+
+      {/* 7. The page analytics: the recognition record at a glance. */}
+      <PageAnalytics
+          Charts={analyticsCharts}
+          Id="awards-analytics"
+          Note="Every figure below is computed live from the shared CV data."
+          Stats={analytics.statsRow}
+          Title="Awards & Honors Analytics"
+      />
     </div>
   );
 }

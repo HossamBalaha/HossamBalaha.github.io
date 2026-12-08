@@ -224,8 +224,8 @@ export default function TopBar({ language, onOpenA11y, onOpenDrawer, onOpenPalet
           className="icon-button"
           onClick={onToggleTheme}
           title={theme === "auto"
-            ? "Theme: auto (follows your system) — click for light"
-            : theme === "light" ? "Theme: light — click for dark" : "Theme: dark — click for auto"}
+            ? t("Theme: auto (follows your system) — click for light")
+            : theme === "light" ? t("Theme: light — click for dark") : t("Theme: dark — click for auto")}
           type="button"
       >
         {theme === "auto"

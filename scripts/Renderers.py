@@ -341,24 +341,26 @@ def RenderScholarRankings(data):
     lines.append(contentIndent + "      <tbody>")
     for row in rows:
         lines.append(contentIndent + "      <tr>")
+        # Each cell repeats its column header in data-label so the phone
+        # stacked-card layout can render the label left of the value.
         cells = [
-            ("td", row.get("Topic", "")),
-            ("badge", row.get("Window", "")),
-            ("td", row.get("WorldRank", "")),
-            ("td", row.get("NationalRank", "")),
-            ("td", row.get("Percentile", "")),
-            ("td", row.get("ImpactScore", "")),
-            ("td", row.get("DIndex", "")),
-            ("td", row.get("HIndex", "")),
+            ("td", "Research Topic", row.get("Topic", "")),
+            ("badge", "Window", row.get("Window", "")),
+            ("td", "World Rank", row.get("WorldRank", "")),
+            ("td", "National Rank", row.get("NationalRank", "")),
+            ("td", "Percentile", row.get("Percentile", "")),
+            ("td", "Impact Score", row.get("ImpactScore", "")),
+            ("td", "D-Index", row.get("DIndex", "")),
+            ("td", "H-Index", row.get("HIndex", "")),
         ]
-        for cellType, value in cells:
+        for cellType, label, value in cells:
             if cellType == "badge":
-                lines.append(contentIndent + "        <td><span class=\"badge\">" + Escape(value) + "</span></td>")
+                lines.append(contentIndent + "        <td data-label=\"" + label + "\"><span class=\"badge\">" + Escape(value) + "</span></td>")
             else:
-                lines.append(contentIndent + "        <td>" + Escape(value) + "</td>")
+                lines.append(contentIndent + "        <td data-label=\"" + label + "\">" + Escape(value) + "</td>")
         certificateUrl = row.get("CertificateUrl", "")
         if certificateUrl:
-            lines.append(contentIndent + "        <td>")
+            lines.append(contentIndent + "        <td data-label=\"Certificate\">")
             lines.append(contentIndent + "          <a")
             lines.append(contentIndent + "              class=\"doi-link\"")
             lines.append(contentIndent + "              href=\"" + Escape(certificateUrl) + "\"")
@@ -366,7 +368,7 @@ def RenderScholarRankings(data):
             lines.append(contentIndent + "          >Download</a>")
             lines.append(contentIndent + "        </td>")
         else:
-            lines.append(contentIndent + "        <td></td>")
+            lines.append(contentIndent + "        <td data-label=\"Certificate\"></td>")
         lines.append(contentIndent + "      </tr>")
     lines.append(contentIndent + "      </tbody>")
     lines.append(contentIndent + "    </table>")

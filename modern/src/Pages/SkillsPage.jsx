@@ -1,10 +1,11 @@
 // The Skills & Tools page: the full engineering and research toolbox,
 // grouped by category with live search and category quick-filters, plus
-// usage-derived meters that count where each skill appears across the
+// a closing analytics section (stat strip + charts) computed from the
 // CV's own projects, publications, applications, and courses.
 import { useMemo, useState } from "react";
 import { FaBrain, FaBook, FaChartBar, FaCode, FaCogs, FaGraduationCap, FaMicroscope, FaMobileAlt, FaPalette, FaServer } from "react-icons/fa";
 
+import PageAnalytics from "@/Components/PageAnalytics";
 import { PageHeader } from "@/Components/Ui";
 import Reveal from "@/Components/Reveal";
 import Seo from "@/Components/Seo";
@@ -26,7 +27,7 @@ const IconMap = {
   teacher: FaGraduationCap,
 };
 
-// Build the corpus the usage meters count against: every project,
+// Build the corpus the usage analytics count against: every project,
 // publication, application, and taught course in the shared data.
 const Corpus = [
   ...Projects.map((item) => [item.Title, item.Badge ? item.Badge.Text : ""].join(" ")),
@@ -52,15 +53,12 @@ export default function SkillsPage() {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState("All");
 
-  // Derive the category list and the filtered groups from the data, with
-  // a usage count per skill.
+  // Derive the category list and the filtered groups from the data.
   const { categories, totalItems } = useMemo(() => {
     const needle = query.trim().toLowerCase();
     const list = Skills.map((category) => ({
       ...category,
-      Items: category.Items
-        .filter((item) => !needle || item.toLowerCase().includes(needle))
-        .map((item) => ({ Name: item, Usage: CountUsage(item) })),
+      Items: category.Items.filter((item) => !needle || item.toLowerCase().includes(needle)),
     })).filter((category) => category.Items.length > 0);
     return { categories: list, totalItems: Skills.reduce((sum, category) => sum + category.Items.length, 0) };
   }, [query]);
@@ -68,7 +66,85 @@ export default function SkillsPage() {
   // Show the group matching the active filter (or every group on "All").
   const visible = active === "All" ? categories : categories.filter((category) => category.Category === active);
 
-  // Render the page with its filter bar and the category groups.
+  // Derive the page analytics once from the shared data: the stat strip,
+  // the per-category tool counts, the most-used tools across the CV's
+  // own outputs, and the coverage split.
+  const analytics = useMemo(() => {
+    const totalTools = Skills.reduce((sum, category) => sum + category.Items.length, 0);
+    // Per-category tool counts (and the tools with at least one CV
+    // mention for the coverage split).
+    const perCategory = [];
+    let mentioned = 0;
+    for (const category of Skills) {
+      perCategory.push({ Label: category.Category, Value: category.Items.length });
+      for (const item of category.Items) {
+        if (CountUsage(item) > 0) {
+          mentioned += 1;
+        }
+      }
+    }
+    perCategory.sort((a, b) => b.Value - a.Value);
+    // The most-used tools across the CV's own outputs.
+    const topUsed = [];
+    for (const category of Skills) {
+      for (const item of category.Items) {
+        const usage = CountUsage(item);
+        if (usage > 0) {
+          topUsed.push({ Label: item, Value: usage });
+        }
+      }
+    }
+    topUsed.sort((a, b) => b.Value - a.Value || a.Label.localeCompare(b.Label));
+    const top = topUsed.slice(0, 10);
+    const statsRow = [
+      { Value: totalTools, Label: "Tools in the toolbox" },
+      { Value: Skills.length, Label: "Categories" },
+      { Value: mentioned, Label: "Tools with CV evidence" },
+      { Value: perCategory[0] ? perCategory[0].Label : "—", Label: "Largest category" },
+      { Value: top[0] ? top[0].Value : 0, Label: "Mentions of the top tool" },
+    ];
+    const coverageData = [
+      { Label: "Backed by CV outputs", Value: mentioned },
+      { Label: "Listed without CV mention", Value: totalTools - mentioned },
+    ];
+    return { statsRow, perCategory, top, coverageData };
+  }, []);
+
+  // The chart cards for the closing analytics section.
+  const analyticsCharts = [
+    {
+      Id: "skills-category-counts",
+      Type: "hbar",
+      Title: "Tools per Category",
+      Note: "How many tools each toolbox category carries.",
+      Data: analytics.perCategory,
+      XKey: "Label",
+      LabelWidth: 150,
+      Series: [{ Key: "Value", Name: "Tools" }],
+    },
+    {
+      Id: "skills-top-used",
+      Type: "hbar",
+      Title: "Most-Used Tools",
+      Note: "Where a tool appears across the CV's own projects, publications, applications, and taught courses.",
+      Data: analytics.top,
+      XKey: "Label",
+      LabelWidth: 150,
+      Series: [{ Key: "Value", Name: "CV outputs mentioning it" }],
+    },
+    {
+      Id: "skills-coverage",
+      Type: "donut",
+      Title: "Skills Backed by CV Evidence",
+      Note: "How many tools the CV's own outputs actually mention.",
+      Data: analytics.coverageData,
+      XKey: "Label",
+      Series: [{ Key: "Value", Name: "Tools" }],
+    },
+  ];
+
+  // Render the page with its filter bar, the category groups, and the
+  // closing analytics section.
   return (
     <div>
       <Seo
@@ -106,17 +182,9 @@ export default function SkillsPage() {
         ))}
       </div>
 
-      {/* The usage-meter legend. */}
-      <p className="page-footnote">
-        The meter under each tool counts how many of the CV's own projects, publications,
-        applications, and taught courses mention it — a usage-derived indicator, not a
-        self-rated proficiency.
-      </p>
-
-      {/* The category groups with their usage-metered tool tags. */}
+      {/* The category groups with their tool tags. */}
       {visible.map((category, index) => {
         const Icon = IconMap[category.Icon] || FaCogs;
-        const maxUsage = Math.max(1, ...category.Items.map((item) => item.Usage));
         return (
           <Reveal delay={index * 45} key={category.Category}>
             <section className="card skill-category" id={"skills-" + category.Category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}>
@@ -127,17 +195,7 @@ export default function SkillsPage() {
               </h3>
               <div className="skills-tags">
                 {category.Items.map((item) => (
-                  <span
-                      className="skill-usage"
-                      key={item.Name}
-                      title={item.Usage + " of the CV's outputs mention " + item.Name}
-                  >
-                    <span className="skill-tag">{item.Name}</span>
-                    <span aria-hidden="true" className="skill-usage-meter">
-                      <span className="skill-usage-fill" style={{ width: Math.round((item.Usage / maxUsage) * 100) + "%" }}/>
-                    </span>
-                    <span aria-hidden="true" className="skill-usage-count">{item.Usage || ""}</span>
-                  </span>
+                  <span className="skill-tag" key={item}>{item}</span>
                 ))}
               </div>
             </section>
@@ -151,6 +209,16 @@ export default function SkillsPage() {
           No tools match “{query}”. Try “PyTorch”, “React”, or “LaTeX”.
         </div>
       ) : null}
+
+      {/* The page analytics: the toolbox at a glance, right before the
+          global cite-this-page widget. */}
+      <PageAnalytics
+          Charts={analyticsCharts}
+          Id="skills-analytics"
+          Note="Every figure below is computed live from the shared CV data."
+          Stats={analytics.statsRow}
+          Title="Skills & Tools Analytics"
+      />
     </div>
   );
 }

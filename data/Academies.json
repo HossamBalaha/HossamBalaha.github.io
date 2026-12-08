@@ -4,37 +4,40 @@
     "Org": "University of Louisville",
     "Time": "Link: More Information (Click to Open)",
     "Details": [
-      "Link: More Information (Click to Open)"
+      "Cohort: Spring 2025",
+      "Date: March 2025"
     ],
     "Links": [
       {
         "Label": "More Information (Click to Open)",
         "Url": "https://graduate.louisville.edu/plan-programs-and-events/publishing-academy"
       }
-    ]
+    ],
+    "Description": "The Publishing Academy is a six-week program that helps graduate students navigate academic publishing. Through online sessions led by faculty and librarians, participants learn about peer review, authors' rights, publishing agreements, and selecting venues. Interdisciplinary panels provide insights from tenured and early-career faculty. Topics include citation impact, copyright, open access, writing for publication, and AI in publishing. Participants complete a publishing workbook, gain practical strategies, and receive a certificate for their transcript and CV. The program is a collaboration between the Graduate School and University Libraries."
   },
   {
     "Title": "GTA Academy Part 2: Advanced Concepts and Strategies in Post-Secondary Teaching",
     "Org": "University of Louisville",
     "Time": "Link: More Information (Click to Open)",
     "Details": [
-      "Link: More Information (Click to Open)"
+      "Cohort: Spring 2025",
+      "Date: March 2025"
     ],
     "Links": [
       {
         "Label": "More Information (Click to Open)",
         "Url": "https://louisville.edu/graduate/plan/gta-academy"
       }
-    ]
+    ],
+    "Description": "Part 2 of the GTA Academy, titled \"Advanced Concepts and Strategies in Post-Secondary Teaching,\" s a semester-long series of sessions designed to build on existing understanding, experience and skills in teaching and learning at the post-secondary level. Graduate students who have completed a prior GTA Academy, as well as those who have completed a course in college teaching or have a degree in teaching, are invited to apply to this more in-depth series of sessions designed to provide graduate students an opportunity to learn about college teaching in a deeper and more interactive way."
   },
   {
     "Title": "Fall 2024 Graduate Teaching Assistant (GTA) Academy Part I: Introduction to Teaching in Higher Education",
     "Org": "University of Louisville",
     "Time": "Link: More Information (Click to Open)",
     "Details": [
-      "Link: More Information (Click to Open)",
-      "LinkedIn (University of Louisville Graduate School): More Information (Click to Open)",
-      "--> --> <!--"
+      "Cohort: Fall 2024",
+      "Date: December 2024"
     ],
     "Links": [
       {
@@ -45,16 +48,16 @@
         "Label": "More Information (Click to Open)",
         "Url": "https://www.linkedin.com/posts/university-of-louisville-graduate-school_congratulations-to-the-fall-2024-community-activity-7283149047404658688-gjx5"
       }
-    ]
+    ],
+    "Description": "Part 1 of the GTA Academy, titled \"Introduction to Teaching in Higher Education,\" is a semester-long series consisting of nine sessions conducted in the fall. It aims to introduce graduate students to the fundamentals of college teaching. The program includes collaborative learning with faculty mentors who are experts in teaching. The sessions cover essential topics such as learning, motivation, and student development theories; assessment methods; proactive classroom management; assignment and lesson design; crafting a teaching philosophy statement; and practice teaching with peers. Upon completion, participants will have developed a teaching toolkit, a teaching philosophy statement, a teaching portfolio, and gained experience through a mini-teaching opportunity."
   },
   {
     "Title": "Fall 2024 Community Engagement Academy (Part I)",
     "Org": "University of Louisville",
     "Time": "Link: More Information (Click to Open)",
     "Details": [
-      "Link: More Information (Click to Open)",
-      "LinkedIn (University of Louisville Graduate School): More Information (Click to Open)",
-      "--> --> <!--"
+      "Cohort: Fall 2024",
+      "Date: November 2024"
     ],
     "Links": [
       {
@@ -65,16 +68,16 @@
         "Label": "More Information (Click to Open)",
         "Url": "https://www.linkedin.com/posts/university-of-louisville-graduate-school_graduateteaching-uofl-gta-activity-7284646644367687680-ky7x"
       }
-    ]
+    ],
+    "Description": "Part 1 of the Community Engagement Academy is a semester-long program that introduces graduate students to key concepts, methods, and considerations in community-engaged scholarship. It is interdisciplinary, open to all academic disciplines, and involves collaboration between the Graduate School and campus faculty and staff."
   },
   {
     "Title": "Research Mentoring Program and Mentoring Academy (Part I)",
     "Org": "University of Louisville",
     "Time": "Link: More Information (Click to Open)",
     "Details": [
-      "Link: More Information (Click to Open)",
-      "LinkedIn (University of Louisville Graduate School): More Information (Click to Open)",
-      "--> --> <!--"
+      "Cohort: Summer 2024",
+      "Date: June 2024"
     ],
     "Links": [
       {
@@ -85,6 +88,7 @@
         "Label": "More Information (Click to Open)",
         "Url": "https://www.linkedin.com/posts/university-of-louisville-graduate-school_uofl-research-mentorship-activity-7262884388999151618-hh5r"
       }
-    ]
+    ],
+    "Description": "The Research Mentoring Program, spearheaded by Drs. Linda Fuselier and Michelle Rodems, emerged as the winning proposal in the Design Think Shark Tank at the University of Louisville during 2020-2021, aligned with the institution's strategic planning initiatives. Funded by an awarded grant, this program encompasses three parts, starting with \"Developing Skills & Building Confidence.\""
   }
 ]

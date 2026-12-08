@@ -517,6 +517,9 @@ html.anim-ready .reveal.reveal-in {
     padding: 18px;
     position: fixed;
     z-index: 210;
+    /* Wheel and touch gestures on the scrim's own chrome can never
+       chain into the page behind the overlay. */
+    overscroll-behavior: none;
 }
 
 .shortcuts-card {
@@ -1235,6 +1238,8 @@ html.anim-ready .reveal.reveal-in {
 
 .word-modal-body {
     overflow-y: auto;
+    /* Contain wheel/touch overscroll so gestures never chain to the page. */
+    overscroll-behavior: contain;
     padding: 18px;
 }
 
@@ -1291,6 +1296,10 @@ html.anim-ready .reveal.reveal-in {
     display: grid;
     gap: 6px 14px;
     grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    /* Breathing room above the flag grid — e.g., the space between the
+       accent-color row and the "Ultra-Tight Layout" checkbox that
+       follows it on the Layout & Theme tab. */
+    margin-top: var(--mv-space-3, 14px);
 }
 
 .word-option-check {
@@ -1432,9 +1441,22 @@ html.anim-ready .reveal.reveal-in {
 }
 
 /* ---------- 19. Responsive adjustments ---------- */
+/* The On-this-page rail: while it is visible (from 1280px up) its fixed
+   column is reserved with padding so no card or chart ever renders
+   beneath the rail. On very wide screens the centered 1080px column
+   clears the rail naturally and the reserved padding is released. */
 @media (min-width: 1280px) {
     .app-main .page-toc {
         display: block;
+    }
+
+    .app-main .app-content {
+        padding-right: 256px;
+    }
+}
+@media (min-width: 1816px) {
+    .app-main .app-content {
+        padding-right: var(--mv-space-6);
     }
 }
 
@@ -1764,6 +1786,8 @@ html.anim-ready [data-motion="reduce"] .reveal {
     grid-template-columns: minmax(280px, 0.85fr) minmax(420px, 1.5fr);
     max-height: calc(86vh - 130px);
     overflow: hidden;
+    /* The whole modal acts as its own scroll boundary. */
+    overscroll-behavior: contain;
 }
 
 .word-modal-columns .word-modal-body {
@@ -2140,6 +2164,8 @@ html.anim-ready [data-motion="reduce"] .reveal {
     grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
     max-height: 320px;
     overflow-y: auto;
+    /* Contain overscroll gestures inside the sections grid. */
+    overscroll-behavior: contain;
 }
 
 .word-section-card {
@@ -3567,40 +3593,11 @@ a.freshness-link:hover {
     border-color: var(--mv-primary);
 }
 
-/* ---------- 45. Round 7: skill usage meters, talk embeds, carousel,
-   read-time chips, audit icons ---------- */
-.skill-usage {
-    align-items: center;
-    display: inline-flex;
-    gap: 6px;
-    margin: 3px 0;
-}
-
-.skill-usage .skill-tag {
-    margin: 0;
-}
-
-.skill-usage-meter {
-    background: var(--mv-border);
-    border-radius: 999px;
-    height: 4px;
-    overflow: hidden;
-    width: 44px;
-}
-
-.skill-usage-fill {
-    background: var(--mv-primary);
-    border-radius: 999px;
-    display: block;
-    height: 100%;
-}
-
-.skill-usage-count {
-    color: var(--mv-muted);
-    font-size: 0.66rem;
-    font-weight: 700;
-    min-width: 12px;
-}
+/* ---------- 45. Round 7: talk embeds, carousel, read-time chips,
+   audit icons ---------- */
+/* The per-skill usage meters were removed from the Skills & Tools page:
+   the tags render bare (the usage numbers live in the page analytics
+   charts at the end instead). */
 
 .talk-card {
     display: flex;
@@ -3743,8 +3740,11 @@ a.freshness-link:hover {
     background: linear-gradient(180deg, rgba(125, 211, 252, 0.10), rgba(125, 211, 252, 0.04));
     border: 1px solid var(--mv-border);
     border-radius: var(--mv-radius-sm);
+    /* The auto-zoomed map always fits the card's column exactly: no
+       min-width, no horizontal scroll strip hiding the right side of
+       the zoomed window on narrow screens. */
     max-width: 100%;
-    min-width: 420px;
+    width: 100%;
 }
 
 .map-grid {
@@ -3765,8 +3765,14 @@ a.freshness-link:hover {
 }
 
 .map-label {
-    fill: var(--mv-muted);
+    fill: var(--mv-ink);
     font-size: 10px;
+    /* A surface-colored halo keeps city names readable when a label
+       touches a dot or the graticule. */
+    paint-order: stroke;
+    stroke: var(--mv-surface);
+    stroke-linejoin: round;
+    stroke-width: 3px;
 }
 
 .map-legend {
@@ -4407,26 +4413,21 @@ h2.result-group-label:hover .section-copy-link,
     padding: 10px;
 }
 
-/* The Surprise-me pick flash. */
+/* The Surprise-me pick flash: a bright, unmissable two-second focus —
+   an accent ring, a soft tint, and a gentle pulse, exactly the
+   "color it for a beat" treatment the deep-link browse asks for. */
 @keyframes surprise-flash {
-    0%, 100% { box-shadow: 0 0 0 0 transparent; }
-    35% { box-shadow: 0 0 0 5px var(--mv-accent-soft); }
+    0% { box-shadow: 0 0 0 0 transparent; background-color: transparent; }
+    12% { box-shadow: 0 0 0 4px var(--mv-primary), 0 0 18px 6px var(--mv-accent-soft); background-color: var(--mv-accent-soft); }
+    55% { box-shadow: 0 0 0 3px var(--mv-primary), 0 0 10px 3px var(--mv-accent-soft); background-color: var(--mv-accent-soft); }
+    100% { box-shadow: 0 0 0 0 transparent; background-color: transparent; }
 }
 
 .entry-anchor.surprise-flash {
-    animation: surprise-flash 1.6s ease;
+    animation: surprise-flash 2s ease;
     border-radius: var(--mv-radius-md);
-}
-
-/* The Surprise-me pick flash. */
-@keyframes surprise-flash {
-    0%, 100% { box-shadow: 0 0 0 0 transparent; }
-    35% { box-shadow: 0 0 0 5px var(--mv-accent-soft); }
-}
-
-.entry-anchor.surprise-flash {
-    animation: surprise-flash 1.6s ease;
-    border-radius: var(--mv-radius-md);
+    outline: 2px solid var(--mv-primary);
+    outline-offset: 2px;
 }
 
 /* The keyword word cloud. */

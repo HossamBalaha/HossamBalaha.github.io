@@ -61,16 +61,16 @@ function BuildMilestones() {
   // The latest conference talk.
   const talkYears = ConferenceTalks.map(YearOf).filter(Boolean).sort((a, b) => a - b);
   if (talkYears.length) {
-    items.push({ Year: talkYears[talkYears.length - 1], Title: "Conference talks ongoing", Sub: ConferenceTalks.length + " talks since " + talkYears[0], Type: "conference" });
+    items.push({ Year: talkYears[talkYears.length - 1], Title: "Conference talks ongoing", Sub: ConferenceTalks.length + " ×", Type: "conference" });
   }
   // The authored books.
   if (Books.length) {
-    items.push({ Year: YearOf(Books[Books.length - 1].Time), Title: "Authored " + Books.length + " book" + (Books.length > 1 ? "s" : ""), Sub: "Authored books", Type: "paper" });
+    items.push({ Year: YearOf(Books[Books.length - 1].Time), Title: "Authored books", Sub: Books.length + " ×", Type: "paper" });
   }
   // The first certification.
   if (Certifications.length) {
     const first = Certifications[Certifications.length - 1];
-    items.push({ Year: YearOf(first.Time), Title: "Certifications ongoing", Sub: Certifications.length + " certifications", Type: "cert" });
+    items.push({ Year: YearOf(first.Time), Title: "Certifications ongoing", Sub: Certifications.length + " ×", Type: "cert" });
   }
   // Drop empty-year entries, then sort newest-first for the rail.
   return items.filter((item) => item.Year > 0).sort((a, b) => b.Year - a.Year);
@@ -92,7 +92,7 @@ export default function TimelineRail() {
             <span aria-hidden="true" className="timeline-dot"/>
             <span className="timeline-year">{item.Year}</span>
             <span className="timeline-body">
-              <span className="timeline-text">{item.Title}</span>
+              <span className="timeline-text">{t(item.Title)}</span>
               {item.Sub ? <span className="timeline-sub">{t(item.Sub)}</span> : null}
             </span>
           </li>

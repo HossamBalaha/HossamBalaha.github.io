@@ -183,22 +183,22 @@ function AppShell({ Prefs, Speech }) {
   actionRef.current = (action) => {
     if (action === "theme") {
       ToggleTheme();
-      toast.success("Theme toggled.");
+      toast.success(Lang.t("Theme toggled."));
     } else if (action === "contrast") {
       ToggleContrast();
-      toast.success("High contrast toggled.");
+      toast.success(Lang.t("High contrast toggled."));
     } else if (action === "dyslexia") {
       ToggleDyslexia();
-      toast.success("Dyslexia-friendly font toggled.");
+      toast.success(Lang.t("Dyslexia-friendly font toggled."));
     } else if (action === "guide") {
       Prefs.ToggleGuide();
-      toast.success("Reading guide toggled.");
+      toast.success(Lang.t("Reading guide toggled."));
     } else if (action === "motion") {
       Prefs.ToggleReduceMotion();
-      toast.success("Reduce motion toggled.");
+      toast.success(Lang.t("Reduce motion toggled."));
     } else if (action === "focus") {
       Prefs.ToggleFocusMode();
-      toast.success("Focus mode toggled.");
+      toast.success(Lang.t("Focus mode toggled."));
     } else if (action === "speech") {
       Speech.ToggleSpeak();
     } else if (action === "a11y") {
@@ -272,11 +272,11 @@ function AppShell({ Prefs, Speech }) {
     Speak: () => {
       const result = Speech.ToggleSpeak();
       if (result === "unsupported") {
-        toast.error("Read-aloud is not supported in this browser.");
+        toast.error(Lang.t("Read-aloud is not supported in this browser."));
       }
     },
     Top: () => window.scrollTo({ behavior: "smooth", top: 0 }),
-  }), [AdjustFont, RunPrefAction, Speech, ToggleContrast, ToggleDyslexia, ToggleTheme]));
+  }), [AdjustFont, Lang, RunPrefAction, Speech, ToggleContrast, ToggleDyslexia, ToggleTheme]));
 
   // The deep-link bridge: copied section links carry #section-id after
   // the route; land on that heading once the page has painted.
@@ -373,13 +373,13 @@ function AppShell({ Prefs, Speech }) {
           back out without remembering the keyboard shortcut. */}
       {Prefs.FocusMode ? (
         <button
-            aria-label="Exit focus mode"
+            aria-label={Lang.t("Exit focus mode")}
             className="focus-exit"
             onClick={() => Prefs.ToggleFocusMode()}
-            title="Exit focus mode (Shift+F)"
+            title={Lang.t("Exit focus mode (Shift+F)")}
             type="button"
         >
-          <FaCompress aria-hidden="true"/> Exit focus mode
+          <FaCompress aria-hidden="true"/> {Lang.t("Exit focus mode")}
         </button>
       ) : null}
 
@@ -395,7 +395,7 @@ function AppShell({ Prefs, Speech }) {
           OnClose={() => setA11yOpen(false)}
           OnReset={() => {
             Prefs.ResetAll();
-            toast.success("All preferences were reset.");
+            toast.success(Lang.t("All preferences were reset."));
           }}
           OnShortcuts={() => {
             setA11yOpen(false);

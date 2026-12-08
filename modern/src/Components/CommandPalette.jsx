@@ -6,6 +6,8 @@
 // Results group by kind with an icon tile each; arrow keys move the
 // selection, Enter runs it, Escape closes the palette.
 import { useEffect, useMemo, useRef, useState } from "react";
+
+import { UseScrollLock } from "@/Hooks/UseScrollLock";
 import {
   FaAward,
   FaBolt,
@@ -69,8 +71,15 @@ const GroupLabels = {
   Talk: "Talks & conferences",
 };
 
+// Resolve one group label through the shared translator (identity for English).
+function TGroup(T, label) {
+  return typeof T === "function" ? T(label) : label;
+}
+
 // Export the command palette component.
 export default function CommandPalette({ Actions, OnClose, Open, T }) {
+  // Lock the background page scroll while this overlay is open.
+  UseScrollLock(Open);
   // Hold the query and the selected index.
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(0);
@@ -210,7 +219,7 @@ export default function CommandPalette({ Actions, OnClose, Open, T }) {
               return (
                 <li key={(item.Type || "") + (item.Label || "") + index}>
                   {startsGroup && GroupLabels[item.Type] ? (
-                    <div aria-hidden="true" className="palette-group">{GroupLabels[item.Type]}</div>
+                    <div aria-hidden="true" className="palette-group">{TGroup(T, GroupLabels[item.Type])}</div>
                   ) : null}
                   <div
                       aria-selected={index === selected}
@@ -223,8 +232,8 @@ export default function CommandPalette({ Actions, OnClose, Open, T }) {
                   >
                     <span aria-hidden="true" className="palette-item-icon"><Icon/></span>
                     <span className="palette-item-main">
-                      <span className="palette-item-label">{item.Label}</span>
-                      {item.Subtitle ? <span className="palette-item-sub">{item.Subtitle}</span> : null}
+                      <span className="palette-item-label">{T(item.Label)}</span>
+                      {item.Subtitle ? <span className="palette-item-sub">{T(item.Subtitle)}</span> : null}
                     </span>
                     {index === selected ? (
                       <kbd aria-hidden="true" className="palette-kbd palette-enter-kbd">↵</kbd>

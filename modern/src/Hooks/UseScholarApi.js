@@ -64,12 +64,13 @@ function NormalizeTitle(text) {
 
 // Build the works inventory from the full works list: the per-year
 // histogram, the open-access split, the top venues, the top co-authors,
-// the latest work, and the per-title citation map.
+// the latest work, and the per-title citation and work-id maps.
 function BuildWorksInventory(results) {
   const byYear = new Map();
   const venues = new Map();
   const coAuthors = new Map();
   const citedByTitle = {};
+  const workIdByTitle = {};
   let oaCount = 0;
   let latest = null;
   for (const work of results) {
@@ -99,6 +100,12 @@ function BuildWorksInventory(results) {
       coAuthors.set(name, (coAuthors.get(name) || 0) + 1);
     }
     citedByTitle[NormalizeTitle(work.title)] = work.cited_by_count;
+    // The work's OpenAlex id (e.g. "W7225194446") feeds the export's
+    // per-paper citation badge link, exactly like the classic view's
+    // badges (https://openalex.org/W...).
+    if (work.id) {
+      workIdByTitle[NormalizeTitle(work.title)] = String(work.id).split("/").filter(Boolean).pop();
+    }
   }
   return {
     ByOa: [
@@ -107,6 +114,7 @@ function BuildWorksInventory(results) {
     ],
     ByYear: Array.from(byYear.entries()).map(([Year, Count]) => ({ Count, Year })).sort((a, b) => a.Year - b.Year),
     CitedByTitle: citedByTitle,
+    WorkIdByTitle: workIdByTitle,
     CoAuthors: Array.from(coAuthors.entries())
       .map(([Label, Value]) => ({ Label, Value }))
       .sort((a, b) => b.Value - a.Value)
@@ -209,7 +217,7 @@ export function UseScholarApi() {
       // venues, the co-authors, the latest work, and the per-title
       // citation chips on the Publications page.
       const inventory = authorId
-        ? await FetchJson("https://api.openalex.org/works?filter=author.id:" + authorId + "&sort=publication_year:desc&per_page=200&select=title,publication_year,cited_by_count,open_access,primary_location,authorships&mailto=" + PoliteEmail)
+        ? await FetchJson("https://api.openalex.org/works?filter=author.id:" + authorId + "&sort=publication_year:desc&per_page=200&select=title,publication_year,cited_by_count,open_access,primary_location,authorships,id&mailto=" + PoliteEmail)
         : null;
       // Crossref: the CV's own DOIs, batched (the filter ORs repeated
       // doi: clauses) — the works-by-type histogram and the total

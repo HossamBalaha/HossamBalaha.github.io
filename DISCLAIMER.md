@@ -36,5 +36,5 @@ website or its content. Use of the site is at your own risk.
 
 ## Contact
 
-Spotted something inaccurate? Open a **content correction** issue
-(the issue templates include one) or use the contact details on the CV.
+Spotted something inaccurate? Open a **content correction** issue (the issue templates include one) or use the contact
+details on the CV.

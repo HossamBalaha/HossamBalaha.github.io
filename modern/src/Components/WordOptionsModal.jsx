@@ -7,10 +7,12 @@
 // 6 margins, heading scale, paragraph spacing, DOI display, date
 // format, bullets, publication range, watermark, contact layout,
 // document language, target position, filename suffix, footer version,
-// the job-description matcher, all 55 processing flags, and the classic's
+// the job-description matcher, all 60 processing flags, and the classic's
 // 32-section catalog with select/deselect-all — beside a live preview
 // pane that renders the exact generated document HTML (the same markup
 // the .docx is built from), refreshed with the classic's 400 ms debounce.
+// The Guide tab mirrors the classic's comprehensive export guide, and
+// the background page scroll is locked while the modal is open.
 import { useEffect, useRef, useState } from "react";
 import { FaFileCsv, FaFileWord, FaRedo, FaSlidersH, FaTimes } from "react-icons/fa";
 import { QRCodeCanvas } from "qrcode.react";
@@ -18,6 +20,7 @@ import { FaClipboardCheck, FaSave, FaTrash } from "react-icons/fa";
 import { toast } from "sonner";
 
 import { useLang } from "@/Data/LanguageContext";
+import { UseScrollLock } from "@/Hooks/UseScrollLock";
 
 import {
   BuildBibTeX,
@@ -29,6 +32,7 @@ import {
 import {
   BuildWordHtml,
   DefaultWordOptions,
+  GetSelectGuideEntry,
   ScoreAts,
   WordBulletOptions,
   WordCheckboxOptions,
@@ -37,6 +41,7 @@ import {
   WordDateFormatOptions,
   WordDoiOptions,
   WordFontOptions,
+  WordGuideGroups,
   WordHeadingScaleOptions,
   WordLanguageOptions,
   WordMarginOptions,
@@ -52,14 +57,14 @@ import {
 const PreviewDebounceMs = 400;
 
 // One labelled select row.
-function OptionSelect({ Label, OnChange, Options, Tip, Value }) {
+function OptionSelect({ Label, OnChange, Options, Tip, t, Value }) {
   // Render the labelled select control.
   return (
-    <label className="word-option-select" title={Tip}>
-      <span className="word-option-label">{Label}</span>
+    <label className="word-option-select" title={t(Tip)}>
+      <span className="word-option-label">{t(Label)}</span>
       <select onChange={OnChange} value={Value}>
         {Options.map((option) => (
-          <option key={option.Value} value={option.Value}>{option.Label}</option>
+          <option key={option.Value} value={option.Value}>{t(option.Label)}</option>
         ))}
       </select>
     </label>
@@ -67,12 +72,12 @@ function OptionSelect({ Label, OnChange, Options, Tip, Value }) {
 }
 
 // One labelled text input row.
-function OptionText({ Label, OnChange, Placeholder, Tip, Value }) {
+function OptionText({ Label, OnChange, Placeholder, t, Tip, Value }) {
   // Render the labelled text input.
   return (
-    <label className="word-option-text" title={Tip}>
-      <span className="word-option-label">{Label}</span>
-      <input onChange={OnChange} placeholder={Placeholder} type="text" value={Value}/>
+    <label className="word-option-text" title={t(Tip)}>
+      <span className="word-option-label">{t(Label)}</span>
+      <input onChange={OnChange} placeholder={t(Placeholder)} type="text" value={Value}/>
     </label>
   );
 }
@@ -89,12 +94,12 @@ function OptionCheckbox({ Checked, OnChange, Tip }) {
 }
 
 // One section checkbox card.
-function SectionCheckbox({ Checked, OnChange, NoData, Title }) {
+function SectionCheckbox({ Checked, OnChange, t, Title }) {
   // Render the section toggle card.
   return (
-    <label className={"word-section-card" + (NoData ? " nodata" : "")} title={NoData ? "This section exists only in the classic view's bespoke HTML; the shared-data export has no content for it." : Title}>
-      <input checked={Checked} disabled={NoData} onChange={OnChange} type="checkbox"/>
-      <span>{Title}{NoData ? " (no shared data)" : ""}</span>
+    <label className="word-section-card" title={t(Title)}>
+      <input checked={Checked} onChange={OnChange} type="checkbox"/>
+      <span>{t(Title)}</span>
     </label>
   );
 }
@@ -122,6 +127,8 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
   const [atsReport, setAtsReport] = useState(null);
   // Hold the name typed into the preset saver.
   const [presetName, setPresetName] = useState("");
+  // Lock the background page scroll while the modal is open.
+  UseScrollLock(Open);
   // Hold the user's saved option presets, loaded once from localStorage.
   const [savedPresets, setSavedPresets] = useState(() => {
     try {
@@ -289,7 +296,7 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
   function SetAllSections(value) {
     setOptions((current) => ({
       ...current,
-      Sections: Object.fromEntries(WordSectionCatalog.map((section) => [section.Key, section.NoData ? false : value])),
+      Sections: Object.fromEntries(WordSectionCatalog.map((section) => [section.Key, value])),
     }));
   }
 
@@ -307,7 +314,7 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
       URL.revokeObjectURL(url);
       toast.success(fileName + " downloaded.");
     } catch {
-      toast.error("The export failed.");
+      toast.error(t("The export failed."));
     }
   }
 
@@ -418,7 +425,7 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
               onClick={() => setShowSettings((current) => !current)}
               type="button"
           >
-            <FaSlidersH aria-hidden="true"/> {showSettings ? "Hide settings" : "Customize"}
+            <FaSlidersH aria-hidden="true"/> {showSettings ? t("Hide settings") : t("Customize")}
           </button>
           <span className="word-customize-hint">{t("The preview on the right is the exact document the .docx is built from.")}</span>
           <button
@@ -426,7 +433,7 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
               onClick={RunAtsCheck}
               type="button"
           >
-            <FaClipboardCheck aria-hidden="true"/> ATS score
+            <FaClipboardCheck aria-hidden="true"/> {t("ATS score")}
           </button>
         </div>
 
@@ -448,20 +455,48 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
               ))}
             </div>
 
-            {/* Guide tab. */}
+            {/* Guide tab — the classic view's comprehensive export guide. */}
             {tab === "guide" ? (
               <div className="word-tab-pane">
-                <h4 className="word-guide-title">{t("How this export works")}</h4>
+                <h4 className="word-guide-title">{t("Comprehensive Export Guide")}</h4>
                 <p className="word-guide-text">
-                  Pick a typeface, size, and accent color, choose the paper and margins, and decide exactly which
-                  sections and processing options go into the document. The preview on the right updates live (debounced
-                  like the classic view) and the generated .docx is built from that same markup with html-docx-js — the
-                  same engine the classic view uses.
+                  {t("This guide details every option available. Hover over any label or input to see a native browser tooltip with a detailed description.")}
+                </p>
+                {WordGuideGroups.map((group) => (
+                  <div key={group.Key}>
+                    <h4 className="word-guide-title">{t(group.Title)}</h4>
+                    <ul className="word-guide-list">
+                      {group.Selects.map((selectKey) => {
+                        // Resolve the select's guide label and tip.
+                        const entry = GetSelectGuideEntry(selectKey);
+                        return entry ? (
+                          <li key={selectKey}><strong>{t(entry.Label)}</strong>: {t(entry.Tip)}</li>
+                        ) : null;
+                      })}
+                      {group.Flags.map((flagKey) => {
+                        // Resolve the flag's guide label and tip.
+                        const entry = WordCheckboxOptions.find((option) => option.Key === flagKey);
+                        return entry ? (
+                          <li key={flagKey}><strong>{t(entry.Label)}</strong>: {t(entry.Tip)}</li>
+                        ) : null;
+                      })}
+                      {(group.Texts || []).map((entry) => (
+                        <li key={entry.Label}><strong>{t(entry.Label)}</strong>: {t(entry.Tip)}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+                <h4 className="word-guide-title">{t("5. Sections")}</h4>
+                <ul className="word-guide-list">
+                  <li><strong>{t("Sections to Export")}</strong>: {t("Allows you to selectively include or exclude any specific section of your CV using the checkboxes.")}</li>
+                </ul>
+                <h4 className="word-guide-title">{t("6. Real Word Preview")}</h4>
+                <p className="word-guide-text">
+                  {t("The live preview renders the exact processed HTML that will be exported. This provides a pixel-perfect representation of how Microsoft Word will interpret the document, including margins, fonts, and layout.")}
                 </p>
                 <h4 className="word-guide-title">{t("Recommended ATS preset")}</h4>
                 <p className="word-guide-text">
-                  Calibri 11pt, black accent, US Letter, 0.75in margins, photo off, DOIs as links — then enable
-                  ATS Safe Tables and Flatten Snapshot Table for the strictest parser compatibility.
+                  {t("Calibri 11pt, black accent, US Letter, 0.75in margins, photo off, DOIs as links — then enable ATS Safe Tables and Flatten Snapshot Table for the strictest parser compatibility.")}
                 </p>
               </div>
             ) : null}
@@ -476,6 +511,7 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
                       Options={WordFontOptions}
                       Tip="Selects the primary typeface. Calibri is the gold standard for ATS parsing."
                       Value={options.Font}
+                      t={t}
                   />
                   <OptionSelect
                       Label="Font size"
@@ -483,6 +519,7 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
                       Options={WordSizeOptions}
                       Tip="Adjusts the base text size."
                       Value={options.Size}
+                      t={t}
                   />
                   <OptionSelect
                       Label="Paper size"
@@ -490,6 +527,7 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
                       Options={WordPaperOptions}
                       Tip="Defines the physical page dimensions."
                       Value={options.Paper}
+                      t={t}
                   />
                   <OptionSelect
                       Label="Page margins"
@@ -497,6 +535,7 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
                       Options={WordMarginOptions}
                       Tip="Controls the white space around the page edges."
                       Value={options.Margin}
+                      t={t}
                   />
                   <OptionSelect
                       Label="Heading scale"
@@ -504,6 +543,7 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
                       Options={WordHeadingScaleOptions}
                       Tip="Scales the section heading sizes."
                       Value={options.HeadingScale}
+                      t={t}
                   />
                   <OptionSelect
                       Label="Paragraph spacing"
@@ -511,6 +551,7 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
                       Options={WordParagraphSpacingOptions}
                       Tip="Controls the vertical rhythm between paragraphs and items."
                       Value={options.ParagraphSpacing}
+                      t={t}
                   />
                 </div>
                 <div className="word-color-row">
@@ -520,6 +561,7 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
                       Options={WordColorOptions}
                       Tip="Colors the headings, borders, and links."
                       Value={WordColorOptions.some((option) => option.Value === options.Color) ? options.Color : WordColorOptions[0].Value}
+                      t={t}
                   />
                   <label className="word-option-color" title="Pick any custom accent color.">
                     <span className="word-option-label">{t("Custom")}</span>
@@ -531,12 +573,34 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
                   </label>
                   <span aria-hidden="true" className="word-color-preview" style={{ background: options.Color }}/>
                 </div>
+                {/* The layout flags — the classic pane's four checkboxes. */}
+                <div className="word-option-checks">
+                  {WordCheckboxOptions.filter((option) => option.Pane === "layout").map((option) => (
+                    <OptionCheckbox
+                        Checked={options[option.Key]}
+                        key={option.Key}
+                        OnChange={() => UpdateFlag(option.Key)}
+                        Tip={t(option.Label) + " — " + t(option.Tip)}
+                    />
+                  ))}
+                </div>
               </div>
             ) : null}
 
             {/* Content & Format tab. */}
             {tab === "content" ? (
               <div className="word-tab-pane">
+                {/* The content flags — the classic pane's thirteen checkboxes. */}
+                <div className="word-option-checks">
+                  {WordCheckboxOptions.filter((option) => option.Pane === "content").map((option) => (
+                    <OptionCheckbox
+                        Checked={options[option.Key]}
+                        key={option.Key}
+                        OnChange={() => UpdateFlag(option.Key)}
+                        Tip={t(option.Label) + " — " + t(option.Tip)}
+                    />
+                  ))}
+                </div>
                 <div className="word-option-grid">
                   <OptionSelect
                       Label="DOI display"
@@ -544,6 +608,7 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
                       Options={WordDoiOptions}
                       Tip="How publication DOIs are presented."
                       Value={options.DoiStyle}
+                      t={t}
                   />
                   <OptionSelect
                       Label="Date format"
@@ -551,6 +616,7 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
                       Options={WordDateFormatOptions}
                       Tip="How dates are rendered."
                       Value={options.DateFormat}
+                      t={t}
                   />
                   <OptionSelect
                       Label="Bullet style"
@@ -558,6 +624,7 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
                       Options={WordBulletOptions}
                       Tip="The list bullet character."
                       Value={options.BulletStyle}
+                      t={t}
                   />
                   <OptionSelect
                       Label="Publications"
@@ -565,6 +632,7 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
                       Options={WordPubLimitOptions}
                       Tip="Filters the publication lists."
                       Value={options.PubLimit}
+                      t={t}
                   />
                   <OptionSelect
                       Label="Watermark"
@@ -572,20 +640,7 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
                       Options={WordWatermarkOptions}
                       Tip="A diagonal watermark across every page."
                       Value={options.Watermark}
-                  />
-                  <OptionSelect
-                      Label="Contact layout"
-                      OnChange={(event) => Update("ContactLayout", event.target.value)}
-                      Options={WordContactLayoutOptions}
-                      Tip="How the header contact line is arranged."
-                      Value={options.ContactLayout}
-                  />
-                  <OptionSelect
-                      Label="Document language"
-                      OnChange={(event) => Update("DocumentLanguage", event.target.value)}
-                      Options={WordLanguageOptions}
-                      Tip="The document's language metadata."
-                      Value={options.DocumentLanguage}
+                      t={t}
                   />
                 </div>
                 <OptionText
@@ -594,21 +649,34 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
                     Placeholder="e.g., Senior AI Computer Vision Engineer"
                     Tip="Prints the target role under your name."
                     Value={options.TargetPosition}
-                />
+                t={t}
+                  />
                 <OptionText
                     Label="Filename suffix (optional)"
                     OnChange={(event) => Update("FilenameSuffix", event.target.value)}
                     Placeholder="e.g., Academic_2026"
                     Tip="Appended to the downloaded file name."
                     Value={options.FilenameSuffix}
-                />
-                <OptionText
-                    Label="Footer version (optional)"
-                    OnChange={(event) => Update("FooterVersion", event.target.value)}
-                    Placeholder="e.g., v2.0"
-                    Tip="Adds a version label to the document control footer."
-                    Value={options.FooterVersion}
-                />
+                t={t}
+                  />
+              </div>
+            ) : null}
+
+            {/* Advanced & ATS tab. */}
+            {tab === "advanced" ? (
+              <div className="word-tab-pane">
+                <div className="word-option-checks">
+                  {WordCheckboxOptions.filter((option) => option.Pane === "advanced").map((option) => (
+                    <OptionCheckbox
+                        Checked={options[option.Key]}
+                        key={option.Key}
+                        OnChange={() => UpdateFlag(option.Key)}
+                        Tip={t(option.Label) + " — " + t(option.Tip)}
+                    />
+                  ))}
+                </div>
+                {/* The job description matcher, exactly like the classic's
+                    Advanced pane tail. */}
                 <label className="word-option-text" title="Paste a job description to extract keywords for ATS injection.">
                   <span className="word-option-label">{t("Job description matcher (optional)")}</span>
                   <textarea
@@ -621,31 +689,48 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
               </div>
             ) : null}
 
-            {/* Advanced & ATS tab. */}
-            {tab === "advanced" ? (
-              <div className="word-tab-pane">
-                {WordCheckboxOptions.filter((option) => option.Pane === "advanced").map((option) => (
-                  <OptionCheckbox
-                      Checked={options[option.Key]}
-                      key={option.Key}
-                      OnChange={() => UpdateFlag(option.Key)}
-                      Tip={option.Label + " — " + option.Tip}
-                  />
-                ))}
-              </div>
-            ) : null}
-
             {/* Executive Polish tab. */}
             {tab === "executive" ? (
               <div className="word-tab-pane">
-                {WordCheckboxOptions.filter((option) => option.Pane === "executive").map((option) => (
-                  <OptionCheckbox
-                      Checked={options[option.Key]}
-                      key={option.Key}
-                      OnChange={() => UpdateFlag(option.Key)}
-                      Tip={option.Label + " — " + option.Tip}
+                <div className="word-option-checks">
+                  {WordCheckboxOptions.filter((option) => option.Pane === "executive").map((option) => (
+                    <OptionCheckbox
+                        Checked={options[option.Key]}
+                        key={option.Key}
+                        OnChange={() => UpdateFlag(option.Key)}
+                        Tip={t(option.Label) + " — " + t(option.Tip)}
+                    />
+                  ))}
+                </div>
+                {/* Executive document controls — the classic pane's closing
+                    group: contact layout, document language, and footer
+                    version, plus the three footer flags. */}
+                <div className="word-option-grid">
+                  <OptionSelect
+                      Label="Contact layout"
+                      OnChange={(event) => Update("ContactLayout", event.target.value)}
+                      Options={WordContactLayoutOptions}
+                      Tip="How the header contact line is arranged."
+                      Value={options.ContactLayout}
+                      t={t}
                   />
-                ))}
+                  <OptionSelect
+                      Label="Document language"
+                      OnChange={(event) => Update("DocumentLanguage", event.target.value)}
+                      Options={WordLanguageOptions}
+                      Tip="The document's language metadata."
+                      Value={options.DocumentLanguage}
+                      t={t}
+                  />
+                  <OptionText
+                      Label="Footer version (optional)"
+                      OnChange={(event) => Update("FooterVersion", event.target.value)}
+                      Placeholder="e.g., v2.0"
+                      Tip="Adds a version label to the document control footer."
+                      Value={options.FooterVersion}
+                  t={t}
+                    />
+                </div>
               </div>
             ) : null}
 
@@ -661,8 +746,8 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
                     <SectionCheckbox
                         Checked={options.Sections[section.Key] === true}
                         key={section.Key}
-                        NoData={section.NoData}
                         OnChange={() => UpdateSection(section.Key)}
+                        t={t}
                         Title={section.Name}
                     />
                   ))}
@@ -672,9 +757,9 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
           </div>
 
           {/* Right: the live preview of the generated document. */}
-          <aside aria-label="Live preview" className="word-preview-pane">
+          <aside aria-label={t("Live preview")} className="word-preview-pane">
             <div className="word-preview-pane-bar">
-              Live preview — the exact document, updated as you change the options
+              {t("Live preview — the exact document, updated as you change the options")}
             </div>
             <div className="word-preview-frame" ref={previewFrameRef}>
               <iframe
@@ -734,12 +819,12 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
               disabled={Busy}
               onClick={() => {
                 OnDownload(options).catch((error) => {
-                  toast.error("The Word export failed: " + (error && error.message ? error.message : "unknown error"));
+                  toast.error(t("The Word export failed:") + " " + (error && error.message ? error.message : t("unknown error")));
                 });
               }}
               type="button"
           >
-            {Busy ? "Generating…" : "Generate .docx"}
+            {Busy ? t("Generating…") : t("Generate .docx")}
           </button>
         </footer>
 
@@ -752,13 +837,13 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
                 {atsReport.Score}/100 · {atsReport.Grade}
               </span>
               <button
-                  aria-label="Close the ATS report"
+                  aria-label={t("Close the ATS report")}
                   className="ats-close"
                   onClick={() => setAtsReport(null)}
-                  title="Close the ATS report"
+                  title={t("Close the ATS report")}
                   type="button"
               >
-                <FaTimes aria-hidden="true"/> Close
+                <FaTimes aria-hidden="true"/> {t("Close")}
               </button>
             </div>
             <ul className="ats-list">

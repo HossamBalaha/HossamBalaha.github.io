@@ -93,7 +93,7 @@ export default function TalksPage() {
       <div className="stat-grid">
         <div className="stat-card">
           <span className="stat-value">{ConferenceTalks.length}</span>
-          <span className="stat-label">Invited &amp; Contributed Talks</span>
+          <span className="stat-label">{t("Invited & Contributed Talks")}</span>
         </div>
         <div className="stat-card">
           <span className="stat-value">{new Set(ConferenceTalks.map((talk) => talk.Venue)).size}</span>

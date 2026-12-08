@@ -3,7 +3,7 @@
 ## Supported versions
 
 | Version | Supported |
-| ------- | --------- |
+|---------|-----------|
 | 1.0.x   | Yes       |
 
 This is a static CV website (no server, no database, no user accounts), so
@@ -13,8 +13,7 @@ the attack surface is small — but reports are still welcome.
 
 If you discover a security issue, please report it privately:
 
-1. Open a GitHub Security Advisory
-   (**Security → Advisories → Report a vulnerability** in this repository),
+1. Open a GitHub Security Advisory (**Security → Advisories → Report a vulnerability** in this repository),
    or
 2. Email **hmbala01@louisville.edu** with the details.
 
@@ -32,8 +31,7 @@ We aim to respond within 7 days. Please include:
   and no user-uploaded content. The service worker caches public pages
   only.
 - Third-party client-side assets (icons, fonts) are pinned by version in
-  the built pages; Dependabot watches the npm dependency tree
-  (`modern/package.json`) and the GitHub Actions pins.
+  the built pages; Dependabot watches the npm dependency tree (`modern/package.json`) and the GitHub Actions pins.
 - Report **content** problems (a wrong fact on the CV) through the content
   issue template instead — they are not security issues.
 

@@ -77,6 +77,13 @@ function CollectPublications() {
   return entries;
 }
 
+// Build the stable anchor slug for one publication title — the id used by
+// the publications page cards and the deep links that flash them.
+export function PublicationSlug(Title) {
+  // Lowercase, strip everything but letters and digits, and cap at 60.
+  return String(Title || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60);
+}
+
 // Build a BibTeX file for every publication.
 export function BuildBibTeX() {
   const entries = CollectPublications();

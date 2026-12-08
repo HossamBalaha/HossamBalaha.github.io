@@ -3,12 +3,12 @@
 // or as a sortable, filterable data table with CSV export.
 import { useEffect, useMemo, useState } from "react";
 import { FaDice, FaFileExport, FaLightbulb, FaListUl, FaQuoteRight, FaStar, FaTable } from "react-icons/fa";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 import { EntryCard, FilterBar, PageHeader, TabRow } from "@/Components/Ui";
 import { toast } from "sonner";
 
-import { BuildBibTeXEntry, BuildAPA } from "@/Utils/Exports";
+import { BuildBibTeXEntry, BuildAPA, PublicationSlug } from "@/Utils/Exports";
 import CompareView from "@/Components/CompareView";
 import { CoAuthorNetwork, PublicationMap } from "@/Components/PublicationMap";
 import PublicationTable from "@/Components/PublicationTable";
@@ -38,6 +38,8 @@ function ReadMinutes(groupLabel) {
 // Export the Publications page component.
 export default function PublicationsPage() {
   const { t } = useLang();
+  // Read the route so deep-linked publication anchors can flash their card.
+  const location = useLocation();
   // Hold the active tab, the keyword filter, the year filter, and the view mode.
   const [activeKey, setActiveKey] = useState(PublicationGroups[0].Key);
   const [query, setQuery] = useState("");
@@ -63,6 +65,49 @@ export default function PublicationsPage() {
 
   // The currently flashed random pick (the Surprise me button).
   const [surpriseId, setSurpriseId] = useState("");
+
+  // Deep-link flash: when the route carries #pub-<slug> (from the random
+  // paper picker, the export explorer, or a copied link), switch to the
+  // tab that owns that publication, center its card, and flash it for
+  // ~2 seconds, then settle back to normal.
+  useEffect(() => {
+    const anchor = location.hash ? location.hash.replace(/^#/, "") : "";
+    if (!anchor.startsWith("pub-")) {
+      return undefined;
+    }
+    // Find the entry and the group that owns it.
+    let target = null;
+    let targetGroup = null;
+    for (const group of PublicationGroups) {
+      const found = group.Entries.find((entry) => ("pub-" + PublicationSlug(entry.Title)) === anchor);
+      if (found) {
+        target = found;
+        targetGroup = group;
+        break;
+      }
+    }
+    if (!target) {
+      return undefined;
+    }
+    // Clear any filters and land on the owning tab so the card is visible.
+    setQuery("");
+    setYear("");
+    setActiveKey(targetGroup.Key);
+    // Flash the card, center it after the deep-link bridge settles, and
+    // clear the highlight after roughly two seconds.
+    setSurpriseId(target.Title);
+    const focusTimer = window.setTimeout(() => {
+      const element = document.getElementById(anchor);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }, 420);
+    const clearTimer = window.setTimeout(() => setSurpriseId(""), 2200);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.clearTimeout(clearTimer);
+    };
+  }, [location.hash]);
 
   // The live OpenAlex citation counts (session-cached from Analytics).
   const live = UseScholarApi();
@@ -175,7 +220,7 @@ export default function PublicationsPage() {
                   const pick = filtered[Math.floor(Math.random() * filtered.length)];
                   setSurpriseId(pick.Title);
                   window.requestAnimationFrame(() => {
-                    const element = document.getElementById("pub-" + pick.Title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60));
+                    const element = document.getElementById("pub-" + PublicationSlug(pick.Title));
                     if (element) {
                       element.scrollIntoView({ behavior: "smooth", block: "center" });
                     }
@@ -192,7 +237,7 @@ export default function PublicationsPage() {
           {/* The filtered publication cards, each with a read-time chip. */}
           {filtered.map((entry, index) => (
             <Reveal delay={Math.min(index, 6) * 40} key={entry.Title}>
-              <div className={"entry-anchor" + (entry.Title === surpriseId ? " surprise-flash" : "")} id={"pub-" + entry.Title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60)}>
+              <div className={"entry-anchor" + (entry.Title === surpriseId ? " surprise-flash" : "")} id={"pub-" + PublicationSlug(entry.Title)}>
                 <EntryCard Links={entry.Links} Time={entry.Time} Title={entry.Title} Venue={entry.Venue}>
                 <span
                     className="read-time-chip"
@@ -300,7 +345,7 @@ export default function PublicationsPage() {
 
       {/* Cross-link to the export center. */}
       <p className="page-subtitle" style={{ marginTop: 18 }}>
-        <Link to="/export">Download these lists as BibTeX, RIS, CSV, or Word →</Link>
+        <Link to="/export">{t("Download these lists as BibTeX, RIS, CSV, or Word →")}</Link>
       </p>
     </div>
   );

@@ -169,22 +169,24 @@
     {
       "Title": "Graduate Teaching Assistant (GTA) / Research Assistant (RA)",
       "Org": "University of Louisville",
-      "Time": "Sep 19, 2022 – Present (Scholarship)",
+      "Time": "Sep 19, 2022 – Present",
       "Bullets": [
         "Spearheaded research in explainable AI and radiomics, publishing 20+ first-authored papers in high-impact journals (e.g., IEEE Access, Nature Scientific Reports) and securing a US Patent for AI-based medical imaging.",
         "Instructed and mentored 50+ graduate students in AI Techniques in Histopathology and AI & Radiomics, designing comprehensive curricula and open-sourcing course repositories on GitHub.",
         "Engineered and optimized deep learning pipelines for multi-modal medical image segmentation, achieving state-of-the-art accuracy in oncology and neurology diagnostic tasks."
-      ]
+      ],
+      "TimeNote": "(Scholarship)"
     },
     {
       "Title": "Assistant Lecturer (Assist. Lect.)",
       "Org": "Mansoura University",
-      "Time": "Dec 28, 2020 – Aug 31, 2022 (Present as Hold for Scholarship Pursuit)",
+      "Time": "Dec 28, 2020 – Aug 31, 2022",
       "Bullets": [
         "Directed instructional delivery for 20+ core computer engineering courses, including AI, Computer Graphics, and FPGA, enhancing student comprehension through hands-on lab sessions.",
         "Supervised and co-mentored 30+ senior graduation projects, guiding cross-functional teams through the full software development lifecycle (SDLC) and machine learning model deployment.",
         "Developed and integrated modern web and IoT curricula, training hundreds of students in full-stack development and embedded systems."
-      ]
+      ],
+      "TimeNote": "(Present as Hold for Scholarship Pursuit)"
     },
     {
       "Title": "Teaching Assistant (TA)",
@@ -217,7 +219,7 @@
       "BadgeUrl": "https://www.credly.com/badges/17bf9556-688b-4805-9367-074e6abc8dbf/public_url",
       "BadgeEvidenceUrl": "https://badges.wes.org/Evidence?i=a0741a88-f9ac-4a35-86e7-20e7ffbb4058&type=us",
       "BadgeImage": "assets/images/WES-Badge.png",
-      "Description": "This badge indicates that World Education Services (WES) has evaluated the associated credential on behalf of the holder. It verifies the authenticity of the claimed credential, provides assurance that the awarding institution and/or program was accredited at the point the credential was issued, and indicates that the credential has been assessed for its U.S. equivalency."
+      "Description": "This badge indicates that World Education Services (WES) has evaluated the associated credential on behalf of the holder. It verifies the authenticity of the claimed credential, provides assurance that the awarding institution and/or program was accredited at the point that the credential was issued, and indicates that the credential has been assessed for its U.S. equivalency. Please see the evidence link below which is verification of only the credential with which it is associated."
     },
     {
       "Title": "M.Sc. in Computer Engineering and Control Systems",
@@ -259,7 +261,20 @@
       "Org": "University of Louisville (Office of the President)",
       "Time": "Selected by University of Louisville students as a Student Champion in recognition of devotion to student success during the 2025-2026 academic year and of vital contributions to making the University of Louisville a great place to learn; students nominated faculty and staff members who went above and beyond their duties to provide exceptional or critical support.",
       "Bullets": [
-        "From: Office of the President and Office of the Executive Vice President and University Provost, with certification issued by the Employee Success Center"
+        "From: Office of the President and Office of the Executive Vice President and University Provost, with certification issued by the Employee Success Center",
+        "Signed: Gerry Bradley (President) and Kathryn M. Cardarelli (Executive Vice President and University Provost)"
+      ],
+      "Links": [
+        {
+          "Label": "Certification",
+          "DisplayText": "Open or Download",
+          "Url": "assets/certifications/2026 Student Champion Certificate - Hossam Balaha.pdf"
+        },
+        {
+          "Label": "Announcement Letter",
+          "DisplayText": "Open or Download",
+          "Url": "assets/certifications/Student Champion.pdf"
+        }
       ]
     },
     {
@@ -267,7 +282,18 @@
       "Org": "Globally (by Stanford University; Ioannidis et al. / TOPSCINET)",
       "Time": "The \"Top 2% Scientists Globally\" for 2026 is an annual list compiled by Stanford University researchers (Ioannidis et al.) using Elsevier's Scopus data, identifying the world's most influential researchers based on single-year citation metrics across various fields, highlighting continued significant research impact in the scientific community.",
       "Bullets": [
+        "From: World's Top 2% Scientists",
         "With 2026 Single-Year Rank: 162,454 and Rank in SubField 1 (Artificial Intelligence & Image Processing): 7,402 out of 517,648 Researchers"
+      ],
+      "Links": [
+        {
+          "Label": "View TOPSCINET Profile",
+          "Url": "https://topscinet.com/scientist_profile/Balaha,%20Hossam%20Magdy/2021/?stype=single_year"
+        },
+        {
+          "Label": "Open or Download",
+          "Url": "assets/certifications/Top 2% Scientists 2026 Certificate.pdf"
+        }
       ]
     },
     {
@@ -275,6 +301,7 @@
       "Org": "Globally (by Stanford University; Ioannidis et al.)",
       "Time": "The \"Top 2% Scientists Globally\" for 2025 is an annual list compiled by Stanford University researchers (Ioannidis et al.) using Elsevier's Scopus data, identifying the world's most influential researchers based on citation metrics (career-long and single-year) across various fields, with institutions worldwide announcing their recognized faculty in late 2025, highlighting significant research impact in the scientific community.",
       "Bullets": [
+        "From: World's Top 2% Scientists",
         "With 2025 Rank: 201,132 and Rank in the SubField 1 (Artificial Intelligence & Image Processing): 8,335 out of 458,615 authors"
       ]
     },
@@ -324,6 +351,13 @@
       "Time": "This award will be given to a graduate student in a Bioengineering program who has been included as an inventor on a patent award or application (including provisional) during the previous year and has substantially contributed to the innovation.",
       "Bullets": [
         "From: J.B. Speed School of Engineering Honors and Awards, University of Louisville"
+      ],
+      "Links": [
+        {
+          "Label": "Link",
+          "DisplayText": "Dean's List and Dean's Scholars (Click to Open)",
+          "Url": "https://engineering.louisville.edu/about/ourstudents/honorsawards/"
+        }
       ]
     },
     {
@@ -332,6 +366,12 @@
       "Time": "This award will be given to a student in the Interdisciplinary Studies with Specialization in Translation Bioengineering program who has been recognized for their leadership and expertise in the bioengineering field as evidenced by extramural funding for their research, as an invited speaker presentation, a regional or national award from a professional society or conference, or other exemplary achievement within the previous year.",
       "Bullets": [
         "From: J.B. Speed School of Engineering Honors and Awards, University of Louisville"
+      ],
+      "Links": [
+        {
+          "Label": "Dean's List and Dean's Scholars (Click to Open)",
+          "Url": "https://engineering.louisville.edu/about/ourstudents/honorsawards/"
+        }
       ]
     },
     {
@@ -340,6 +380,12 @@
       "Time": "This award will be given to a masters student in Bioengineering or doctoral student in the Interdisciplinary Studies with Specialization in Translation Bioengineering program having a first-authored peer-reviewed original research journal paper. The study or technology described in the paper will be innovative, relevant, and have an impact on the field of bioengineering. The paper will demonstrate methodological rigor and convey an insightful interpretation and discussion of findings. Papers that have been accepted, in press, or published within the previous year are eligible.",
       "Bullets": [
         "From: J.B. Speed School of Engineering Honors and Awards, University of Louisville"
+      ],
+      "Links": [
+        {
+          "Label": "Dean's List and Dean's Scholars (Click to Open)",
+          "Url": "https://engineering.louisville.edu/about/ourstudents/honorsawards/"
+        }
       ]
     },
     {
@@ -363,7 +409,25 @@
       "Org": "27th International Conference on Pattern Recognition (ICPR 2024)",
       "Time": "Selected by the ICPR-2024 Program Committee.",
       "Bullets": [
-        "Paper Title: A Cascading Approach with Vision Transformers for Age-Related Macular Degeneration Diagnosis and Explainability."
+        "Paper Title: A Cascading Approach with Vision Transformers for Age-Related Macular Degeneration Diagnosis and Explainability.",
+        "Authors: Ainhoa Osa-Sanchez, Hossam Magdy Balaha, Mahmoud Ali, Mostafa Abdelrahim, Mohmaed Khudri, Begonya Garcia-Zapirain and Ayman El-Baz"
+      ],
+      "Links": [
+        {
+          "Label": "Prizes/Awards",
+          "DisplayText": "More Information (Click to Open)",
+          "Url": "https://icpr2024.org/Prizes-Awards.html"
+        },
+        {
+          "Label": "Certification",
+          "DisplayText": "Open or Download",
+          "Url": "assets/certifications/2024 IAPR BStP Track 6.pdf"
+        },
+        {
+          "Label": "Link (Spring 2025)",
+          "DisplayText": "Students Win International Conference on Pattern Recognition (ICPR) Award (Click to Open)",
+          "Url": "https://engineering.louisville.edu/wp-content/uploads/2025/06/SprNewsltr2025_final.pdf"
+        }
       ]
     },
     {
@@ -371,7 +435,24 @@
       "Org": "University of Louisville",
       "Time": "Research!Louisville was held September 16th through the 20th.",
       "Bullets": [
-        "From: Research!Louisville (R!L)"
+        "From: Research!Louisville (R!L)",
+        "Research!Louisville closes with update on overdose crisis and awards presentation"
+      ],
+      "Links": [
+        {
+          "Label": "Read More (Click to Open)",
+          "Url": "https://www.uoflnews.com/post/uofltoday/researchlouisville-closes-with-update-on-overdose-crisis-and-awards-presentation/"
+        },
+        {
+          "Label": "Link",
+          "DisplayText": "2024 Research!Louisville Photos (Click to Open)",
+          "Url": "https://www.flickr.com/photos/133728225@N05/albums/72177720320572809/"
+        },
+        {
+          "Label": "Link (Fall 2024)",
+          "DisplayText": "2024 R!L Competition (Click to Open)",
+          "Url": "https://engineering.louisville.edu/wp-content/uploads/2025/01/FallNewsltr2024_final.pdf"
+        }
       ]
     },
     {
@@ -380,6 +461,18 @@
       "Time": "Hossam Magdy Balaha has won the Outstanding International Student Award. This award is given to recognize international students who have made significant contributions to the advancement of the University of Louisville and represents the highest in academic achievement. Hossam is currently a Ph.D. candidate in the Department of Bioengineering and we are very proud and wish him the very best in his future endeavors. He is currently involved in a histopathology and radiology research project utilizing artificial intelligence to diagnose and provide treatment plans. He is also a Graduate Teaching Assistant for classes such as BE544, Artificial Intelligence Techniques in Digital Pathology.",
       "Bullets": [
         "From: J.B. Speed School of Engineering, University of Louisville"
+      ],
+      "Links": [
+        {
+          "Label": "Link (Spring 2024)",
+          "DisplayText": "Balaha Named Outstanding International Student (Click to Open)",
+          "Url": "https://engineering.louisville.edu/wp-content/uploads/2024/05/SprNewsltr2024_final-1.pdf"
+        },
+        {
+          "Label": "Link (Fall 2024)",
+          "DisplayText": "Balaha Named Outstanding International Student (Click to Open)",
+          "Url": "https://engineering.louisville.edu/wp-content/uploads/2025/01/FallNewsltr2024_final.pdf"
+        }
       ]
     },
     {
@@ -388,6 +481,12 @@
       "Time": "The award recognizes doctoral students who have a superior record of scholarship as evidenced by peer-reviewed manuscripts and intellectual property generation that demonstrate innovation and impact in the field of Bioengineering. This award can be awarded to any doctoral student at the University of Louisville mentored by a Bioengineering faculty member.",
       "Bullets": [
         "From: J.B. Speed School of Engineering Honors and Awards, University of Louisville"
+      ],
+      "Links": [
+        {
+          "Label": "Dean's List and Dean's Scholars (Click to Open)",
+          "Url": "https://engineering.louisville.edu/about/ourstudents/honorsawards/"
+        }
       ]
     },
     {

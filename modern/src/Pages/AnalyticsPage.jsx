@@ -48,6 +48,9 @@ import { UseThemeColors } from "@/Hooks/UseThemeColors";
 // The recharts dashboard is code-split: it only loads with this page.
 const ChartsPanel = lazy(() => import("@/Components/ChartsPanel"));
 
+// The advanced scientometric dashboard is code-split the same way.
+const AdvancedCharts = lazy(() => import("@/Components/AdvancedCharts"));
+
 // The live charts' hover annotation (the same card style as the panel's).
 function ChartTooltipPlain({ active, label, payload }) {
   if (!active || !payload || !payload.length) {
@@ -204,6 +207,12 @@ export default function AnalyticsPage() {
       <h2 className="result-group-label" id="research-analytics">{t("Research Charts")}</h2>
       <Suspense fallback={<div aria-busy="true" className="skeleton skeleton-chart" role="status"><span style={{height: "35%"}}></span><span style={{height: "60%"}}></span><span style={{height: "45%"}}></span><span style={{height: "75%"}}></span><span style={{height: "55%"}}></span><span style={{height: "30%"}}></span><span style={{height: "65%"}}></span><span style={{height: "40%"}}></span></div>}>
         <ChartsPanel/>
+      </Suspense>
+
+      {/* The advanced scientometric analytics: seasonality, Paretto, Lorenz, radar, and more. */}
+      <h2 className="result-group-label" id="advanced-research-analytics">{t("Advanced Research Analytics")}</h2>
+      <Suspense fallback={<div aria-busy="true" className="skeleton skeleton-chart" role="status"><span style={{height: "35%"}}></span><span style={{height: "60%"}}></span><span style={{height: "45%"}}></span><span style={{height: "75%"}}></span><span style={{height: "55%"}}></span><span style={{height: "30%"}}></span><span style={{height: "65%"}}></span><span style={{height: "40%"}}></span></div>}>
+        <AdvancedCharts/>
       </Suspense>
 
       {/* The keyword word cloud: the research vocabulary at a glance. */}

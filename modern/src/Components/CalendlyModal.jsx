@@ -4,6 +4,8 @@
 // page for anyone who prefers it. Escape, the scrim, or the close button
 // dismiss the modal.
 import { useEffect } from "react";
+
+import { UseScrollLock } from "@/Hooks/UseScrollLock";
 import { FaCalendarAlt, FaExternalLinkAlt, FaTimes } from "react-icons/fa";
 
 import { useLang } from "@/Data/LanguageContext";
@@ -13,6 +15,8 @@ const CalendlyUrl = "https://calendly.com/h3ossam";
 
 // Export the schedule-a-meeting modal component.
 export default function CalendlyModal({ OnClose, Open }) {
+  // Lock the background page scroll while this overlay is open.
+  UseScrollLock(Open);
   const { t } = useLang();
   // Close on the Escape key while open.
   useEffect(() => {

@@ -5203,6 +5203,8 @@ function InitializePublicationTables() {
         ? `<th onclick="SortTable('${tableId}', ${i})">${col} ↕</th>`
         : `<th>${col}</th>`
     ).join("");
+    // Each row's cells repeat their column header in data-label so the
+    // phone stacked-card layout can render the label left of the value.
     table.innerHTML = `
             <thead>
                 <tr>
@@ -5212,10 +5214,10 @@ function InitializePublicationTables() {
             <tbody>
                 ${rows.map(row => `
                     <tr data-visible="true">
-                        <td class="pub-title">${row.title}</td>
-                        <td class="pub-journal">${row.venue}</td>
-                        <td class="pub-year">${row.year}</td>
-                        <td>${row.doiLink ? `<a href="${row.doiLink}" class="doi-link" target="_blank">${row.doiText}</a>` : ""}</td>
+                        <td class="pub-title" data-label="${cfg.cols[0]}">${row.title}</td>
+                        <td class="pub-journal" data-label="${cfg.cols[1]}">${row.venue}</td>
+                        <td class="pub-year" data-label="${cfg.cols[2]}">${row.year}</td>
+                        <td data-label="${cfg.cols[3]}">${row.doiLink ? `<a href="${row.doiLink}" class="doi-link" target="_blank">${row.doiText}</a>` : ""}</td>
                     </tr>
                 `).join("")}
             </tbody>
@@ -5488,23 +5490,26 @@ function SetupTocToggle() {
       document.addEventListener("keydown", onKeydown);
     }
   });
-  // Collapse after navigating on small screens (the expanded rail covers
-  // content there). Delegated on the container so it works no matter when
-  // the links are built.
+  // Collapse after navigating on any screen where the expanded rail would
+  // overlay the content sheet (below 1620px the 286px rail covers the
+  // centered 1000px sheet). Delegated on the container so it works no matter
+  // when the links are built.
   toc.addEventListener("click", function (clickEvent) {
     const link = clickEvent.target.closest(".toc-link");
     if (!link) return;
-    if (window.matchMedia("(max-width: 991px)").matches) {
+    if (window.matchMedia("(max-width: 1619px)").matches) {
       close();
       document.removeEventListener("keydown", onKeydown);
     }
   });
   // Wire the collapsed-state flyout tooltips.
   SetupTocFlyout(toc);
-  // Open the rail by default on desktop screens so the section labels
-  // are visible immediately; small screens stay collapsed because the
-  // expanded rail would cover the content there.
-  if (window.matchMedia("(min-width: 992px)").matches) {
+  // Open the rail by default only on wide desktop screens. The expanded
+  // rail spans x=20..306 (286px wide), while the centered 1000px sheet's
+  // left edge sits at (viewport-1000)/2 — so below 1620px the expanded rail
+  // overlays the sheet's content (e.g. by ~182px at 1200px, ~270px at 1024px).
+  // At 1620px and up it fits fully in the left margin, so it auto-opens there.
+  if (window.matchMedia("(min-width: 1620px)").matches) {
     open();
   }
 }

@@ -3,6 +3,8 @@
 // links, plus the matching educational-content course description when
 // the same course number exists on the YouTube side.
 import { useEffect } from "react";
+
+import { UseScrollLock } from "@/Hooks/UseScrollLock";
 import { FaCalendarAlt, FaExternalLinkAlt, FaGraduationCap, FaLanguage, FaTimes, FaYoutube } from "react-icons/fa";
 
 import { EducationalContent } from "@/Data/DataIndex";
@@ -23,6 +25,8 @@ function FindCoursePair(course) {
 
 // Render the syllabus modal for the given teaching course.
 export default function SyllabusModal({ Course, OnClose }) {
+  // Lock the background page scroll while this overlay is open.
+  UseScrollLock(!!Course);
   const { t } = useLang();
   // Close on the Escape key while open.
   useEffect(() => {

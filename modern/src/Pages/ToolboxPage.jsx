@@ -167,7 +167,7 @@ export default function ToolboxPage() {
       {groups.map((group, index) => (
         <Reveal delay={Math.min(index, 5) * 45} key={group.Category}>
           <section className="toolbox-group">
-            <h2 className="result-group-label">{group.Category} ({group.Tools.length})</h2>
+            <h2 className="result-group-label">{t(group.Category)} ({group.Tools.length})</h2>
             <div className="toolbox-grid">
               {group.Tools.map((tool) => (
                 tool.Action ? (
@@ -178,13 +178,13 @@ export default function ToolboxPage() {
                       type="button"
                   >
                     <span className="toolbox-icon"><tool.Icon aria-hidden="true"/></span>
-                    <span className="toolbox-name">{tool.Name}</span>
+                    <span className="toolbox-name">{t(tool.Name)}</span>
                     <span className="toolbox-desc">{t(tool.Desc)}</span>
                   </button>
                 ) : (
                   <Link className="card toolbox-card" key={tool.Name} to={tool.Route}>
                     <span className="toolbox-icon"><tool.Icon aria-hidden="true"/></span>
-                    <span className="toolbox-name">{tool.Name}</span>
+                    <span className="toolbox-name">{t(tool.Name)}</span>
                     <span className="toolbox-desc">{t(tool.Desc)}</span>
                   </Link>
                 )

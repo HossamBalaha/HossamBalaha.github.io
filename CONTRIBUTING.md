@@ -42,8 +42,7 @@ The CV is data-driven: every list-based section lives in `data/*.json`.
   `.github/scripts/check_repo.py`.
 - Content changes to non-list sections of the classic view (biography,
   experience narratives, photo galleries) are edited directly in
-  `templates/OldView.html` — never inside `<!-- DATA:… -->` marker blocks
-  (those are build-managed).
+  `templates/OldView.html` — never inside `<!-- DATA:… -->` marker blocks (those are build-managed).
 - The `data/ScholarRankings.json` snapshot is deliberately dated (the
   Scholarly Index edition); only update it with a matching new edition.
 

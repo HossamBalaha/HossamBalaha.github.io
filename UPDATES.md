@@ -15,8 +15,8 @@ itself** and which data file it landed in.
 - **Contributors:** open a GitHub issue or a pull request proposing the
   content change; the maintainer merges it and adds the matching entry
   below.
-- A PR that changes CV content should include the corresponding entry under
-  **Closed** (or a proposed **Open** entry) so the tracker and the data
+- A PR that changes CV content should include the corresponding entry under **Closed** (or a proposed **Open** entry) so
+  the tracker and the data
   never drift apart.
 
 ## Workflow
@@ -52,8 +52,7 @@ itself** and which data file it landed in.
   Experiments: Volume 1: Foundations of Data and Assumption Checking*
   (Amazon KDP, 2026) with the paperback, hardcover, companion-site, and
   repository links. First entry in `data/Books.json`.
-- **New projects**: **Praxam** (the local-first polyglot IDE) and
-  **AnatoLab** (the 3D anatomy study environment) joined
+- **New projects**: **Praxam** (the local-first polyglot IDE) and **AnatoLab** (the 3D anatomy study environment) joined
   `data/Projects.json`; the retired *pytorch-vit-xai-pipeline* was replaced
   by the *Advanced Vision Architecture Classification and Analysis
   Pipeline*.

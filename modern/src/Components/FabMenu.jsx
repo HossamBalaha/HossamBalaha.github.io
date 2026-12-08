@@ -21,7 +21,7 @@ import {
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 
-import { CopyToClipboard, PickRandomPublication } from "@/Utils/Exports";
+import { CopyToClipboard, PickRandomPublication, PublicationSlug } from "@/Utils/Exports";
 
 import { useLang } from "@/Data/LanguageContext";
 
@@ -39,15 +39,20 @@ export default function FabMenu({ OnSchedule, OnShare, Prefs }) {
     toast[ok ? "success" : "error"](ok ? "Email copied to the clipboard." : "Could not copy the email.");
   }
 
-  // Show a random paper as a toast with its title.
+  // Show a random paper as a toast with its title; the Browse action
+  // deep-links straight to that paper's card, where it flashes and
+  // centers for a beat — the browse-and-focus discovery flow. The toast
+  // stays for ten seconds so the Browse button is always comfortably
+  // clickable.
   function PickRandomPaper() {
     const paper = PickRandomPublication();
     if (paper) {
-      toast("Random pick: " + paper.Title.slice(0, 72) + (paper.Title.length > 72 ? "…" : ""), {
+      toast(t("Random pick:") + " " + paper.Title.slice(0, 72) + (paper.Title.length > 72 ? "…" : ""), {
         action: {
-          label: "Browse",
-          onClick: () => navigate("/publications"),
+          label: t("Browse"),
+          onClick: () => navigate("/publications#pub-" + PublicationSlug(paper.Title)),
         },
+        duration: 10000,
       });
     }
   }

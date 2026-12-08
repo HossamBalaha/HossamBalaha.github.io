@@ -16,19 +16,25 @@
 The online CV of **Hossam Magdy Balaha** — two views over one data layer:
 
 - **Classic view** ([hossambalaha.github.io](https://hossambalaha.github.io/)) — the original
-  single-page CV, kept as-is by design, with content injected from JSON data
-  files, a redesigned table-of-contents rail, and the full feature set
-  (search, accessibility menu, exports, offline service worker).
+  single-page CV, with content injected from JSON data files, a redesigned
+  table-of-contents rail, the full feature set (search, accessibility
+  menu, exports, offline service worker), and a fully mobile-responsive
+  layout (stacked table cards, no overlapping chrome, responsive hero
+  typography).
 - **Modern app** ([hossambalaha.github.io/modern/](https://hossambalaha.github.io/modern/)) —
   a genuine remodel as a **React 18 + Vite 6** single-page application:
   tabbed pages (Overview, Publications, Skills & Tools, Talks, Books,
-  Projects, Rankings, Certifications, Awards, Experience, Contact, Export
-  Center), a fuzzy-search **command palette** (`Ctrl+K`), the full
-  **accessibility menu** (dark mode, high contrast, text size, dyslexia
+  Projects, Rankings, Analytics, Certifications, Awards, Experience, Contact,
+  Export Center), a fuzzy-search **command palette** (`Ctrl+K`), the full **accessibility menu** (dark mode, high
+  contrast, text size, dyslexia
   font, reading guide, read-aloud), the **export suite** (customizable
-  Word .docx, BibTeX, RIS, CSV, JSON Resume, cover-letter generator),
-  live GitHub project badges, a recharts analytics dashboard, QR sharing,
-  an offline **PWA** service worker, and **search-engine-ready SEO**
+  Word .docx with the classic view's complete option surface, sections,
+  and live preview, plus BibTeX, RIS, CSV, JSON Resume, and the
+  cover-letter generator), live GitHub project badges, a recharts analytics
+  dashboard (23 research charts including Paretto, Lorenz/Gini, radar, and
+  treemap views plus per-page analytics sections), a five-language
+  interface (English, Arabic, French, Spanish, German), QR sharing, an
+  offline **PWA** service worker, and **search-engine-ready SEO**
   (JSON-LD structured data, per-route meta, and a build-time crawlable
   content snapshot).
 
@@ -50,17 +56,17 @@ $ python3 scripts/Serve.py --port 8000     # http://127.0.0.1:8000/ and /modern/
 
 ## Editing the CV
 
-| I want to change... | Edit |
-| --- | --- |
-| A paper / conference paper / book chapter | `data/Papers.json`, `data/ConferencePapers.json`, `data/BookChapters.json` |
-| A conference talk | `data/ConferenceTalks.json` |
-| A book | `data/Books.json` |
-| A project or dataset | `data/Projects.json` |
-| A certification | `data/Certifications.json`, `data/CareerCertifications.json` |
-| A skill or tool category | `data/Skills.json` |
-| Citation / H-index / i10 numbers | `data/ScholarStats.json` (updates every occurrence via build tokens) |
-| Bio, experience, education, awards (modern app) | `data/Profile.json` |
-| Non-list sections (classic view) | `templates/OldView.html` directly |
+| I want to change...                             | Edit                                                                       |
+|-------------------------------------------------|----------------------------------------------------------------------------|
+| A paper / conference paper / book chapter       | `data/Papers.json`, `data/ConferencePapers.json`, `data/BookChapters.json` |
+| A conference talk                               | `data/ConferenceTalks.json`                                                |
+| A book                                          | `data/Books.json`                                                          |
+| A project or dataset                            | `data/Projects.json`                                                       |
+| A certification                                 | `data/Certifications.json`, `data/CareerCertifications.json`               |
+| A skill or tool category                        | `data/Skills.json`                                                         |
+| Citation / H-index / i10 numbers                | `data/ScholarStats.json` (updates every occurrence via build tokens)       |
+| Bio, experience, education, awards (modern app) | `data/Profile.json`                                                        |
+| Non-list sections (classic view)                | `templates/OldView.html` directly                                          |
 
 The full recipes live in the
 [documentation](https://cv-website.readthedocs.io/) — see the

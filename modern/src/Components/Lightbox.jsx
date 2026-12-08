@@ -4,12 +4,16 @@
 // opens a full-screen, dimmed view with the original image; Escape, the
 // close button, or tapping anywhere dismisses it.
 import { useEffect } from "react";
+
+import { UseScrollLock } from "@/Hooks/UseScrollLock";
 import { FaTimes } from "react-icons/fa";
 
 import { useLang } from "@/Data/LanguageContext";
 
 // Export the lightbox component.
 export default function Lightbox({ Alt, OnClose, Open, Src }) {
+  // Lock the background page scroll while this overlay is open.
+  UseScrollLock(Open);
   const { t } = useLang();
   // Close on the Escape key while open.
   useEffect(() => {

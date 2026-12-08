@@ -4,6 +4,8 @@
 // keyboard users can discover the full navigation and accessibility
 // toolset. Escape, the close button, or tapping the scrim dismisses it.
 import { useEffect } from "react";
+
+import { UseScrollLock } from "@/Hooks/UseScrollLock";
 import { FaTimes } from "react-icons/fa";
 
 import { useLang } from "@/Data/LanguageContext";
@@ -29,6 +31,8 @@ const ShortcutRows = [
 
 // Export the shortcuts overlay component.
 export default function ShortcutsOverlay({ OnClose, Open }) {
+  // Lock the background page scroll while this overlay is open.
+  UseScrollLock(Open);
   const { t } = useLang();
   // Close on the Escape key while open.
   useEffect(() => {
