@@ -4,6 +4,7 @@ import { FaEllipsisH } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
 
 import { PrimaryTabs } from "@/Components/NavConfig";
+import { PreloadPage } from "@/Data/PageRegistry";
 
 import { useLang } from "@/Data/LanguageContext";
 
@@ -18,6 +19,7 @@ export default function BottomTabs({ onOpenDrawer }) {
             className={({ isActive }) => "bottom-tab" + (isActive ? " active" : "")}
             end={tab.To === "/"}
             key={tab.To}
+            onTouchStart={() => PreloadPage(tab.To)}
             to={tab.To}
         >
           {/* The tab icon and its label. */}

@@ -1,8 +1,10 @@
 // The Biography page: professional summary, short biography, the long
 // biography, the ordered scientific interests, and the avatar, poster,
 // and photo galleries — all carried over from the classic view.
+import { useState } from "react";
 import { FaCamera, FaImage, FaImages, FaUserCircle } from "react-icons/fa";
 
+import Lightbox from "@/Components/Lightbox";
 import { PageHeader } from "@/Components/Ui";
 import Reveal from "@/Components/Reveal";
 import Seo from "@/Components/Seo";
@@ -10,9 +12,26 @@ import { Galleries, Profile, SciInterests } from "@/Data/DataIndex";
 
 import { useLang } from "@/Data/LanguageContext";
 
+// The classic's domain categories for the interest pills (their color
+// coding carries the four interest domains).
+const InterestCategoryClass = {
+  ai: "interest-ai",
+  opt: "interest-opt",
+  dev: "interest-dev",
+  infra: "interest-infra",
+};
+
 // Export the Biography page component.
 export default function BiographyPage() {
   const { t } = useLang();
+  // The avatar lightbox: which avatar is open (the classic's in-page
+  // viewer with prev/next navigation, not a raw new-tab image).
+  const [lightboxIndex, setLightboxIndex] = useState(-1);
+  // The avatar gallery entries with the classic's alt texts as captions.
+  const avatars = (Galleries.Avatars || []).map((src, index) => ({
+    Alt: (Galleries.AvatarAlts || [])[index] || "Profile avatar",
+    Src: src.replace("%20", " "),
+  }));
   // Render the summary, both biography forms, the interests, and the
   // galleries; every heading carries an id for the On-this-page rail.
   return (
@@ -62,7 +81,11 @@ export default function BiographyPage() {
       <Reveal>
         <div className="card interest-wrap">
           {SciInterests.map((interest, index) => (
-            <span className="interest-pill" key={interest.Name}>
+            <span
+                className={"interest-pill" + (InterestCategoryClass[interest.Category] ? " " + InterestCategoryClass[interest.Category] : "")}
+                key={interest.Name}
+                title={interest.Category ? t("Priority") + " " + (index + 1) + " — " + interest.Category.toUpperCase() : undefined}
+            >
               <span className="interest-rank">{index + 1}</span>
               {interest.Name}
             </span>
@@ -70,15 +93,23 @@ export default function BiographyPage() {
         </div>
       </Reveal>
 
-      {/* The avatar gallery from the classic view. */}
+      {/* The avatar gallery from the classic view: the thumbnails open the
+          in-page lightbox (with prev/next navigation), like the classic. */}
       <h2 className="result-group-label" id="more-avatars">{t("More Avatars")}</h2>
       <Reveal>
         <div className="card avatar-gallery">
-          {Galleries.Avatars.map((avatar) => (
-            <a href={avatar.replace("%20", " ")} key={avatar} rel="noopener noreferrer" target="_blank">
-              <img alt="Profile avatar" loading="lazy" src={avatar.replace("%20", " ")}/>
-            </a>
+          {avatars.map((avatar, index) => (
+            <button
+                aria-label={(avatar.Alt || "Profile avatar") + " — " + t("click to open")}
+                className="avatar-thumb"
+                key={avatar.Src}
+                onClick={() => setLightboxIndex(index)}
+                type="button"
+            >
+              <img alt={avatar.Alt} loading="lazy" src={avatar.Src}/>
+            </button>
           ))}
+          <p className="avatar-hint">{t("Click on an avatar to open it")}</p>
         </div>
       </Reveal>
 
@@ -92,7 +123,12 @@ export default function BiographyPage() {
               <h3 className="xp-title">{t("CV Posters")}</h3>
               <p className="xp-desc">{t("The research poster collection on Flickr — conference posters and presentation materials.")}</p>
             </div>
-            <img alt="CV posters album preview" loading="lazy" src={Galleries.PosterImage}/>
+            <img
+                alt="CV posters album preview"
+                loading="lazy"
+                onError={(event) => { event.currentTarget.style.display = "none"; }}
+                src={Galleries.PosterImage}
+            />
           </a>
         </Reveal>
         <Reveal>
@@ -102,7 +138,16 @@ export default function BiographyPage() {
               <h3 className="xp-title">{Galleries.AlbumTitle}</h3>
               <p className="xp-desc">{t("The achievements photo album on Flickr — awards, ceremonies, and event moments.")}</p>
             </div>
-            <FaImage aria-hidden="true" className="album-fallback-icon"/>
+            {Galleries.PhotosImage ? (
+              <img
+                  alt={Galleries.AlbumTitle + " album preview"}
+                  loading="lazy"
+                  onError={(event) => { event.currentTarget.style.display = "none"; }}
+                  src={Galleries.PhotosImage}
+              />
+            ) : (
+              <FaImage aria-hidden="true" className="album-fallback-icon"/>
+            )}
           </a>
         </Reveal>
       </div>
@@ -111,6 +156,14 @@ export default function BiographyPage() {
           <FaUserCircle aria-hidden="true"/> {t("The classic view also carries the full Flickr galleries; these cards open the same albums.")}
         </p>
       </Reveal>
+
+      {/* The avatar lightbox (the classic's in-page viewer). */}
+      <Lightbox
+          Images={avatars}
+          OnClose={() => setLightboxIndex(-1)}
+          Open={lightboxIndex >= 0}
+          StartIndex={Math.max(lightboxIndex, 0)}
+      />
     </div>
   );
 }

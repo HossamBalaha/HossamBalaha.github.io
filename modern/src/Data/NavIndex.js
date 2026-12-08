@@ -18,6 +18,7 @@ export const Pages = [
   { To: "/books", Label: "Books", Short: "Books", Group: "Research", Subtitle: "Authored technical books" },
   { To: "/projects", Label: "Projects", Short: "Projects", Group: "Research", Subtitle: "Open-source projects, datasets, and packages" },
   { To: "/rankings", Label: "Scholar Rankings", Short: "Rankings", Group: "Research", Subtitle: "Citation metrics, rankings, and research analytics" },
+  { To: "/editorial", Label: "Editorial & Review", Short: "Editorial", Group: "Research", Subtitle: "Editorial appointments, peer-review service, and training certificates" },
   { To: "/analytics", Label: "Research Analytics", Short: "Analytics", Group: "Research", Subtitle: "The full charts dashboard and the citation forecast" },
   { To: "/certifications", Label: "Certifications", Short: "Certs", Group: "Credentials", Subtitle: "Professional certifications and career exams" },
   { To: "/awards", Label: "Awards", Short: "Awards", Group: "Credentials", Subtitle: "Honors and recognition" },

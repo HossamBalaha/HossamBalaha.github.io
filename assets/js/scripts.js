@@ -2260,11 +2260,20 @@ async function ProcessResumeElement(clonedElement, options) {
     });
     // Append the list to the TOC container.
     tocDiv.appendChild(tocList);
-    // Create a div to enforce a page break after the TOC.
-    const pageBreak = document.createElement("div");
-    // Set the CSS property to force a page break.
-    pageBreak.style.pageBreakAfter = "always";
-    // Append the page break div to the TOC container.
+    // Insert the page break after the TOC as Word's native break element
+    // (a standalone <br clear=all> carrying the mso line-break and
+    // page-break-before styles). An empty div with page-break-after
+    // creates no paragraph in Word, so the break never fired there — the
+    // standalone element is the break Word itself emits when saving HTML.
+    const pageBreak = document.createElement("br");
+    // Keep the break below any floating content.
+    pageBreak.setAttribute("clear", "all");
+    // Set the styles as a raw attribute string: the CSSOM rewrites a
+    // style property into its modern alias (page-break-before becomes
+    // "break-before: page"), which Word does not understand — the raw
+    // attribute string survives serialization verbatim.
+    pageBreak.setAttribute("style", "mso-special-character:line-break;page-break-before:always");
+    // Append the page break to the TOC container.
     tocDiv.appendChild(pageBreak);
     // Insert the TOC container at the beginning of the cloned element.
     clonedElement.insertBefore(tocDiv, clonedElement.firstChild);
@@ -3094,10 +3103,23 @@ async function ProcessResumeElement(clonedElement, options) {
     const links = clonedElement.querySelectorAll("a[href^='http']");
     // Check if any links exist.
     if (links.length > 0) {
+      // Emit the page break before the directory as Word's native break
+      // element: a standalone <br clear=all> carrying the mso line-break
+      // and page-break-before styles. Word's HTML engine applies a
+      // container div's page-break-before to every child block, which
+      // put every directory item on its own page — the break must be its
+      // own element, not a style on the wrapper div.
+      const dirBreak = document.createElement("br");
+      // Keep the break below any floating content.
+      dirBreak.setAttribute("clear", "all");
+      // Set the styles as a raw attribute string (the CSSOM would rewrite
+      // page-break-before into "break-before: page", which Word does not
+      // understand — the raw attribute string survives verbatim).
+      dirBreak.setAttribute("style", "mso-special-character:line-break;page-break-before:always");
+      // Append the break to the cloned element.
+      clonedElement.appendChild(dirBreak);
       // Create a div for the directory.
       const dirDiv = document.createElement("div");
-      // Force a page break before the directory.
-      dirDiv.style.pageBreakBefore = "always";
       // Set the top margin.
       dirDiv.style.marginTop = "30pt";
       // Set the top border.
@@ -3343,6 +3365,25 @@ async function ProcessResumeElement(clonedElement, options) {
     // Remove spaces between tags.
     clonedElement.innerHTML = clonedElement.innerHTML.replace(/>\s+</g, "><");
   }
+  // Slim the serialized markup: strip the hidden block-action toolbars,
+  // data-label attributes, and HTML comments. None of them render in
+  // Word (the export CSS already hides them), but they bloat the .docx —
+  // the from-data export of the modern view never carries them, and the
+  // two views' default documents should weigh the same.
+  clonedElement.querySelectorAll(".block-action-toolbar").forEach(function (el) {
+    el.remove();
+  });
+  clonedElement.querySelectorAll("[data-label]").forEach(function (el) {
+    el.removeAttribute("data-label");
+  });
+  const commentWalker = document.createTreeWalker(clonedElement, NodeFilter.SHOW_COMMENT);
+  const commentNodes = [];
+  while (commentWalker.nextNode()) {
+    commentNodes.push(commentWalker.currentNode);
+  }
+  commentNodes.forEach(function (node) {
+    node.remove();
+  });
 }
 
 // Define the full width the export modal uses while the Customize settings

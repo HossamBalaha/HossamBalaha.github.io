@@ -3,9 +3,14 @@ import { EntryCard, PageHeader } from "@/Components/Ui";
 import Reveal from "@/Components/Reveal";
 import Seo from "@/Components/Seo";
 import { Books } from "@/Data/DataIndex";
+import { UseAnchorFlash } from "@/Hooks/UseAnchorFlash";
+import { PublicationSlug } from "@/Utils/Exports";
 
 // Export the Books page component.
 export default function BooksPage() {
+  // Deep-link flash: a picked search result (#book-<slug>) centers and
+  // flashes the matching book section.
+  UseAnchorFlash(["book"], null);
   // Render one card per authored book.
   return (
     <div>
@@ -19,9 +24,11 @@ export default function BooksPage() {
       />
       {Books.map((book, index) => (
         <section key={book.Title}>
-          <h2 className="result-group-label" id={"book-" + (index + 1)}>{book.Title}</h2>
+          <h2 className="result-group-label" id={"book-" + PublicationSlug(book.Title)}>{book.Title}</h2>
           <Reveal delay={index * 60}>
-          <EntryCard Links={book.Links} Time={book.Time} Title={book.Title} Venue={book.Venue}/>
+          <div className="entry-anchor" id={"book-card-" + PublicationSlug(book.Title)}>
+            <EntryCard Links={book.Links} Time={book.Time} Title={book.Title} Venue={book.Venue}/>
+          </div>
         </Reveal>
         </section>
       ))}

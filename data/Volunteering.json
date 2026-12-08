@@ -5,26 +5,33 @@
     "Links": [
       {
         "Label": "Learn More",
-        "Url": "https://delphi.louisville.edu/about-us/advisory-boards"
+        "Url": "https://delphi.louisville.edu/about-us/advisory-boards",
+        "AriaLabel": "Learn more about this activity"
+      },
+      {
+        "Label": "Roster",
+        "AriaLabel": "Open the archived advisory boards roster",
+        "DisplayText": "Open or Download",
+        "Url": "assets/certifications/UofLDelphiCenterFacultyAdvisoryBoard20262027.pdf"
       }
     ],
-    "Org": "Delphi Center for Teaching and Learning, University of Louisville 2026-2027",
-    "Details": [
+    "Org": "Delphi Center for Teaching and Learning, University of Louisville",
+    "Badges": [
       "2026-2027",
       "Speed School of Engineering Representative (Graduate Teaching Assistant)"
     ]
   },
   {
     "Title": "Scholarship Application Reviewer",
-    "Description": "--> <!--",
     "Links": [
       {
         "Label": "Review Portal",
-        "Url": "https://cflouisville.awardspring.com"
+        "Url": "https://cflouisville.awardspring.com",
+        "AriaLabel": "Visit the scholarship review portal"
       }
     ],
-    "Org": "Community Foundation of Louisville 2024-Present (2 Years)",
-    "Details": [
+    "Org": "Community Foundation of Louisville",
+    "Badges": [
       "2024-Present (2 Years)",
       "General Scholarship Program"
     ]
@@ -34,11 +41,12 @@
     "Links": [
       {
         "Label": "Learn More",
-        "Url": "https://student.louisville.edu/involvement/student-involvement-special-programs/student-involvement-cardinal-cupboard"
+        "Url": "https://student.louisville.edu/involvement/student-involvement-special-programs/student-involvement-cardinal-cupboard",
+        "AriaLabel": "Learn more about this activity"
       }
     ],
     "Org": "University of Louisville",
-    "Details": [
+    "Badges": [
       "2025-Present",
       "Food Security Initiative"
     ]
@@ -48,11 +56,12 @@
     "Links": [
       {
         "Label": "Learn More",
-        "Url": "https://graduate.louisville.edu/admission/connect/ambassadors"
+        "Url": "https://graduate.louisville.edu/admission/connect/ambassadors",
+        "AriaLabel": "Learn more about this activity"
       }
     ],
-    "Org": "University of Louisville Graduate School 2024-Present",
-    "Details": [
+    "Org": "University of Louisville Graduate School",
+    "Badges": [
       "2024-Present",
       "Student Outreach"
     ]
@@ -62,11 +71,12 @@
     "Links": [
       {
         "Label": "Learn More",
-        "Url": "https://louisville.campuslabs.com/engage/organization/oasis"
+        "Url": "https://louisville.campuslabs.com/engage/organization/oasis",
+        "AriaLabel": "Learn more about this activity"
       }
     ],
-    "Org": "International OASIS, University of Louisville 2024-2025",
-    "Details": [
+    "Org": "International OASIS, University of Louisville",
+    "Badges": [
       "2024-2025",
       "International Student Support"
     ]
@@ -76,11 +86,12 @@
     "Links": [
       {
         "Label": "Learn More",
-        "Url": "https://www.redcrossblood.org/"
+        "Url": "https://www.redcrossblood.org/",
+        "AriaLabel": "Learn more about this activity"
       }
     ],
-    "Org": "American Red Cross (Louisville, KY) Recurring Volunteer",
-    "Details": [
+    "Org": "American Red Cross (Louisville, KY)",
+    "Badges": [
       "Recurring Volunteer"
     ]
   }

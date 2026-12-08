@@ -1,12 +1,18 @@
 // The Certifications page: recent certifications and career examinations
-// behind tabs with keyword filtering.
-import { useMemo, useState } from "react";
+// behind tabs with keyword filtering — every certificate opens in the
+// built-in certificate viewer modal (PDF or image) with download, open,
+// copy-link, and print actions.
+import { useEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router-dom";
 
+import CertificateViewerModal, { ResolveCertificateUrl } from "@/Components/CertificateViewerModal";
+import FileActions from "@/Components/FileActions";
 import { EntryCard, FilterBar, PageHeader, TabRow } from "@/Components/Ui";
 import PageAnalytics from "@/Components/PageAnalytics";
 import Reveal from "@/Components/Reveal";
 import Seo from "@/Components/Seo";
 import { CertificationGroups, FilterByQuery } from "@/Data/DataIndex";
+import { PublicationSlug } from "@/Utils/Exports";
 
 import { useLang } from "@/Data/LanguageContext";
 
@@ -19,12 +25,68 @@ function YearOf(entry) {
   return match ? match[0] : "";
 }
 
+// Detect whether a URL points at a certificate file the viewer can embed.
+function IsCertificateFile(url) {
+  // Local asset paths and any direct PDF/image URL open in the viewer.
+  return /\.(pdf|jpe?g|png|webp|gif)(\?|$)/i.test(String(url || ""));
+}
+
+// The stable anchor id for one certification entry.
+function CertificationId(entry) {
+  return "cert-" + PublicationSlug(entry.Title);
+}
+
 // Export the Certifications page component.
 export default function CertificationsPage() {
   const { t } = useLang();
+  // Read the route so deep-linked certification anchors can flash their card.
+  const location = useLocation();
   // Hold the active tab and the keyword filter.
   const [activeKey, setActiveKey] = useState(CertificationGroups[0].Key);
   const [query, setQuery] = useState("");
+  // Hold the certificate currently open in the viewer modal.
+  const [viewerCert, setViewerCert] = useState(null);
+  // Hold the entry whose card is flashing from a deep link.
+  const [flashId, setFlashId] = useState("");
+
+  // Deep-link flash: when the route carries #cert-<slug> (from the search
+  // page or a copied link), switch to the tab that owns that entry, clear
+  // the filters, center its card, and flash it for two seconds.
+  useEffect(() => {
+    const anchor = location.hash ? location.hash.replace(/^#/, "") : "";
+    if (!anchor.startsWith("cert-")) {
+      return undefined;
+    }
+    // Find the entry and the group that owns it.
+    let target = null;
+    let targetGroup = null;
+    for (const group of CertificationGroups) {
+      const found = group.Entries.find((entry) => CertificationId(entry) === anchor);
+      if (found) {
+        target = found;
+        targetGroup = group;
+        break;
+      }
+    }
+    if (!target) {
+      return undefined;
+    }
+    // Clear the filter and land on the owning tab so the card is visible.
+    setQuery("");
+    setActiveKey(targetGroup.Key);
+    setFlashId(anchor);
+    const focusTimer = window.setTimeout(() => {
+      const element = document.getElementById(anchor);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }, 420);
+    const clearTimer = window.setTimeout(() => setFlashId(""), 2200);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.clearTimeout(clearTimer);
+    };
+  }, [location.hash]);
 
   // Resolve the active group and its filtered entries.
   const activeGroup = CertificationGroups.find((group) => group.Key === activeKey) || CertificationGroups[0];
@@ -129,23 +191,38 @@ export default function CertificationsPage() {
 
   // Render one entry card per certification.
   function RenderCertification(entry) {
-    // Collect the certificate link from the entry's time blocks. The
-    // certificate PDFs live at the site root (with the classic view), so
-    // relative paths gain a "../" prefix to escape the /modern/ sub-path.
+    // Collect the certificate links from the entry's time blocks. The
+    // certificate files ship inside the app's own public folder, so the
+    // classic's relative paths resolve directly; certificate files open
+    // in the viewer modal, external links stay plain anchors. A URL
+    // block's lead-in text (e.g., "Credly Badge (NSF I-Corps™ National
+    // Team):") becomes the chip's label so multiple links stay
+    // distinguishable — the classic's LinkLabel is the fallback.
     const links = [];
     for (const block of entry.TimeBlocks || []) {
       if (block.Url) {
-        const url = block.Url.startsWith("http") ? block.Url : "../" + block.Url;
-        links.push({ Label: block.LinkLabel || "Open or Download", Url: url });
+        const url = ResolveCertificateUrl(block.Url);
+        const leadIn = String(block.Text || "").replace(/:\s*$/, "").trim();
+        const label = leadIn || block.LinkLabel || "View Certificate";
+        if (IsCertificateFile(url)) {
+          links.push({
+            FileUrl: url,
+            Label: label,
+            OnClick: () => setViewerCert({ Issuer: entry.Issuer, Meta: leadIn || (entry.TimeBlocks || []).map((b) => b.Text).find((text) => /completed|issued/i.test(text || "")) || "", Title: entry.Title, Url: url }),
+          });
+        } else {
+          links.push({ Label: label, Url: url });
+        }
       }
     }
     // Career examination entries carry a plain Time field (the date with
     // the score or hours) instead of time blocks — mirror the classic
-    // view's renderer so those dates, scores, and hours always show.
+    // view's renderer so those dates, scores, and hours always show. The
+    // classic's Separated flag puts each time block on its own line.
     let metaParts = (entry.TimeBlocks || [])
       .filter((block) => !block.Url)
       .map((block) => block.Text)
-      .join(" • ");
+      .join(entry.Separated ? "\n" : " • ");
     if (!entry.TimeBlocks && entry.Time) {
       metaParts = entry.Time;
     }
@@ -153,18 +230,48 @@ export default function CertificationsPage() {
     // display text) — honor them for both groups.
     for (const link of entry.Links || []) {
       if (link.Url) {
-        const url = link.Url.startsWith("http") ? link.Url : "../" + link.Url;
-        links.push({ Label: link.LinkLabel || link.Label || "Open or Download", Url: url });
+        const url = ResolveCertificateUrl(link.Url);
+        const label = link.LinkLabel || String(link.Label || "").replace(/:\s*$/, "") || "View Certificate";
+        if (IsCertificateFile(url)) {
+          links.push({
+            FileUrl: url,
+            Label: label,
+            OnClick: () => setViewerCert({ Issuer: entry.Issuer, Title: entry.Title, Url: url }),
+          });
+        } else {
+          links.push({ Label: label, Url: url });
+        }
       }
     }
+    // Split the links into plain anchors and viewer actions so the card
+    // renders each kind correctly: file links open through the redesigned
+    // file action cluster (open pill + quick download + new tab).
+    const plainLinks = links.filter((link) => link.Url);
+    const viewerLinks = links.filter((link) => link.OnClick);
     return (
-      <EntryCard
-          key={entry.Title}
-          Links={links}
-          Meta={metaParts}
-          Title={entry.Title}
-          Venue={entry.Issuer}
-      />
+      <div className={"entry-anchor" + (flashId === CertificationId(entry) ? " surprise-flash" : "")} id={CertificationId(entry)}>
+        <EntryCard
+            Links={plainLinks}
+            Meta={metaParts || null}
+            MetaSeparated={!!entry.Separated}
+            Title={entry.Title}
+            Venue={entry.Issuer}
+        >
+          {viewerLinks.length ? (
+            <div className="link-row cert-viewer-row">
+              {viewerLinks.map((link) => (
+                <FileActions
+                    AriaLabel={link.Label + (entry.Issuer ? " — " + entry.Issuer : "")}
+                    key={link.Label}
+                    Label={link.Label}
+                    OnOpen={link.OnClick}
+                    Url={link.FileUrl || ""}
+                />
+              ))}
+            </div>
+          ) : null}
+        </EntryCard>
+      </div>
     );
   }
 
@@ -218,6 +325,9 @@ export default function CertificationsPage() {
           Stats={analytics.statsRow}
           Title="Certifications Analytics"
       />
+
+      {/* The certificate viewer modal for any certificate file. */}
+      <CertificateViewerModal Certificate={viewerCert} OnClose={() => setViewerCert(null)}/>
     </div>
   );
 }

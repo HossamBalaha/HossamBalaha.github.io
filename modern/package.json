@@ -1,7 +1,7 @@
 {
   "name": "cv-modern-app",
   "private": true,
-  "version": "1.1.1",
+  "version": "1.4.1",
   "type": "module",
   "description": "Modern React + Vite app for the Hossam Magdy Balaha online CV.",
   "scripts": {

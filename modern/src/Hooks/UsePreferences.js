@@ -16,9 +16,24 @@ const LegacyThemeKey = "cv-modern-theme";
 const FontSteps = [85, 92.5, 100, 107.5, 115, 122.5, 130];
 const DefaultFontIndex = FontSteps.indexOf(100);
 
-// The theme preference: "auto" follows the OS scheme live, "light" and
-// "dark" pin the palette manually.
+// The theme preference: "auto" follows the OS scheme live, while a
+// pinned key keeps that palette manually — the two OS families (light,
+// dark) plus four curated palettes (paper, forest, midnight, nord).
 const DefaultTheme = "auto";
+
+// The pinned theme keys the app understands ("auto" excluded).
+const KnownThemes = ["light", "dark", "paper", "forest", "midnight", "nord"];
+
+// The browser-chrome (address bar, task switcher) surface color each
+// palette paints, so the device frame matches the chosen theme.
+const ThemeChromeColors = {
+  dark: "#0b1120",
+  light: "#ffffff",
+  paper: "#f7f1e3",
+  forest: "#f0f5f0",
+  midnight: "#070b1f",
+  nord: "#2e3440",
+};
 
 // Resolve the theme the OS currently prefers.
 function ReadSystemTheme() {
@@ -49,6 +64,9 @@ function ReadInitialPrefs() {
     return {
       ...prefs,
       ...saved,
+      // Drop unknown keys (a saved theme from a future version) and keep
+      // the numeric fields within range.
+      Theme: saved.Theme === "auto" || KnownThemes.includes(saved.Theme) ? saved.Theme : DefaultTheme,
       FontIndex: typeof saved.FontIndex === "number" && saved.FontIndex >= 0 && saved.FontIndex < FontSteps.length
         ? saved.FontIndex
         : DefaultFontIndex,
@@ -85,7 +103,7 @@ export function UsePreferences() {
     // media-query metas; a pinned theme overrides the OS scheme, so both
     // get the resolved color.
     document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
-      meta.setAttribute("content", effectiveTheme === "dark" ? "#0b1220" : "#ffffff");
+      meta.setAttribute("content", ThemeChromeColors[effectiveTheme] || "#ffffff");
     });
     root.setAttribute("data-contrast", prefs.HighContrast ? "high" : "normal");
     root.setAttribute("data-dyslexia", prefs.Dyslexia ? "on" : "off");
@@ -101,7 +119,9 @@ export function UsePreferences() {
     setPrefs((current) => ({ ...current, [key]: value }));
   }, []);
 
-  // Cycle the theme mode: auto → light → dark → auto.
+  // Cycle the theme mode from the top-bar button: auto → light → dark →
+  // auto. From any curated palette, one click returns to auto first, so
+  // the quick toggle is always a predictable escape hatch.
   const ToggleTheme = useCallback(() => {
     setPrefs((current) => ({
       ...current,
@@ -161,6 +181,7 @@ export function UsePreferences() {
       Guide: false,
       ReduceMotion: false,
       FocusMode: false,
+      Accent: "teal",
     });
   }, []);
 

@@ -1,6 +1,7 @@
-# GitHub's native sponsorship surface — the "Sponsor this project"
-# button on this repository (Settings → Sponsorships reads this file).
-# Sponsoring is entirely optional: both CV views stay free (CC BY-NC 4.0).
-# The same link also lives in the modern app's sidebar, the README badge,
-# and the documentation.
-custom: ["https://www.buymeacoffee.com/hossammbalaha"]
+# GitHub's native sponsorship surface — the "Sponsor this project" button on
+# the repository (Settings → Sponsorships reads this file).
+#
+# Sponsoring is entirely optional: the project stays free for academic,
+# research, and non-commercial use under its license terms. The same link
+# also lives in the README badge and the documentation pages.
+buymeacoffee: "hossammbalaha"

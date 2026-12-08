@@ -5,6 +5,9 @@
 import { useMemo, useState } from "react";
 import { FaBrain, FaBook, FaChartBar, FaCode, FaCogs, FaGraduationCap, FaMicroscope, FaMobileAlt, FaPalette, FaServer } from "react-icons/fa";
 
+import { UseAnchorFlash } from "@/Hooks/UseAnchorFlash";
+import { PublicationSlug } from "@/Utils/Exports";
+
 import PageAnalytics from "@/Components/PageAnalytics";
 import { PageHeader } from "@/Components/Ui";
 import Reveal from "@/Components/Reveal";
@@ -52,6 +55,13 @@ export default function SkillsPage() {
   // Hold the keyword filter and the active category filter.
   const [query, setQuery] = useState("");
   const [active, setActive] = useState("All");
+
+  // Deep-link flash: a picked search result (#skills-<slug>) clears the
+  // filters so the category card is visible, then centers and flashes it.
+  UseAnchorFlash(["skills"], () => {
+    setQuery("");
+    setActive("All");
+  });
 
   // Derive the category list and the filtered groups from the data.
   const { categories, totalItems } = useMemo(() => {
@@ -187,7 +197,7 @@ export default function SkillsPage() {
         const Icon = IconMap[category.Icon] || FaCogs;
         return (
           <Reveal delay={index * 45} key={category.Category}>
-            <section className="card skill-category" id={"skills-" + category.Category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}>
+            <section className="card skill-category" id={"skills-" + PublicationSlug(category.Category)}>
               <h3 className="card-title skill-category-title" id={"skills-cat-" + category.Category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}>
                 <span className="skill-category-icon"><Icon aria-hidden="true"/></span>
                 {category.Category}

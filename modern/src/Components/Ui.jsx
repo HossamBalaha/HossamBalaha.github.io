@@ -1,8 +1,15 @@
 // Shared presentational components used across the CV app pages.
 import { FaCalendarAlt, FaExternalLinkAlt } from "react-icons/fa";
 
+import FileActions from "@/Components/FileActions";
 import { useLang } from "@/Data/LanguageContext";
 import { UseCountUp } from "@/Hooks/UseCountUp";
+
+// Detect whether a URL points at a document file the built-in viewer can
+// embed (the local certificate mirror or any direct PDF/image URL).
+export function IsDocumentFile(url) {
+  return /\.(pdf|jpe?g|png|webp|gif)(\?|$)/i.test(String(url || ""));
+}
 
 // The page header with a gradient title and an optional subtitle.
 export function PageHeader({ Subtitle, Title }) {
@@ -41,8 +48,12 @@ export function StatGrid({ Stats }) {
   );
 }
 
-// A generic entry card: title, venue/org, time, links, and children.
-export function EntryCard({ Bullets, Children, children, Links, Meta, Time, Title, Venue }) {
+// A generic entry card: title, venue/org, time, meta, bullets, an optional
+// image, links, and children. Links may be plain anchors (Url) or viewer
+// buttons (OnClick) — the pages decide which files open in the built-in
+// document viewer. Each link's AriaLabel and DisplayText from the shared
+// data are preserved in the chip's accessible name and tooltip.
+export function EntryCard({ Bullets, Children, children, Image, ImageAlt, Links, Meta, MetaSeparated, Time, Title, Venue }) {
   // Render one timeline-style card. Children can arrive either as the
   // explicit Children prop or as JSX children (React's lowercase prop).
   const extra = Children || children;
@@ -56,7 +67,7 @@ export function EntryCard({ Bullets, Children, children, Links, Meta, Time, Titl
             <FaCalendarAlt aria-hidden="true"/> {Time}
           </span>
         ) : null}
-        {Meta ? <span>{Meta}</span> : null}
+        {Meta ? <span style={MetaSeparated ? { whiteSpace: "pre-line" } : undefined}>{Meta}</span> : null}
       </div>
       {Bullets && Bullets.length ? (
         <ul className="entry-bullets">
@@ -66,20 +77,50 @@ export function EntryCard({ Bullets, Children, children, Links, Meta, Time, Titl
         </ul>
       ) : null}
       {extra}
+      {Image ? (
+        <div className="entry-image-wrap">
+          <img alt={ImageAlt || ""} className="entry-image" loading="lazy" src={Image}/>
+        </div>
+      ) : null}
       {Links && Links.length ? (
         <div className="link-row">
-          {Links.map((link) => (
-            <a
-                href={link.Url}
-                key={link.Url}
-                rel="noopener noreferrer"
-                target="_blank"
-            >
-              <span className="link-chip">
-                <FaExternalLinkAlt aria-hidden="true" size={10}/> {link.Label}
-              </span>
-            </a>
-          ))}
+          {Links.map((link, index) => {
+            // The accessible name: the label plus the classic display text
+            // when it differs (e.g., "Certification: Open or Download").
+            const display = link.DisplayText && link.DisplayText !== link.Label
+              ? (/^(https?:)?\/\//i.test(link.DisplayText) ? link.DisplayText : link.Label + ": " + link.DisplayText)
+              : link.Label;
+            const name = link.AriaLabel || display || link.Label || "Open";
+            const key = (link.Url || "link") + "-" + index;
+            // A viewer link (OnClick, no Url) renders as the redesigned
+            // file action cluster: an open pill with the file-type icon and
+            // format badge, plus quick download and new-tab icon buttons.
+            if (link.OnClick && !link.Url) {
+              return (
+                <FileActions
+                    AriaLabel={name}
+                    key={key}
+                    Label={link.Label}
+                    OnOpen={link.OnClick}
+                    Url={link.FileUrl || ""}
+                />
+              );
+            }
+            return (
+              <a
+                  aria-label={name}
+                  href={link.Url}
+                  key={key}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  title={display || link.Label}
+              >
+                <span className="link-chip">
+                  <FaExternalLinkAlt aria-hidden="true" size={10}/> {link.Label}
+                </span>
+              </a>
+            );
+          })}
         </div>
       ) : null}
     </article>

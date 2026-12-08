@@ -1,7 +1,13 @@
 // The Awards page: scientific awards and recognitions, plus the classic
 // view's neighboring sections — communities and memberships, activities
 // and volunteering, competitions, judging, and scientific academies.
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+
+import CertificateViewerModal, { ResolveCertificateUrl } from "@/Components/CertificateViewerModal";
+import FileActions from "@/Components/FileActions";
+import { UseAnchorFlash } from "@/Hooks/UseAnchorFlash";
+import { PublicationSlug } from "@/Utils/Exports";
+import { IsDocumentFile } from "@/Components/Ui";
 import {
   FaBuilding,
   FaHandHoldingHeart,
@@ -17,9 +23,40 @@ import { Academies, Communities, Competitions, Galleries, Judgments, Profile, Vo
 
 import { useLang } from "@/Data/LanguageContext";
 
+// Map data links onto card links: local certificate files (and any direct
+// PDF/image URL) become viewer buttons, everything else stays an external
+// anchor. The classic's DisplayText ("Open or Download") is preserved in
+// the accessible name and the tooltip.
+export function MapViewerLinks(links, setViewerCert, context) {
+  return (links || []).map((link) => {
+    const url = ResolveCertificateUrl(link.Url || "");
+    if (IsDocumentFile(url)) {
+      return {
+        AriaLabel: link.AriaLabel,
+        DisplayText: link.DisplayText,
+        FileUrl: url,
+        Label: link.Label || "Certificate",
+        OnClick: () => setViewerCert({
+          Issuer: context.Issuer,
+          Meta: context.Meta,
+          Title: context.Title,
+          Url: url,
+        }),
+      };
+    }
+    return { ...link, Url: url };
+  });
+}
+
 // Export the Awards page component.
 export default function AwardsPage() {
   const { t } = useLang();
+  // Hold the certificate currently open in the viewer modal (opened from
+  // the award and volunteering certificate links).
+  const [viewerCert, setViewerCert] = useState(null);
+  // Deep-link flash: a picked search result (#award-<slug>) centers and
+  // flashes its award card (the awards list carries no filters).
+  UseAnchorFlash(["award"], null);
   // Derive the awards analytics datasets once from the shared data.
   const analytics = useMemo(() => {
     // The award years: titles carry the year in parentheses; the Time
@@ -139,12 +176,21 @@ export default function AwardsPage() {
         {Profile.Awards.map((award, index) => (
           <Reveal delay={Math.min(index, 5) * 50} key={award.Title}>
             <div className="timeline-item">
+              <div className="entry-anchor" id={"award-" + PublicationSlug(award.Title)}>
               <EntryCard
                   Bullets={award.Bullets}
+                  Image={award.Image ? ResolveCertificateUrl(award.Image) : ""}
+                  ImageAlt={award.Title + " emblem"}
+                  Links={MapViewerLinks(award.Links, setViewerCert, {
+                    Issuer: award.Org,
+                    Meta: award.Time ? String(award.Time).match(/(19|20)\d{2}/)?.[0] : "",
+                    Title: award.Title,
+                  })}
                   Meta={award.Time}
                   Title={award.Title}
                   Venue={award.Org}
               />
+              </div>
             </div>
           </Reveal>
         ))}
@@ -165,9 +211,16 @@ export default function AwardsPage() {
               </div>
               <div className="xp-time">{community.Time}</div>
               {community.Description ? <p className="xp-desc">{community.Description}</p> : null}
+              {(community.Bullets || []).length ? (
+                <ul className="xp-bullets">
+                  {community.Bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+              ) : null}
               {(community.Links || []).length ? (
                 <div className="link-row">
-                  {community.Links.slice(0, 4).map((link) => (
+                  {community.Links.map((link) => (
                     <a href={link.Url} key={link.Url} rel="noopener noreferrer" target="_blank">
                       <span className="link-chip">{link.Label}</span>
                     </a>
@@ -192,14 +245,44 @@ export default function AwardsPage() {
                   <span className="xp-org">{activity.Org}</span>
                 </div>
               </div>
-              <div className="xp-time">{activity.Time}</div>
+              {/* The classic's meta badges: the term plus the constituency. */}
+              {(activity.Badges || []).length ? (
+                <div className="volunteer-badges">
+                  {activity.Badges.map((badge) => (
+                    <span className="volunteer-badge-chip" key={badge}>{badge}</span>
+                  ))}
+                </div>
+              ) : activity.Time ? (
+                <div className="xp-time">{activity.Time}</div>
+              ) : null}
               {activity.Description ? <p className="xp-desc">{activity.Description}</p> : null}
+              {(activity.Details || []).length ? (
+                <ul className="xp-details">
+                  {activity.Details.map((detail) => (
+                    <li key={detail}>{detail}</li>
+                  ))}
+                </ul>
+              ) : null}
               {(activity.Links || []).length ? (
                 <div className="link-row">
-                  {activity.Links.slice(0, 4).map((link) => (
-                    <a href={link.Url} key={link.Url} rel="noopener noreferrer" target="_blank">
-                      <span className="link-chip">{link.Label}</span>
-                    </a>
+                  {MapViewerLinks(activity.Links, setViewerCert, {
+                    Issuer: activity.Org,
+                    Meta: (activity.Badges || [])[0] || activity.Time || "",
+                    Title: activity.Title,
+                  }).map((link, linkIndex) => (
+                    link.OnClick ? (
+                      <FileActions
+                          AriaLabel={link.AriaLabel || link.DisplayText || link.Label}
+                          key={(link.FileUrl || "link") + linkIndex}
+                          Label={link.Label}
+                          OnOpen={link.OnClick}
+                          Url={link.FileUrl || ""}
+                      />
+                    ) : (
+                      <a href={link.Url} key={link.Url} rel="noopener noreferrer" target="_blank">
+                        <span className="link-chip">{link.Label}</span>
+                      </a>
+                    )
                   ))}
                 </div>
               ) : null}
@@ -251,6 +334,22 @@ export default function AwardsPage() {
               </div>
               <div className="xp-time">{academy.Time}</div>
               {academy.Description ? <p className="xp-desc">{academy.Description}</p> : null}
+              {(academy.Details || []).length ? (
+                <ul className="xp-details">
+                  {academy.Details.map((detail) => (
+                    <li key={detail}>{detail}</li>
+                  ))}
+                </ul>
+              ) : null}
+              {(academy.Links || []).length ? (
+                <div className="link-row">
+                  {academy.Links.map((link) => (
+                    <a href={link.Url} key={link.Url} rel="noopener noreferrer" target="_blank">
+                      <span className="link-chip">{link.Label}</span>
+                    </a>
+                  ))}
+                </div>
+              ) : null}
             </article>
           </Reveal>
         ))}
@@ -279,7 +378,7 @@ export default function AwardsPage() {
                       frame.classList.add("gallery-poster-off");
                     }
                   }}
-                  src={Galleries.PosterImage}
+                  src={Galleries.PhotosImage || Galleries.PosterImage}
               />
             </a>
             <div className="gallery-preview-body">
@@ -310,6 +409,9 @@ export default function AwardsPage() {
           Stats={analytics.statsRow}
           Title="Awards & Honors Analytics"
       />
+
+      {/* The certificate viewer modal for the award and roster files. */}
+      <CertificateViewerModal Certificate={viewerCert} OnClose={() => setViewerCert(null)}/>
     </div>
   );
 }

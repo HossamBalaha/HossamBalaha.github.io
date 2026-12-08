@@ -5,7 +5,7 @@
 // preview, an email composer, the random-paper explorer, a printable
 // view, and the live CV QR code.
 import { useMemo, useState } from "react";
-import { FaAddressBook, FaBookOpen, FaBoxOpen, FaChartLine, FaCode, FaCopy, FaDice, FaDownload, FaEnvelope, FaEnvelopeOpenText, FaFileAlt, FaFileCode, FaFileCsv, FaFileWord, FaMarkdown, FaPrint, FaQrcode, FaQuoteRight, FaStar } from "react-icons/fa";
+import { FaAddressBook, FaBookOpen, FaBoxOpen, FaChartLine, FaCode, FaCopy, FaDice, FaDownload, FaEnvelope, FaEnvelopeOpenText, FaFileAlt, FaFileCode, FaFileCsv, FaFileWord, FaMarkdown, FaPrint, FaQrcode, FaQuoteRight, FaSlidersH, FaStar } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { DownloadExportBundle } from "@/Utils/Bundle";
 import { toast } from "sonner";
@@ -33,7 +33,7 @@ import {
   PickRandomPublication,
   PublicationSlug,
 } from "@/Utils/Exports";
-import { DownloadWordDocument } from "@/Utils/WordExport";
+import { DefaultWordOptions, DownloadWordDocument } from "@/Utils/WordExport";
 
 import { useLang } from "@/Data/LanguageContext";
 
@@ -122,6 +122,21 @@ export default function ExportPage() {
     }
   }
 
+  // Download the Word CV immediately with the default options — the file
+  // itself, no detour through the customizer. The Customize action on the
+  // same card opens the editor modal when the visitor wants to tailor it.
+  async function HandleWordDirectDownload() {
+    setBusy(true);
+    try {
+      await DownloadWordDocument(DefaultWordOptions);
+      toast.success(t("Word CV downloaded."));
+    } catch (error) {
+      toast.error(t("The Word export failed:") + " " + (error && error.message ? error.message : t("unknown error")));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   // Update one cover-letter form field (the letter re-renders live).
   function UpdateField(key, value) {
     setForm((current) => ({ ...current, [key]: value }));
@@ -150,8 +165,8 @@ export default function ExportPage() {
     {
       Icon: FaFileWord,
       Name: t("Word CV (.docx)"),
-      Desc: "Fully customizable with a live preview: font, accent color, margins, paper, sections, photo, and target position.",
-      Run: () => setWordOpen(true),
+      Desc: "The complete CV as an ATS-ready Word document. Download it with the standard layout, or customize first: font, accent color, margins, paper, sections, photo, and target position.",
+      Custom: "word",
     },
     {
       Icon: FaBookOpen,
@@ -236,11 +251,45 @@ export default function ExportPage() {
         <div className="export-grid">
           {exportCards.map((card, index) => (
             <Reveal delay={index * 35} key={card.Name}>
-              <button className="card export-card" onClick={card.Run} type="button">
-                <span className="export-icon"><card.Icon aria-hidden="true"/></span>
-                <span className="export-name">{card.Name}</span>
-                <span className="export-desc">{t(card.Desc)}</span>
-              </button>
+              {card.Custom === "word" ? (
+                /* The Word card carries two distinct actions: the primary
+                   button downloads the actual file with the default
+                   layout, and the secondary button opens the customizer
+                   (the live-preview editor modal). */
+                <div className="card export-card export-card-word">
+                  <div className="export-card-head">
+                    <span className="export-icon"><card.Icon aria-hidden="true"/></span>
+                    <div className="export-card-titles">
+                      <span className="export-name">{card.Name}</span>
+                      <span className="export-desc">{t(card.Desc)}</span>
+                    </div>
+                  </div>
+                  <div className="export-card-actions">
+                    <button
+                        className="btn-primary"
+                        disabled={busy}
+                        onClick={HandleWordDirectDownload}
+                        type="button"
+                    >
+                      {busy ? <span aria-hidden="true" className="btn-spinner"/> : <FaDownload aria-hidden="true"/>}
+                      {t("Download the file")}
+                    </button>
+                    <button
+                        className="btn-ghost"
+                        onClick={() => setWordOpen(true)}
+                        type="button"
+                    >
+                      <FaSlidersH aria-hidden="true"/> {t("Customize first")}
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button className="card export-card" onClick={card.Run} type="button">
+                  <span className="export-icon"><card.Icon aria-hidden="true"/></span>
+                  <span className="export-name">{card.Name}</span>
+                  <span className="export-desc">{t(card.Desc)}</span>
+                </button>
+              )}
             </Reveal>
           ))}
         </div>

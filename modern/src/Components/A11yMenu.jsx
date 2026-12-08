@@ -4,7 +4,7 @@
 // contrast, text size, dyslexia-friendly font, reading guide, read-aloud,
 // the shortcuts help, and a reset. Everything operates on the preferences
 // hook so the state persists across visits.
-import { FaAdjust, FaCircleNotch, FaKeyboard, FaMinus, FaPlay, FaPlus, FaStop, FaSyncAlt, FaTextHeight } from "react-icons/fa";
+import { FaCircleNotch, FaKeyboard, FaMinus, FaPlay, FaPlus, FaStop, FaSyncAlt, FaTextHeight } from "react-icons/fa";
 
 import { useLang } from "@/Data/LanguageContext";
 
@@ -36,40 +36,49 @@ export default function A11yMenu({ OnClose, OnReset, OnShortcuts, Open, Prefs, S
     return null;
   }
 
+  // The theme catalog: the OS families (light, dark) plus the four
+  // curated palettes, each with its two swatch colors (the page surface
+  // and the palette's accent) for the picker's preview chips.
+  const themeOptions = [
+    { Key: "auto", B: "#ffffff", Label: t("Auto"), Split: "#0b1120" },
+    { Key: "light", B: "#ffffff", Label: t("Light") },
+    { Key: "dark", B: "#0b1120", Label: t("Dark") },
+    { Key: "paper", B: "#f7f1e3", Label: t("Paper") },
+    { Key: "forest", B: "#f0f5f0", Label: t("Forest") },
+    { Key: "midnight", B: "#070b1f", Label: t("Midnight") },
+    { Key: "nord", B: "#2e3440", Label: t("Nord") },
+  ];
+  const accentOf = { dark: "#2dd4bf", light: "#0f766e", paper: "#8a5a2b", forest: "#2d6a4f", midnight: "#93b4ff", nord: "#88c0d0" };
+
   // Render the popover with its sections.
   return (
     <>
       <div aria-hidden="true" className="a11y-scrim" onClick={OnClose}/>
       <div aria-label={t("Accessibility and theme preferences")} className="a11y-menu" role="dialog">
         <div className="a11y-section-label">{t("Theme")}</div>
-        {/* The theme cycles auto → light → dark; auto follows the OS
-            scheme live, light and dark pin the palette. */}
-        <div className="a11y-row">
-          <span className="a11y-label"><FaAdjust aria-hidden="true"/> {t("Color scheme")}</span>
-          <div aria-label={t("Choose the color scheme")} className="a11y-stepper" role="group">
+        {/* The theme picker: Auto follows the OS scheme live; every other
+            chip pins that palette. Auto shows a half-light/half-dark
+            swatch; each palette chip previews its surface and accent. */}
+        <div aria-label={t("Choose the color scheme")} className="a11y-theme-grid" role="group">
+          {themeOptions.map((theme) => (
             <button
-                aria-label={t("Follow the system color scheme")}
-                className={"a11y-scheme-btn" + (Prefs.ThemeMode === "auto" ? " active" : "")}
-                onClick={() => Prefs.Update("Theme", "auto")}
-                title={t("Auto — follow your system")}
+                aria-label={theme.Key === "auto" ? t("Auto — follow your system") : theme.Label}
+                aria-pressed={Prefs.ThemeMode === theme.Key}
+                className={"a11y-theme-btn" + (Prefs.ThemeMode === theme.Key ? " active" : "")}
+                key={theme.Key}
+                onClick={() => Prefs.Update("Theme", theme.Key)}
+                title={theme.Key === "auto" ? t("Auto — follow your system") : theme.Label}
                 type="button"
-            >{t("Auto")}</button>
-            <button
-                aria-label={t("Use the light color scheme")}
-                className={"a11y-scheme-btn" + (Prefs.ThemeMode === "light" ? " active" : "")}
-                onClick={() => Prefs.Update("Theme", "light")}
-                title={t("Light")}
-                type="button"
-            >{t("Light")}</button>
-            <button
-                aria-label={t("Use the dark color scheme")}
-                className={"a11y-scheme-btn" + (Prefs.ThemeMode === "dark" ? " active" : "")}
-                onClick={() => Prefs.Update("Theme", "dark")}
-                title={t("Dark")}
-                type="button"
-            >{t("Dark")}</button>
-          </div>
+            >
+              <span aria-hidden="true" className="a11y-theme-swatch" style={{ background: theme.B }}>
+                {theme.Split ? <span className="a11y-theme-half" style={{ background: theme.Split }}/> : null}
+                <span className="a11y-theme-dot" style={{ background: accentOf[theme.Key] || "currentColor" }}/>
+              </span>
+              <span className="a11y-theme-name">{theme.Label}</span>
+            </button>
+          ))}
         </div>
+        <p className="a11y-note">{t("Auto follows your system; the rest pin the palette.")}</p>
         <MenuSwitch Checked={Prefs.ThemeMode !== "auto"} Label={t("Manual override")} OnToggle={Prefs.ToggleTheme}/>
 
         <div className="a11y-section-label">{t("Accent color")}</div>

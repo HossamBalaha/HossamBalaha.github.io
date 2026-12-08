@@ -4,7 +4,7 @@
 // truth); this module attaches icons and dataset counts and groups the
 // routes into sidebar sections. The icons come from react-icons
 // (FontAwesome 5), matching the classic view's icon language.
-import { FaAddressCard, FaAward, FaBook, FaBookOpen, FaBriefcase, FaCertificate, FaChartArea, FaChartLine, FaCodeBranch, FaDownload, FaFileAlt, FaHome, FaMicrophone, FaSearch, FaTools, FaUniversalAccess } from "react-icons/fa";
+import { FaAddressCard, FaAward, FaBook, FaBookOpen, FaBriefcase, FaCertificate, FaChartArea, FaChartLine, FaCodeBranch, FaDownload, FaFileAlt, FaHome, FaMicrophone, FaPenNib, FaSearch, FaTools, FaUniversalAccess } from "react-icons/fa";
 
 import {
   BookChapters,
@@ -53,6 +53,7 @@ export const NavSections = [
       buildNavItem("/books", "Books", FaBook),
       buildNavItem("/projects", "Projects", FaCodeBranch),
       buildNavItem("/rankings", "Scholar Rankings", FaChartLine),
+      buildNavItem("/editorial", "Editorial & Review", FaPenNib),
       buildNavItem("/analytics", "Research Analytics", FaChartArea),
     ],
   },

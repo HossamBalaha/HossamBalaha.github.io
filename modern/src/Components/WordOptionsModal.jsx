@@ -33,6 +33,7 @@ import {
   BuildWordHtml,
   DefaultWordOptions,
   GetSelectGuideEntry,
+  LoadExportImages,
   ScoreAts,
   WordBulletOptions,
   WordCheckboxOptions,
@@ -237,16 +238,34 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
     return () => window.removeEventListener("keydown", OnKeyDown);
   }, [OnClose, Open]);
 
+  // Hold the export images (photo, WES badge, champion emblem) for the
+  // live preview — the same embedded pictures the downloaded .docx gets.
+  const [exportImages, setExportImages] = useState(null);
+  useEffect(() => {
+    if (!Open) {
+      return undefined;
+    }
+    let alive = true;
+    LoadExportImages().then((images) => {
+      if (alive) {
+        setExportImages(images);
+      }
+    });
+    return () => {
+      alive = false;
+    };
+  }, [Open]);
+
   // Debounce the preview refresh (the classic's 400 ms cadence).
   useEffect(() => {
     if (!Open) {
       return undefined;
     }
     const timer = window.setTimeout(() => {
-      setPreviewHtml(BuildWordHtml(options, true));
+      setPreviewHtml(BuildWordHtml(exportImages ? { ...options, Images: exportImages } : options, true));
     }, PreviewDebounceMs);
     return () => window.clearTimeout(timer);
-  }, [Open, options]);
+  }, [Open, options, exportImages]);
 
   // Harvest the QR data URI from the hidden canvas when the flag is on.
   useEffect(() => {
@@ -649,6 +668,14 @@ export default function WordOptionsModal({ Busy, OnClose, OnDownload, Open }) {
                     Placeholder="e.g., Senior AI Computer Vision Engineer"
                     Tip="Prints the target role under your name."
                     Value={options.TargetPosition}
+                t={t}
+                  />
+                <OptionText
+                    Label="Prepared for (optional)"
+                    OnChange={(event) => Update("PreparedFor", event.target.value)}
+                    Placeholder="e.g., Stanford University"
+                    Tip="Prints a bold dedication line above your name."
+                    Value={options.PreparedFor}
                 t={t}
                   />
                 <OptionText

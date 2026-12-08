@@ -7,7 +7,7 @@ import {
   BuildPublicationsCSV,
   BuildRIS,
 } from "@/Utils/Exports";
-import { BuildWordHtml, DefaultWordOptions } from "@/Utils/WordExport";
+import { BuildWordHtml, DefaultWordOptions, LoadExportImages } from "@/Utils/WordExport";
 
 // Track the in-flight JSZip load so concurrent calls share it.
 let JzipPromise = null;
@@ -58,12 +58,13 @@ function LoadHtmlDocx() {
 
 // Build and download the complete bundle as one zip.
 export async function DownloadExportBundle(WordOptions) {
-  // Resolve the libraries once.
+  // Resolve the libraries and the export images once.
   const Jzip = await LoadJzip();
   const htmlDocx = await LoadHtmlDocx();
+  const Images = await LoadExportImages();
   // Compose the archive.
   const zip = new Jzip();
-  const docxBlob = htmlDocx.asBlob(BuildWordHtml({ ...DefaultWordOptions, ...WordOptions }));
+  const docxBlob = htmlDocx.asBlob(BuildWordHtml({ ...DefaultWordOptions, ...WordOptions, Images }));
   zip.file("Hossam_Magdy_Balaha_CV.docx", docxBlob);
   zip.file("publications.bib", BuildBibTeX());
   zip.file("publications.ris", BuildRIS());

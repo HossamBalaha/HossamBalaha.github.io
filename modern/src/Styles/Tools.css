@@ -1153,10 +1153,14 @@ html.anim-ready .reveal.reveal-in {
 
 .btn-primary,
 .btn-ghost {
+    align-items: center;
     border-radius: var(--mv-radius-sm);
     cursor: pointer;
+    display: inline-flex;
     font-size: 0.88rem;
     font-weight: 600;
+    gap: 8px;
+    justify-content: center;
     padding: 9px 18px;
 }
 
@@ -1405,7 +1409,12 @@ html.anim-ready .reveal.reveal-in {
     --mv-shadow-lg: none;
 }
 
-[data-contrast="high"][data-theme="dark"] {
+/* High contrast pairs with every palette: the light-variant tokens above
+   serve the light families (light, paper, forest); the dark families
+   (dark, midnight, nord) share the inverted block below. */
+[data-contrast="high"][data-theme="dark"],
+[data-contrast="high"][data-theme="midnight"],
+[data-contrast="high"][data-theme="nord"] {
     --mv-bg: #000000;
     --mv-bg-soft: #0a0a0a;
     --mv-surface: #050505;
@@ -1427,7 +1436,13 @@ html.anim-ready .reveal.reveal-in {
 
 [data-contrast="high"][data-theme="dark"] a,
 [data-contrast="high"][data-theme="dark"] .hero-name,
-[data-contrast="high"][data-theme="dark"] .page-title {
+[data-contrast="high"][data-theme="dark"] .page-title,
+[data-contrast="high"][data-theme="midnight"] a,
+[data-contrast="high"][data-theme="midnight"] .hero-name,
+[data-contrast="high"][data-theme="midnight"] .page-title,
+[data-contrast="high"][data-theme="nord"] a,
+[data-contrast="high"][data-theme="nord"] .hero-name,
+[data-contrast="high"][data-theme="nord"] .page-title {
     color: #8db4ff;
 }
 
@@ -3090,6 +3105,144 @@ mark.search-hit {
     color: var(--mv-muted);
 }
 
+
+/* --- The certificate viewer modal --- */
+
+/* The modal shell: wide and tall so certificates read comfortably. */
+.cert-viewer-modal {
+    background: var(--mv-surface);
+    border: 1px solid var(--mv-border);
+    border-radius: var(--mv-radius-lg);
+    box-shadow: var(--mv-shadow-lg);
+    color: var(--mv-text);
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    max-width: min(980px, 96vw);
+    overflow: hidden;
+    width: 100%;
+}
+
+/* The header block with the title and the certificate's own name. */
+.cert-viewer-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.cert-viewer-subtitle {
+    color: var(--mv-muted);
+    font-size: 0.8rem;
+    line-height: 1.35;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* The embedded document area: only this region scrolls. */
+.cert-viewer-body {
+    background: var(--mv-soft);
+    border-top: 1px solid var(--mv-border);
+    border-bottom: 1px solid var(--mv-border);
+    flex: 1;
+    min-height: 320px;
+    overflow: auto;
+    position: relative;
+}
+
+/* The PDF frame fills the body region. */
+.cert-viewer-frame-wrap {
+    display: flex;
+    height: 62vh;
+    position: relative;
+}
+
+.cert-viewer-frame {
+    border: none;
+    flex: 1;
+    height: 100%;
+    width: 100%;
+}
+
+/* The image pane centers its picture and scales with the zoom control. */
+.cert-viewer-image-wrap {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    min-height: 320px;
+    padding: 16px;
+    position: relative;
+}
+
+.cert-viewer-image {
+    border: 1px solid var(--mv-border);
+    border-radius: var(--mv-radius-sm);
+    box-shadow: var(--mv-shadow);
+    max-height: 62vh;
+    max-width: 100%;
+    transition: transform 0.18s ease;
+}
+
+/* The skeleton placeholder shown while the file streams in. */
+.cert-viewer-skeleton {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    inset: 0;
+    justify-content: flex-start;
+    margin: 16px;
+    position: absolute;
+    width: calc(100% - 32px);
+}
+
+.cert-viewer-skeleton .skeleton-block {
+    height: 200px;
+    width: 100%;
+}
+
+/* The fallback panel for files that cannot embed. */
+.cert-viewer-fallback {
+    align-items: center;
+    color: var(--mv-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 48px 20px;
+    text-align: center;
+}
+
+.cert-viewer-fallback svg {
+    color: var(--mv-primary);
+    font-size: 2rem;
+}
+
+/* The action bar: download, open, copy, print, and the zoom group. */
+.cert-viewer-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+    padding: 12px 16px;
+}
+
+.cert-viewer-zoom {
+    align-items: center;
+    display: flex;
+    gap: 4px;
+    margin-right: auto;
+}
+
+.cert-viewer-zoom-value {
+    color: var(--mv-muted);
+    font-size: 0.78rem;
+    min-width: 42px;
+    text-align: center;
+}
+
 .link-chip.link-chip-btn {
     background: var(--mv-accent-soft);
     border: 1px solid var(--mv-primary);
@@ -4423,11 +4576,118 @@ h2.result-group-label:hover .section-copy-link,
     100% { box-shadow: 0 0 0 0 transparent; background-color: transparent; }
 }
 
-.entry-anchor.surprise-flash {
+.entry-anchor.surprise-flash,
+.surprise-flash {
     animation: surprise-flash 2s ease;
     border-radius: var(--mv-radius-md);
     outline: 2px solid var(--mv-primary);
     outline-offset: 2px;
+}
+
+/* --- The Featured Publications carousel (the classic's section) --- */
+
+.featured-pubs-intro {
+    color: var(--mv-muted);
+    font-size: 0.85rem;
+    margin: 0 0 10px;
+}
+
+.featured-pubs-carousel {
+    display: grid;
+    gap: 14px;
+    grid-auto-columns: minmax(270px, 1fr);
+    grid-auto-flow: column;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+}
+
+.featured-pubs-carousel::-webkit-scrollbar {
+    height: 8px;
+}
+
+.featured-pubs-carousel::-webkit-scrollbar-thumb {
+    background: var(--mv-primary);
+    border-radius: 4px;
+}
+
+.featured-pub-card {
+    background: var(--mv-surface);
+    border: 1px solid var(--mv-border);
+    border-radius: var(--mv-radius-md);
+    box-shadow: var(--mv-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    padding: 14px;
+    scroll-snap-align: start;
+}
+
+.featured-pub-rank {
+    align-items: center;
+    background: var(--mv-primary);
+    border-radius: 50%;
+    color: #ffffff;
+    display: inline-flex;
+    font-size: 0.8rem;
+    font-weight: 700;
+    height: 28px;
+    justify-content: center;
+    line-height: 1;
+    width: 28px;
+}
+
+.featured-pub-title {
+    background: none;
+    border: none;
+    color: var(--mv-ink);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.4;
+    padding: 0;
+    text-align: left;
+}
+
+.featured-pub-title:hover {
+    text-decoration: underline;
+}
+
+.featured-pub-venue {
+    color: var(--mv-primary);
+    font-size: 0.78rem;
+    font-style: italic;
+}
+
+.featured-pub-meta {
+    border-top: 1px solid var(--mv-border);
+    color: var(--mv-muted);
+    display: flex;
+    font-size: 0.75rem;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.featured-pub-citations {
+    color: var(--mv-primary);
+    font-weight: 600;
+}
+
+.featured-pub-citations svg {
+    margin-right: 4px;
+}
+
+/* The full freelance line under each year stat (the classic's text). */
+.freelance-line {
+    color: var(--mv-muted);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    margin: 4px 0 0;
+    max-width: 300px;
 }
 
 /* The keyword word cloud. */
@@ -4612,6 +4872,92 @@ body.zen-mode .app {
     color: var(--mv-primary);
 }
 
+/* The theme picker grid: one chip per palette (Auto, Light, Dark, Paper,
+   Forest, Midnight, Nord). Each chip previews the palette with a rounded
+   swatch — the page surface color with the palette accent as a dot — and
+   the theme's name underneath. */
+.a11y-theme-grid {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(4, 1fr);
+    margin-bottom: 10px;
+}
+
+.a11y-theme-btn {
+    align-items: center;
+    background: var(--mv-bg-soft);
+    border: 1px solid var(--mv-border);
+    border-radius: 10px;
+    color: var(--mv-text);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.68rem;
+    gap: 6px;
+    padding: 9px 4px 7px;
+}
+
+.a11y-theme-btn:hover {
+    border-color: var(--mv-primary);
+    color: var(--mv-primary);
+}
+
+.a11y-theme-btn.active {
+    background: var(--mv-accent-soft);
+    border-color: var(--mv-primary);
+    color: var(--mv-primary);
+    font-weight: 700;
+}
+
+.a11y-theme-btn:focus-visible {
+    outline: 2px solid var(--mv-primary);
+    outline-offset: 2px;
+}
+
+/* The palette preview: a rounded rectangle of the theme's surface color
+   holding the accent dot; the Auto chip adds a dark half. */
+.a11y-theme-swatch {
+    border: 1px solid var(--mv-border-strong);
+    border-radius: 8px;
+    display: block;
+    height: 30px;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+.a11y-theme-half {
+    display: block;
+    height: 100%;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 50%;
+}
+
+.a11y-theme-dot {
+    border-radius: 50%;
+    display: block;
+    height: 10px;
+    left: 7px;
+    position: absolute;
+    top: 9px;
+    width: 10px;
+}
+
+.a11y-theme-name {
+    line-height: 1.1;
+    text-align: center;
+}
+
+/* On very narrow screens the grid keeps at least two columns so the
+   chips never squeeze to unreadable widths. */
+@media (max-width: 380px) {
+    .a11y-theme-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 /* Round 12: breathing room — the live cross-index table ends the live
    section with a margin below, and the way-back rankings card gets a
    margin above, so the analytics page closes without crowding. */
@@ -4621,4 +4967,579 @@ body.zen-mode .app {
 
 .live-table-card {
     margin-bottom: 26px;
+}
+
+/* --- The completeness pass additions --- */
+
+/* The Featured Publications section: breathing room after the carousel
+   before the dataset tabs follow (and after the section-link glyph). */
+.featured-pubs-section {
+    margin-bottom: 26px;
+}
+
+/* The small inline spinner used inside busy buttons (the co-author
+   network load and the Word download). */
+.btn-spinner {
+    animation: btn-spin 0.8s linear infinite;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    border-top-color: transparent;
+    display: inline-block;
+    height: 12px;
+    margin-right: 6px;
+    vertical-align: -1px;
+    width: 12px;
+}
+
+@keyframes btn-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* The Word export card: a distinct two-action card (the direct file
+   download plus the customizer entry) instead of a single button. */
+.export-card-word {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+.export-card-head {
+    align-items: flex-start;
+    display: flex;
+    gap: 12px;
+}
+
+.export-card-titles {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.export-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* The gallery lightbox navigation (the classic's prev/next arrows). */
+.lightbox-nav {
+    align-items: center;
+    background: var(--mv-surface);
+    border: 1px solid var(--mv-border);
+    border-radius: 50%;
+    color: var(--mv-ink);
+    cursor: pointer;
+    display: flex;
+    font-size: 1rem;
+    height: 42px;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: background-color 0.15s ease, color 0.15s ease;
+    width: 42px;
+    z-index: 2;
+}
+
+.lightbox-nav:hover {
+    background: var(--mv-primary);
+    border-color: var(--mv-primary);
+    color: #ffffff;
+}
+
+.lightbox-prev { left: 18px; }
+.lightbox-next { right: 18px; }
+
+.lightbox-counter {
+    color: var(--mv-muted);
+    font-size: 0.8em;
+    margin-left: 6px;
+}
+
+/* The avatar gallery thumbnails (buttons that open the lightbox). */
+.avatar-thumb {
+    background: none;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 0;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.avatar-thumb:hover {
+    border-color: var(--mv-primary);
+    transform: scale(1.06);
+}
+
+.avatar-thumb img {
+    border-radius: 50%;
+    display: block;
+    height: 64px;
+    object-fit: cover;
+    width: 64px;
+}
+
+.avatar-hint {
+    color: var(--mv-muted);
+    flex-basis: 100%;
+    font-size: 0.7rem;
+    margin: 6px 0 0;
+}
+
+/* The scientific-interest pills carry the classic's four domain colors. */
+.interest-pill.interest-ai { --interest-tone: #0e7490; }
+.interest-pill.interest-opt { --interest-tone: #b45309; }
+.interest-pill.interest-dev { --interest-tone: #15803d; }
+.interest-pill.interest-infra { --interest-tone: #7c3aed; }
+
+.interest-pill.interest-ai,
+.interest-pill.interest-opt,
+.interest-pill.interest-dev,
+.interest-pill.interest-infra {
+    border-left: 3px solid var(--interest-tone, var(--mv-primary));
+}
+
+/* The volunteering meta badges (the classic's term + constituency chips). */
+.volunteer-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 2px;
+}
+
+.volunteer-badge-chip {
+    background: var(--mv-accent-soft);
+    border-radius: 999px;
+    color: var(--mv-primary);
+    font-size: 0.72rem;
+    padding: 3px 10px;
+}
+
+/* Entry images (the Student Champion emblem and similar artifacts). */
+.entry-image-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 10px 0 2px;
+}
+
+.entry-image {
+    border-radius: var(--mv-radius-md);
+    height: auto;
+    max-height: 160px;
+    width: auto;
+}
+
+/* The scholar rankings intro paragraph (the classic's recognition line). */
+.ranking-intro {
+    color: var(--mv-ink);
+    line-height: 1.65;
+    margin: 0 0 14px;
+}
+
+.ranking-intro a {
+    color: var(--mv-primary);
+    font-weight: 600;
+}
+
+/* The editorial certificate lines (full recognition text + link). */
+.cert-link-line {
+    border-left: 3px solid var(--mv-accent-soft);
+    font-size: 0.85rem;
+    margin: 8px 0 0;
+    padding-left: 10px;
+}
+
+.cert-link-line .link-chip-btn {
+    margin-left: 2px;
+    vertical-align: 1px;
+}
+
+/* The scholarly service verification footnote. */
+.service-verification {
+    border-top: 1px solid var(--mv-border);
+    margin-top: 14px;
+    padding-top: 10px;
+}
+
+.service-verification a {
+    color: var(--mv-primary);
+    font-weight: 600;
+}
+
+/* Multiple DOI links in one table title cell. */
+.table-doi-links {
+    display: inline-flex;
+    gap: 6px;
+    margin-left: 6px;
+}
+
+/* Rich-text links inside descriptions (project descriptions carry
+   inline anchors from the shared data). */
+.xp-desc a {
+    color: var(--mv-primary);
+    font-weight: 600;
+}
+
+.xp-desc a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- 56. Round 10: the whole-page loading state ---------- */
+
+/* The skeleton stand-in for the "Cite this page" card: swaps in while the
+   routed page's chunk is still arriving, so the entire page reads as one
+   skeleton instead of a skeleton body with a finished cite card below. */
+.cite-skeleton {
+    border-style: solid;
+    border-color: var(--mv-border);
+    min-height: 92px;
+}
+
+.cite-skeleton-lines {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 2px;
+}
+
+.skeleton.skeleton-cite-icon {
+    border-radius: 10px;
+    flex: none;
+    height: 34px;
+    width: 34px;
+}
+
+/* ---------- 57. The file action cluster (file-chip redesign) ---------- */
+
+/* One consistent control for opening any file in the CV (certificates,
+   rosters, ranking certificates, editorial letters). The control reads as
+   a FILE: a colored file-type tile, the action label with the real file
+   name beneath it, a distinct Open (viewer) body, and a split tail with
+   the direct Download action. */
+.file-actions {
+    align-items: stretch;
+    border: 1px solid var(--mv-border);
+    border-radius: 12px;
+    display: inline-flex;
+    overflow: hidden;
+    transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+    vertical-align: middle;
+}
+
+.file-actions:hover {
+    border-color: var(--mv-primary);
+    box-shadow: var(--mv-shadow-sm);
+    transform: translateY(-1px);
+}
+
+.file-actions .file-open-btn {
+    align-items: center;
+    background: var(--mv-surface);
+    border: none;
+    color: var(--mv-ink);
+    cursor: pointer;
+    display: inline-flex;
+    flex: 1 1 auto;
+    font: inherit;
+    gap: 10px;
+    max-width: 340px;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+.file-actions .file-open-btn:hover {
+    background: var(--mv-accent-soft);
+}
+
+.file-actions .file-open-btn:focus-visible,
+.file-actions .file-quick-btn:focus-visible {
+    outline: 2px solid var(--mv-primary);
+    outline-offset: 2px;
+}
+
+/* The colored file-type tile: PDF red, image blue, generic neutral. */
+.file-icon-tile {
+    align-items: center;
+    border-radius: 9px;
+    color: #ffffff;
+    display: inline-flex;
+    flex: none;
+    font-size: 0.95rem;
+    height: 30px;
+    justify-content: center;
+    width: 30px;
+}
+
+.file-icon-tile.is-pdf {
+    background: #d92d20;
+}
+
+.file-icon-tile.is-image {
+    background: #0e7490;
+}
+
+.file-icon-tile.is-file {
+    background: var(--mv-muted, #64748b);
+}
+
+/* The two-line copy: the action label over the real file name. */
+.file-open-copy {
+    display: inline-flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.file-open-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.file-open-name {
+    color: var(--mv-muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* The trailing affordance that the chip opens the built-in viewer. */
+.file-open-arrow {
+    color: var(--mv-muted);
+    flex: none;
+    font-size: 0.66rem;
+}
+
+.file-actions .file-open-btn:hover .file-open-arrow {
+    color: var(--mv-primary);
+}
+
+/* The split-tail download action: labeled, not a bare icon. */
+.file-actions .file-quick-btn {
+    align-items: center;
+    background: var(--mv-primary);
+    border: none;
+    border-left: 1px solid var(--mv-border);
+    color: var(--mv-surface);
+    cursor: pointer;
+    display: inline-flex;
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    gap: 6px;
+    padding: 0 12px;
+}
+
+.file-actions .file-quick-btn:hover {
+    filter: brightness(1.1);
+}
+
+.file-quick-label {
+    white-space: nowrap;
+}
+
+/* Inside flowing text lines (the editorial certificate recognition
+   sentences), the cluster breaks onto its own line under the sentence —
+   inline it collided with the text and stole the line's rhythm. */
+.cert-link-line .file-actions {
+    display: flex;
+    margin: 8px 0 0;
+    width: fit-content;
+}
+
+/* The compact variant used on the editorial tab: the same file control,
+   scaled down one notch so the certificate lines stay light — a smaller
+   tile, tighter paddings, and reduced label sizes. */
+.file-actions.file-actions-compact {
+    border-radius: 10px;
+}
+
+.file-actions.file-actions-compact .file-open-btn {
+    gap: 8px;
+    max-width: 320px;
+    padding: 5px 10px;
+}
+
+.file-actions.file-actions-compact .file-icon-tile {
+    border-radius: 7px;
+    font-size: 0.8rem;
+    height: 24px;
+    width: 24px;
+}
+
+.file-actions.file-actions-compact .file-open-copy {
+    gap: 1px;
+}
+
+.file-actions.file-actions-compact .file-open-label {
+    font-size: 0.72rem;
+}
+
+.file-actions.file-actions-compact .file-open-name {
+    font-size: 0.62rem;
+}
+
+.file-actions.file-actions-compact .file-open-arrow {
+    font-size: 0.6rem;
+}
+
+.file-actions.file-actions-compact .file-quick-btn {
+    font-size: 0.66rem;
+    gap: 5px;
+    padding: 0 10px;
+}
+
+/* ---------- 58. Round 10: the certificate viewer hardening ---------- */
+
+/* The preflight note while the viewer checks the file is really there:
+   a slim status row above the frame, not a blank beat. */
+.cert-viewer-checking {
+    color: var(--mv-muted);
+    font-size: 0.8rem;
+    padding: 10px 16px 0;
+}
+
+/* The "file not available" state: replaces both the old inline-404 page
+   and the app-shell fallback inside the frame. */
+.cert-viewer-fallback .cert-viewer-fallback-title {
+    color: var(--mv-ink);
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin: 6px 0 0;
+}
+
+.cert-viewer-fallback p {
+    margin: 4px 0 0;
+}
+
+/* The modal header keeps a kind-aware icon (PDF vs image vs file). */
+.cert-viewer-kind-icon {
+    margin-right: 6px;
+}
+
+/* ---------- 62. Whole-page loading: one skeleton for the entire page ----------
+   While a lazily loaded route arrives, the page body, the "Cite this
+   page" card, and the TOC rail all skeleton together, and the reveal is
+   a single paint: the mounted page fades in once (never a half-loaded
+   mix of skeleton and real widgets). The TOC skeleton keeps the rail's
+   footprint so the layout never jumps when the real list lands. */
+.page-toc.page-toc-skeleton {
+    display: none;
+}
+
+@media (min-width: 1440px) {
+    .page-toc.page-toc-skeleton {
+        display: block;
+    }
+}
+
+.page-toc-skeleton .page-toc-title.skeleton,
+.page-toc-skeleton .page-toc-item .skeleton-line {
+    border-radius: 6px;
+    display: block;
+    height: 11px;
+    margin: 0 0 0 14px;
+    width: 70%;
+}
+
+.page-toc-skeleton .page-toc-title.skeleton {
+    height: 13px;
+    margin: 0 14px 12px 14px;
+    width: 55%;
+}
+
+.page-toc-skeleton .page-toc-item .skeleton-line.short {
+    width: 48%;
+}
+
+.page-toc-skeleton .page-toc-item {
+    align-items: center;
+    display: flex;
+    min-height: 24px;
+    padding: 5px 0;
+}
+
+/* The mobile TOC panel's loading stand-in: one quiet bar. */
+.page-toc-mobile.page-toc-skeleton {
+    border: 1px solid var(--mv-border);
+    border-radius: var(--mv-radius-sm);
+    display: block;
+    margin: 0 0 var(--mv-space-3);
+    padding: 12px 14px;
+}
+
+.page-toc-mobile.page-toc-skeleton .skeleton-line {
+    display: block;
+    height: 12px;
+    width: 42%;
+}
+
+/* The single-paint reveal: the mounted page (and the cite card that
+   swaps in the same frame) ease in over 200ms — the loading protocol's
+   smooth fade-in — and never replay on plain re-renders (the wrapper
+   mounts once per route reveal). */
+.page-enter {
+    animation: page-enter-fade 200ms ease-out;
+}
+
+@keyframes page-enter-fade {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Respect the reduced-motion preference: no fade, no shift. */
+[data-motion="reduce"] .page-enter,
+[data-motion="reduce"] .page-toc.page-toc-skeleton,
+[data-motion="reduce"] .page-toc-mobile.page-toc-skeleton {
+    animation: none;
+}
+
+/* The file chip on narrow screens: the file-name line is allowed to
+   shrink (the name already truncates), so the chip never pushes the page
+   past the viewport — no horizontal scroll on phones. */
+@media (max-width: 520px) {
+    .file-actions {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .file-actions .file-open-btn {
+        min-width: 0;
+        padding: 7px 10px;
+    }
+
+    .file-actions .file-open-copy {
+        min-width: 0;
+    }
+
+    .file-actions .file-quick-btn {
+        padding: 0 10px;
+    }
+
+    .file-actions .file-quick-label {
+        display: none;
+    }
+
+    /* The compact variant keeps its tighter paddings on phones too. */
+    .file-actions.file-actions-compact .file-open-btn {
+        padding: 4px 8px;
+    }
+
+    .cert-link-line .file-actions {
+        width: auto;
+    }
 }

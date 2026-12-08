@@ -1,44 +1,72 @@
 [
   {
-    "Name": "Medical Image Analysis"
+    "Name": "Medical Image Analysis",
+    "Icon": "bi-file-earmark-medical",
+    "Category": "ai"
   },
   {
-    "Name": "Deep Learning (DL)"
+    "Name": "Deep Learning (DL)",
+    "Icon": "bi-diagram-3",
+    "Category": "ai"
   },
   {
-    "Name": "Machine Learning (ML)"
+    "Name": "Machine Learning (ML)",
+    "Icon": "bi-gear-wide-connected",
+    "Category": "ai"
   },
   {
-    "Name": "Artificial Intelligence (AI)"
+    "Name": "Artificial Intelligence (AI)",
+    "Icon": "bi-stars",
+    "Category": "ai"
   },
   {
-    "Name": "Computer Vision (CV)"
+    "Name": "Computer Vision (CV)",
+    "Icon": "bi-eye",
+    "Category": "ai"
   },
   {
-    "Name": "Digital Image Processing (DIP)"
+    "Name": "Digital Image Processing (DIP)",
+    "Icon": "bi-image",
+    "Category": "ai"
   },
   {
-    "Name": "Soft Computing"
+    "Name": "Soft Computing",
+    "Icon": "bi-braces",
+    "Category": "opt"
   },
   {
-    "Name": "Meta-heuristic Optimization"
+    "Name": "Meta-heuristic Optimization",
+    "Icon": "bi-graph-up-arrow",
+    "Category": "opt"
   },
   {
-    "Name": "Web Development"
+    "Name": "Web Development",
+    "Icon": "bi-globe2",
+    "Category": "dev"
   },
   {
-    "Name": "System Development"
+    "Name": "System Development",
+    "Icon": "bi-box-seam",
+    "Category": "dev"
   },
   {
-    "Name": "Internet of Things (IoT)"
+    "Name": "Internet of Things (IoT)",
+    "Icon": "bi-wifi",
+    "Category": "infra"
   },
   {
-    "Name": "Cloud Computing"
+    "Name": "Cloud Computing",
+    "Icon": "bi-cloud",
+    "Category": "infra"
   },
   {
-    "Name": "Embedded Systems"
+    "Name": "Embedded Systems",
+    "Icon": "bi-motherboard",
+    "Category": "infra"
   },
   {
-    "Name": "Robotics"
+    "Name": "Robotics",
+    "Icon": "bi-robot",
+    "Category": "infra"
   }
 ]

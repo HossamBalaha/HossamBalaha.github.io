@@ -382,6 +382,100 @@ def JoinEntries(renderedEntries):
     return "\n\n".join(renderedEntries)
 
 
+
+
+# ---------------------------------------------------------------------------
+# The skills sidebar renderer: the classic view's Skills & Tools column.
+# ---------------------------------------------------------------------------
+
+# The per-category header icons and CSS classes (the classic design).
+SkillCategoryMeta = {
+    "Programming Languages": ("bi bi-code-slash", "cat-languages"),
+    "AI & Machine Learning": ("bi bi-cpu-fill", "cat-ai"),
+    "Data Science & Visualization": ("bi bi-bar-chart-fill", "cat-data"),
+    "Medical Imaging & Bioinformatics": ("bi bi-heart-pulse-fill", "cat-medical"),
+    "Web Frontend": ("bi bi-palette-fill", "cat-frontend"),
+    "Web Backend & Databases": ("bi bi-server", "cat-backend"),
+    "Mobile Development": ("bi bi-phone", "cat-mobile"),
+    "Research & Academic Tools": ("bi bi-journal-bookmark-fill", "cat-research"),
+    "DevOps, Tools & Practices": ("bi bi-gear-wide-connected", "cat-techs"),
+    "Teaching & Mentoring": ("bi bi-easel-fill", "cat-teaching"),
+}
+
+# The per-tag icons preserved from the classic static sidebar; unknown
+# tags fall back to their category's icon.
+SkillTagIcons = {
+    "Python": "bi bi-filetype-py",
+    "PHP": "bi bi-filetype-php",
+    "SQL": "bi bi-filetype-sql",
+    "JavaScript": "bi bi-filetype-js",
+    "JavaScript / ECMAScript 6+": "bi bi-filetype-js",
+    "C#": "bi bi-filetype-cs",
+    "Java": "bi bi-filetype-java",
+    "C / C++": "bi bi-filetype-c",
+    "Visual Basic": "bi bi-filetype-vb",
+    "R": "bi bi-graph-up",
+    "MATLAB": "bi bi-cpu",
+    "Arduino / MicroC": "bi bi-motherboard",
+    "VHDL / Verilog": "bi bi-braces-asterisk",
+    "Processing": "bi bi-palette",
+    "Bash / Shell Scripting": "bi bi-terminal",
+    "MySQL": "bi bi-database",
+    "PostgreSQL": "bi bi-database-fill-gear",
+    "Laravel": "bi bi-lightning",
+    "WordPress": "bi bi-wordpress",
+    "Node.js": "bi bi-hexagon-fill",
+    "HTML5": "bi bi-filetype-html",
+    "CSS3": "bi bi-filetype-css",
+    "ECMAScript / ES6+": "bi bi-filetype-js",
+    "Bootstrap": "bi bi-bootstrap",
+    "SASS": "bi bi-filetype-scss",
+    "jQuery": "bi bi-cursor-fill",
+    "Vue.js": "bi bi-lightning-charge",
+    "Angular": "bi bi-angular",
+    "React": "bi bi-react",
+    "React 18 (Hooks, Context, Suspense)": "bi bi-react",
+    "React Router": "bi bi-signpost-split-fill",
+    "Vite & npm": "bi bi-lightning-fill",
+    "React Native": "bi bi-react",
+    "Ionic (Cross-platform)": "bi bi-phone-flip",
+    "Android (Native)": "bi bi-android2",
+    "Git / Version Control": "bi bi-git",
+    "Git / GitHub": "bi bi-github",
+    "GitHub Actions (CI/CD)": "bi bi-github",
+    "Wireframing / Balsamiq": "bi bi-layout-wtf",
+    "ORM / Database Abstraction": "bi bi-hdd-stack",
+    "DevOps Fundamentals": "bi bi-cloud-check",
+}
+
+
+def RenderSkillsGrid(categories):
+    # Render the skills sidebar from the shared data file: one
+    # skills-category block per category, preserving the classic's
+    # per-category and per-tag icon language.
+    blocks = []
+    for category in categories:
+        name = NormalizeSpace(category.get("Category", ""))
+        icon, cssClass = SkillCategoryMeta.get(name, ("bi bi-tools", "cat-techs"))
+        tags = []
+        for item in category.get("Items", []):
+            tagIcon = SkillTagIcons.get(item, icon)
+            tags.append(
+                InnerIndent + "  <span class=\"skill-tag\">"
+                + "<i class=\"" + Escape(tagIcon) + "\"></i> " + Escape(item) + "</span>"
+            )
+        blocks.append(
+            ArticleIndent + "<div class=\"skills-category " + cssClass + "\">\n"
+            + InnerIndent + "  <h4 class=\"skills-category-title\">"
+            + "<i class=\"" + Escape(icon) + "\"></i> " + Escape(name) + "</h4>\n"
+            + InnerIndent + "  <div class=\"skills-tags\">\n"
+            + "\n".join(tags) + "\n"
+            + InnerIndent + "  </div>\n"
+            + ArticleIndent + "</div>"
+        )
+    return "\n\n".join(blocks)
+
+
 # Mapping from a DATA marker name to its renderer function.
 MarkerRenderers = {
     "Papers": lambda items: JoinEntries([RenderTimelineEntry(entry) for entry in items]),
@@ -393,6 +487,7 @@ MarkerRenderers = {
     "Certifications": lambda items: JoinEntries([RenderCertificationEntry(entry) for entry in items]),
     "CareerCertifications": lambda items: JoinEntries([RenderCareerEntry(entry) for entry in items]),
     "ScholarRankings": lambda data: RenderScholarRankings(data),
+    "Skills": lambda categories: RenderSkillsGrid(categories),
 }
 
 # Mapping from a DATA marker name to its data file name.
@@ -406,4 +501,5 @@ MarkerDataFiles = {
     "Certifications": "Certifications.json",
     "CareerCertifications": "CareerCertifications.json",
     "ScholarRankings": "ScholarRankings.json",
+    "Skills": "Skills.json",
 }

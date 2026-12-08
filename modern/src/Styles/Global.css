@@ -16,6 +16,7 @@
     --mv-primary-deep: #134e4a;
     --mv-accent: #3d5afe;
     --mv-accent-soft: rgba(61, 90, 254, 0.12);
+    --mv-glow: rgba(15, 118, 110, 0.10);
     --mv-gradient: linear-gradient(135deg, #0f766e 0%, #134e4a 45%, #3d5afe 130%);
 
     /* Surfaces and text. */
@@ -48,6 +49,7 @@
 /* Dark theme tokens (toggled on <html data-theme="dark">). */
 [data-theme="dark"] {
     color-scheme: dark;
+    --mv-glow: rgba(45, 212, 191, 0.07);
     --mv-primary: #2dd4bf;
     --mv-primary-deep: #14b8a6;
     --mv-accent: #7f9cff;
@@ -67,6 +69,110 @@
     --mv-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
     --mv-shadow-md: 0 8px 22px rgba(0, 0, 0, 0.55);
     --mv-shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.6);
+}
+
+/* Paper theme tokens: a warm, sepia-toned light palette for long reading
+   sessions — cream surfaces, walnut ink, and an amber accent. */
+[data-theme="paper"] {
+    color-scheme: light;
+    --mv-glow: rgba(138, 90, 43, 0.10);
+    --mv-primary: #8a5a2b;
+    --mv-primary-deep: #6b4423;
+    --mv-accent: #b45309;
+    --mv-accent-soft: rgba(180, 83, 9, 0.12);
+    --mv-gradient: linear-gradient(135deg, #a9713d 0%, #7c4f24 45%, #b45309 130%);
+
+    --mv-bg: #f7f1e3;
+    --mv-bg-soft: #f2e9d7;
+    --mv-surface: #fffaf0;
+    --mv-surface-raised: #fdf6e9;
+    --mv-ink: #3a2d1d;
+    --mv-text: #4a3f2f;
+    --mv-muted: #857a68;
+    --mv-border: #e6dbc5;
+    --mv-border-strong: #d6c8ab;
+
+    --mv-shadow-sm: 0 1px 3px rgba(74, 63, 47, 0.08), 0 1px 2px rgba(74, 63, 47, 0.05);
+    --mv-shadow-md: 0 6px 18px rgba(74, 63, 47, 0.09), 0 2px 6px rgba(74, 63, 47, 0.06);
+    --mv-shadow-lg: 0 18px 44px rgba(74, 63, 47, 0.13), 0 6px 14px rgba(74, 63, 47, 0.07);
+}
+
+/* Forest theme tokens: a cool, green-tinted light palette — pine accents
+   on misty sage surfaces. */
+[data-theme="forest"] {
+    color-scheme: light;
+    --mv-glow: rgba(45, 106, 79, 0.10);
+    --mv-primary: #2d6a4f;
+    --mv-primary-deep: #1b4332;
+    --mv-accent: #40916c;
+    --mv-accent-soft: rgba(64, 145, 108, 0.12);
+    --mv-gradient: linear-gradient(135deg, #2d6a4f 0%, #1b4332 45%, #40916c 130%);
+
+    --mv-bg: #f0f5f0;
+    --mv-bg-soft: #e9f1e9;
+    --mv-surface: #fbfefb;
+    --mv-surface-raised: #f4faf4;
+    --mv-ink: #1b2b21;
+    --mv-text: #33523f;
+    --mv-muted: #5c7466;
+    --mv-border: #d8e6da;
+    --mv-border-strong: #bfd6c2;
+
+    --mv-shadow-sm: 0 1px 3px rgba(27, 43, 33, 0.07), 0 1px 2px rgba(27, 43, 33, 0.05);
+    --mv-shadow-md: 0 6px 18px rgba(27, 43, 33, 0.08), 0 2px 6px rgba(27, 43, 33, 0.05);
+    --mv-shadow-lg: 0 18px 44px rgba(27, 43, 33, 0.12), 0 6px 14px rgba(27, 43, 33, 0.06);
+}
+
+/* Midnight theme tokens: a deep-navy dark palette with periwinkle
+   highlights — the night-sky sibling of the standard dark theme. */
+[data-theme="midnight"] {
+    color-scheme: dark;
+    --mv-glow: rgba(109, 141, 255, 0.08);
+    --mv-primary: #93b4ff;
+    --mv-primary-deep: #6d8dff;
+    --mv-accent: #a5b4fc;
+    --mv-accent-soft: rgba(165, 180, 252, 0.14);
+    --mv-gradient: linear-gradient(135deg, #24356e 0%, #16204a 45%, #4c63d2 130%);
+
+    --mv-bg: #070b1f;
+    --mv-bg-soft: #0a1029;
+    --mv-surface: #0d1430;
+    --mv-surface-raised: #111a3d;
+    --mv-ink: #e6ebff;
+    --mv-text: #b8c3e8;
+    --mv-muted: #8792c0;
+    --mv-border: #1d2750;
+    --mv-border-strong: #2a3a6e;
+
+    --mv-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.55);
+    --mv-shadow-md: 0 8px 22px rgba(0, 0, 0, 0.6);
+    --mv-shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.66);
+}
+
+/* Nord theme tokens: the Nord color scheme — polar-night slates with
+   frost-blue accents. */
+[data-theme="nord"] {
+    color-scheme: dark;
+    --mv-glow: rgba(136, 192, 208, 0.08);
+    --mv-primary: #88c0d0;
+    --mv-primary-deep: #5e81ac;
+    --mv-accent: #81a1c1;
+    --mv-accent-soft: rgba(136, 192, 208, 0.16);
+    --mv-gradient: linear-gradient(135deg, #5e81ac 0%, #4c566a 45%, #88c0d0 130%);
+
+    --mv-bg: #242933;
+    --mv-bg-soft: #2b313c;
+    --mv-surface: #2e3440;
+    --mv-surface-raised: #3b4252;
+    --mv-ink: #eceff4;
+    --mv-text: #d8dee9;
+    --mv-muted: #9aa5b6;
+    --mv-border: #3b4252;
+    --mv-border-strong: #4c566a;
+
+    --mv-shadow-sm: 0 1px 3px rgba(20, 24, 31, 0.5);
+    --mv-shadow-md: 0 8px 22px rgba(20, 24, 31, 0.55);
+    --mv-shadow-lg: 0 22px 52px rgba(20, 24, 31, 0.6);
 }
 
 /* ---------- 1b. Accent palettes (chosen in the a11y menu) ---------- */
@@ -102,7 +208,7 @@ body {
 body {
     background:
             radial-gradient(1100px 480px at 88% -120px, var(--mv-accent-soft), transparent 60%),
-            radial-gradient(900px 420px at -120px 30%, rgba(15, 118, 110, 0.10), transparent 55%),
+            radial-gradient(900px 420px at -120px 30%, var(--mv-glow), transparent 55%),
             var(--mv-bg);
     color: var(--mv-text);
     font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -358,7 +464,7 @@ a:hover {
 .sidebar-link.active {
     background: var(--mv-gradient);
     color: #ffffff;
-    box-shadow: 0 6px 16px rgba(15, 118, 110, 0.35);
+    box-shadow: 0 6px 16px var(--mv-glow);
 }
 
 .sidebar-link .link-count {

@@ -3,6 +3,9 @@
 import { useState } from "react";
 import { FaPlay, FaYoutube } from "react-icons/fa";
 
+import { UseAnchorFlash } from "@/Hooks/UseAnchorFlash";
+import { PublicationSlug } from "@/Utils/Exports";
+
 import { PageHeader } from "@/Components/Ui";
 import Reveal from "@/Components/Reveal";
 import Seo from "@/Components/Seo";
@@ -76,6 +79,9 @@ function TalkCard({ Talk }) {
 // Export the Talks page component.
 export default function TalksPage() {
   const { t } = useLang();
+  // Deep-link flash: a picked search result (#talk-<slug>) centers and
+  // flashes its talk card.
+  UseAnchorFlash(["talk"], null);
   // Render the summary strip and one embed card per talk.
   return (
     <div>
@@ -109,7 +115,9 @@ export default function TalksPage() {
       <h2 className="result-group-label" id="conference-talks">{t("All Talks")}</h2>
       {ConferenceTalks.map((talk, index) => (
         <Reveal delay={index * 60} key={talk.Title}>
-          <TalkCard Talk={talk}/>
+          <div className="entry-anchor" id={"talk-" + PublicationSlug(talk.Title)}>
+            <TalkCard Talk={talk}/>
+          </div>
         </Reveal>
       ))}
     </div>

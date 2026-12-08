@@ -7,7 +7,7 @@
 // code-split (except the overview, which paints first), and the shell
 // mounts the global toolbox: command palette, accessibility menu, reading
 // guide, back-to-top, share menu, page TOC, quick actions, and toasts.
-import { Suspense, lazy, useCallback, useEffect, useRef, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { HashRouter, Route, Routes, useLocation } from "react-router-dom";
 
 import A11yMenu from "@/Components/A11yMenu";
@@ -25,6 +25,7 @@ import ShareMenu from "@/Components/ShareMenu";
 import ShortcutsOverlay from "@/Components/ShortcutsOverlay";
 import Sidebar from "@/Components/Sidebar";
 import TopBar from "@/Components/TopBar";
+import { IsPageReady, PreloadPage } from "@/Data/PageRegistry";
 import { UseKeyboardShortcuts } from "@/Hooks/UseKeyboardShortcuts";
 import { UseLanguage } from "@/Hooks/UseLanguage";
 import { UsePreferences } from "@/Hooks/UsePreferences";
@@ -37,12 +38,14 @@ import SectionLinks from "@/Components/SectionLinks";
 import { Profile } from "@/Data/DataIndex";
 import Site from "@data/Site.json";
 
-// The lazily loaded page routes.
+// The lazily loaded page routes (through the registry, so every route can
+// be prefetched and its readiness tracked).
 const AwardsPage = lazy(() => import("@/Pages/AwardsPage"));
 const BiographyPage = lazy(() => import("@/Pages/BiographyPage"));
 const BooksPage = lazy(() => import("@/Pages/BooksPage"));
 const CertificationsPage = lazy(() => import("@/Pages/CertificationsPage"));
 const ContactPage = lazy(() => import("@/Pages/ContactPage"));
+const EditorialPage = lazy(() => import("@/Pages/EditorialPage"));
 const ExperiencePage = lazy(() => import("@/Pages/ExperiencePage"));
 const ExportPage = lazy(() => import("@/Pages/ExportPage"));
 const NotFoundPage = lazy(() => import("@/Pages/NotFoundPage"));
@@ -75,10 +78,135 @@ function PageFallback() {
   );
 }
 
+// The skeleton stand-in for the "Cite this page" card: while the routed
+// page's chunk is still arriving, the whole content area must read as one
+// loading page — the cite card cannot sit fully rendered under a skeleton
+// page body, or the page looks half-loaded.
+function CiteSkeleton() {
+  return (
+    <section aria-busy="true" className="cite-card cite-skeleton" role="status">
+      <div className="cite-main">
+        <span aria-hidden="true" className="skeleton skeleton-cite-icon"></span>
+        <div className="cite-skeleton-lines">
+          <div className="skeleton skeleton-line short"></div>
+          <div className="skeleton skeleton-line"></div>
+          <div className="skeleton skeleton-line"></div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// The minimum time a route's skeleton stays on screen once shown: a
+// sub-100ms skeleton is a flash, not a signal (the loading protocol's
+// 300ms minimum display rule).
+const SkeletonMinimumMs = 300;
+
+// One route element: while the page's chunk is still arriving, the page
+// skeleton shows as ordinary content (a Suspense fallback would be
+// suppressed by the router's navigation transition); once the chunk is in,
+// the page mounts. The load promise is cached in the registry, so the
+// skeleton appears only on a route's first visit — later visits mount
+// instantly, and prefetched routes skip the skeleton entirely.
+//
+// When a skeleton IS shown, it holds for the 300ms minimum and then
+// reveals the page with a fade — and the shell only clears its busy flag
+// once this route reports itself MOUNTED (PageMountedProbe below), so the
+// page body, the cite card, and the TOC rail all swap from skeleton to
+// real content in one single paint. There is no latched boolean to get
+// stuck: the shell derives "busy" purely from (current pathname != last
+// mounted pathname), and any render re-evaluates it.
+function RouteShell({ OnMounted, Path, Page }) {
+  // A prefetched route starts ready and skips the skeleton beat entirely;
+  // an unloaded route starts in its skeleton phase and stamps the clock.
+  const initiallyReady = IsPageReady(Path);
+  const [ready, setReady] = useState(initiallyReady);
+  const [showPage, setShowPage] = useState(initiallyReady);
+  const skeletonStart = useRef(initiallyReady ? 0 : Date.now());
+
+  // Load the chunk on first arrival (the promise is cached in the registry).
+  useEffect(() => {
+    let alive = true;
+    if (!ready) {
+      PreloadPage(Path).then(() => {
+        if (alive) {
+          setReady(true);
+        }
+      });
+    }
+    return () => {
+      alive = false;
+    };
+  }, [Path, ready]);
+
+  // Once the chunk is in, finish the skeleton's 300ms minimum before the
+  // reveal (the fade-in plays on the mounted page itself).
+  useEffect(() => {
+    if (!ready || showPage) {
+      return undefined;
+    }
+    const remaining = SkeletonMinimumMs - (Date.now() - skeletonStart.current);
+    const timer = window.setTimeout(() => setShowPage(true), Math.max(0, remaining));
+    return () => window.clearTimeout(timer);
+  }, [ready, showPage]);
+
+  // Stay on the skeleton until the chunk is in AND the minimum has held.
+  if (!ready || !showPage) {
+    return <PageFallback/>;
+  }
+  return (
+    <div className="page-enter">
+      <Suspense fallback={<PageFallback/>}>
+        <PageMountedProbe OnMounted={OnMounted}/>
+        <Page/>
+      </Suspense>
+    </div>
+  );
+}
+
+// Reports the route as mounted in the same commit the page paints (a
+// layout effect, before the browser paints) — the shell swaps its cite
+// card and TOC rail from skeleton to real content in that same paint, so
+// a fully rendered widget can never dangle under (or over) a skeleton.
+function PageMountedProbe({ OnMounted }) {
+  const location = useLocation();
+  useLayoutEffect(() => {
+    OnMounted(location.pathname);
+  }, [OnMounted, location.pathname]);
+  return null;
+}
+
+// The overview route is bundled eagerly (no chunk to wait for); the
+// probe reports the route as mounted as soon as it renders, so navigating
+// home from a lazy route clears the busy flag in the same commit.
+function OverviewRoute({ OnMounted }) {
+  return (
+    <>
+      <PageMountedProbe OnMounted={OnMounted}/>
+      <OverviewPage/>
+    </>
+  );
+}
+
 // The inner shell lives inside the router so it can read the location.
 function AppShell({ Prefs, Speech }) {
   // The interface language state (the EN/AR scaffold).
   const Lang = UseLanguage();
+  // Track which route's page has fully MOUNTED. The whole content area —
+  // page body, "Cite this page" card, and the TOC rail — reads as one
+  // loading page until then: no fully rendered widget may sit under (or
+  // over) a skeleton, and no skeleton may linger after the page is real.
+  //
+  // This is derived, not latched: `busy` is computed on every render from
+  // (current pathname != last mounted pathname), so it can never get stuck
+  // — any state change re-evaluates it, and the probe reports the mount in
+  // the page's own pre-paint commit so the swap is a single visible frame.
+  const location = useLocation();
+  // Nothing is mounted before the first paint: a deep link boots straight
+  // into the full-page skeleton (page body, cite card, and rail), and the
+  // eager overview clears the flag in its own pre-paint commit.
+  const [mountedPath, setMountedPath] = useState("");
+  const busy = location.pathname !== "/" && mountedPath !== location.pathname;
 
   // The PWA update bridge: the service worker signals a new version; one
   // click installs it and reloads into the fresh build.
@@ -141,7 +269,6 @@ function AppShell({ Prefs, Speech }) {
   const [shareOpen, setShareOpen] = useState(false);
   // Track whether the Calendly scheduling modal is open.
   const [scheduleOpen, setScheduleOpen] = useState(false);
-  const location = useLocation();
   // Zen reading mode: hides the app chrome for distraction-free reading
   // (Z toggles, and the floating chip exits it).
   const [zen, setZen] = useState(false);
@@ -336,32 +463,40 @@ function AppShell({ Prefs, Speech }) {
       <main className="app-main">
         <div className="app-content">
           {/* The mobile in-flow "On this page" panel (hidden on wide
-              screens, where the right rail takes over). */}
-          <PageTocMobile t={Lang.t}/>
+              screens, where the right rail takes over). It skeletons with
+              the page too, so no stale section list outlives the swap. */}
+          <PageTocMobile busy={busy} t={Lang.t}/>
           <Routes>
-            <Route element={<OverviewPage />} path="/"/>
-            <Route element={<Suspense fallback={<PageFallback/>}><BiographyPage/></Suspense>} path="/biography"/>
-            <Route element={<Suspense fallback={<PageFallback/>}><SkillsPage/></Suspense>} path="/skills"/>
-            <Route element={<Suspense fallback={<PageFallback/>}><PublicationsPage/></Suspense>} path="/publications"/>
-            <Route element={<Suspense fallback={<PageFallback/>}><TalksPage/></Suspense>} path="/talks"/>
-            <Route element={<Suspense fallback={<PageFallback/>}><BooksPage/></Suspense>} path="/books"/>
-            <Route element={<Suspense fallback={<PageFallback/>}><ProjectsPage/></Suspense>} path="/projects"/>
-            <Route element={<Suspense fallback={<PageFallback/>}><RankingsPage/></Suspense>} path="/rankings"/>
-            <Route element={<Suspense fallback={<PageFallback/>}><AnalyticsPage/></Suspense>} path="/analytics"/>
-            <Route element={<Suspense fallback={<PageFallback/>}><CertificationsPage/></Suspense>} path="/certifications"/>
-            <Route element={<Suspense fallback={<PageFallback/>}><AwardsPage/></Suspense>} path="/awards"/>
-            <Route element={<Suspense fallback={<PageFallback/>}><ExperiencePage/></Suspense>} path="/experience"/>
-            <Route element={<Suspense fallback={<PageFallback/>}><ContactPage/></Suspense>} path="/contact"/>
-            <Route element={<Suspense fallback={<PageFallback/>}><ExportPage/></Suspense>} path="/export"/>
-            <Route element={<Suspense fallback={<PageFallback/>}><SearchPage/></Suspense>} path="/search"/>
-            <Route element={<Suspense fallback={<PageFallback/>}><AccessibilityPage/></Suspense>} path="/accessibility"/>
-            <Route element={<Suspense fallback={<PageFallback/>}><NotFoundPage/></Suspense>} path="*"/>
+            <Route element={<OverviewRoute OnMounted={setMountedPath}/>} path="/"/>
+            <Route element={<RouteShell OnMounted={setMountedPath} Page={BiographyPage} Path="/biography"/>} path="/biography"/>
+            <Route element={<RouteShell OnMounted={setMountedPath} Page={SkillsPage} Path="/skills"/>} path="/skills"/>
+            <Route element={<RouteShell OnMounted={setMountedPath} Page={PublicationsPage} Path="/publications"/>} path="/publications"/>
+            <Route element={<RouteShell OnMounted={setMountedPath} Page={TalksPage} Path="/talks"/>} path="/talks"/>
+            <Route element={<RouteShell OnMounted={setMountedPath} Page={BooksPage} Path="/books"/>} path="/books"/>
+            <Route element={<RouteShell OnMounted={setMountedPath} Page={ProjectsPage} Path="/projects"/>} path="/projects"/>
+            <Route element={<RouteShell OnMounted={setMountedPath} Page={RankingsPage} Path="/rankings"/>} path="/rankings"/>
+            <Route element={<RouteShell OnMounted={setMountedPath} Page={EditorialPage} Path="/editorial"/>} path="/editorial"/>
+            <Route element={<RouteShell OnMounted={setMountedPath} Page={AnalyticsPage} Path="/analytics"/>} path="/analytics"/>
+            <Route element={<RouteShell OnMounted={setMountedPath} Page={CertificationsPage} Path="/certifications"/>} path="/certifications"/>
+            <Route element={<RouteShell OnMounted={setMountedPath} Page={AwardsPage} Path="/awards"/>} path="/awards"/>
+            <Route element={<RouteShell OnMounted={setMountedPath} Page={ExperiencePage} Path="/experience"/>} path="/experience"/>
+            <Route element={<RouteShell OnMounted={setMountedPath} Page={ContactPage} Path="/contact"/>} path="/contact"/>
+            <Route element={<RouteShell OnMounted={setMountedPath} Page={ExportPage} Path="/export"/>} path="/export"/>
+            <Route element={<RouteShell OnMounted={setMountedPath} Page={SearchPage} Path="/search"/>} path="/search"/>
+            <Route element={<RouteShell OnMounted={setMountedPath} Page={AccessibilityPage} Path="/accessibility"/>} path="/accessibility"/>
+            <Route element={<RouteShell OnMounted={setMountedPath} Page={NotFoundPage} Path="*"/>} path="*"/>
           </Routes>
-          {/* The cite-this-page widget with per-page QR, on every page. */}
-          <CiteThisPage t={Lang.t}/>
+          {/* The cite-this-page widget with per-page QR, on every page. It
+              swaps with its skeleton in the SAME paint as the page body
+              (the busy flag clears in the page's own pre-paint commit), so
+              the whole page reads as one skeleton while loading and one
+              real page after — never a mix of the two. */}
+          {busy ? <CiteSkeleton/> : <CiteThisPage t={Lang.t}/>}
         </div>
-        {/* The per-page section rail (desktop only). */}
-        <PageToc t={Lang.t}/>
+        {/* The per-page section rail (desktop only). It skeletons with the
+            page too, so the old page's section list never lingers beside a
+            loading body. */}
+        <PageToc busy={busy} t={Lang.t}/>
       </main>
       <BottomTabs onOpenDrawer={() => setDrawerOpen(true)}/>
 

@@ -140,7 +140,7 @@ export default function SearchPage() {
           <h2 className="result-group-label" id={"results-" + String(group.Label).toLowerCase().replace(/[^a-z0-9]+/g, "-")}>{group.Label} ({group.Entries.length})</h2>
           {group.Entries.map((item, index) => (
             <Reveal delay={Math.min(index, 5) * 40} key={group.Label + item.Label}>
-              <Link className="result-card-link" to={item.Route || "/"}>
+              <Link className="result-card-link" to={item.Anchor ? (item.Route || "/") + "#" + item.Anchor : (item.Route || "/")}>
                 <EntryCard
                     Meta={item.Type}
                     Title={<Highlight Query={query} Text={item.Label}/>}

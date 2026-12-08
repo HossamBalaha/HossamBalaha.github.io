@@ -428,7 +428,16 @@ function CoAuthorNetwork() {
       {state !== "loaded" ? (
         <div className="network-actions">
           <button className="word-preset-btn" disabled={state === "loading"} onClick={Load} type="button">
-            <FaProjectDiagram aria-hidden="true"/> {state === "loading" ? t("Loading co-authors…") : t("Load the co-author network")}
+            {state === "loading" ? (
+              <>
+                <span aria-hidden="true" className="btn-spinner"/>
+                {t("Loading co-authors…")}
+              </>
+            ) : (
+              <>
+                <FaProjectDiagram aria-hidden="true"/> {t("Load the co-author network")}
+              </>
+            )}
           </button>
           {error ? <span className="mini-meta">{error}</span> : null}
         </div>

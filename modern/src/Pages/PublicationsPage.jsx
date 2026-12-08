@@ -10,6 +10,7 @@ import { toast } from "sonner";
 
 import { BuildBibTeXEntry, BuildAPA, PublicationSlug } from "@/Utils/Exports";
 import CompareView from "@/Components/CompareView";
+import FeaturedPublications from "@/Components/FeaturedPublications";
 import { CoAuthorNetwork, PublicationMap } from "@/Components/PublicationMap";
 import PublicationTable from "@/Components/PublicationTable";
 import Reveal from "@/Components/Reveal";
@@ -89,9 +90,11 @@ export default function PublicationsPage() {
     if (!target) {
       return undefined;
     }
-    // Clear any filters and land on the owning tab so the card is visible.
+    // Clear any filters, leave the table view, and land on the owning
+    // tab so the card is visible.
     setQuery("");
     setYear("");
+    setView("cards");
     setActiveKey(targetGroup.Key);
     // Flash the card, center it after the deep-link bridge settles, and
     // clear the highlight after roughly two seconds.
@@ -114,6 +117,13 @@ export default function PublicationsPage() {
   const liveCitations = live.Data && live.Data.WorksInventory
     ? live.Data.WorksInventory.CitedByTitle
     : null;
+
+  // Browse one publication from anywhere on the page: navigate to this
+  // same route carrying the entry's anchor so the deep-link flash lands
+  // on its card (the random-paper browse behavior).
+  function NavigateToPublication(entry) {
+    window.location.hash = "#/publications#pub-" + PublicationSlug(entry.Title);
+  }
 
   // Toggle one title in the starred set.
   const ToggleStar = (title) => {
@@ -151,6 +161,17 @@ export default function PublicationsPage() {
       <PageHeader
           Subtitle="Peer-reviewed journal articles, conference papers, and book chapters."
           Title="Publications"
+      />
+
+      {/* The featured publications carousel: the classic's top five by
+          live citation counts, each card browsing straight to its entry.
+          Like the classic, only journal articles and conference papers
+          enter the ranking pool (book chapters never did). */}
+      <FeaturedPublications
+          Citations={liveCitations}
+          Entries={allEntries.filter((entry) => entry.Group !== "Book Chapter")}
+          Loading={live.Loading}
+          OnBrowse={(entry) => NavigateToPublication(entry)}
       />
 
       {/* The dataset tabs with their live counts. */}

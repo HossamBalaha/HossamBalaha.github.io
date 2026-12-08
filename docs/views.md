@@ -11,6 +11,8 @@ the full feature set:
 - global search with match highlighting,
 - the accessibility menu (dark mode, high contrast, font size, dyslexia
   font, reading guide, text-to-speech),
+- the Modern App switcher with its heartbeat pulse ring (a double-beat
+  focus effect; quiet under `prefers-reduced-motion`),
 - the redesigned table-of-contents rail: numbered icon chips, gradient
   active pill, flyout tooltips with item counts, and a scroll-progress strip,
 - Word/PDF export, QR sharing, the availability indicator, and the offline
@@ -49,18 +51,24 @@ modern tabbed application:
 `Biography`, `Skills & Tools`, `Publications` (journal/conference/chapters
 tabs with keyword/year filters, a sortable data-table view, and per-entry
 BibTeX copy), `Talks & Conferences`, `Books`, `Projects` (with live GitHub
-star/fork badges), `Scholar Rankings` (stats, the full table with
-certificate links, and a recharts analytics dashboard), `Certifications`
-(recent/career tabs), `Awards`, `Experience & Education`, `Contact` (with
-copy buttons), `Export Center`, and `Search`.
+star/fork badges and the full repository descriptions),
+`Scholar Rankings` (stats, the full table with certificate links, and a
+recharts analytics dashboard), `Editorial & Review` (the editorial
+appointments, the journals served, the peer-review stats, the editorial
+and research-ethics training certificates, and its own analytics
+section), `Certifications` (recent/career tabs), `Awards`,
+`Experience & Education` (with the work-experience technology chips),
+`Contact` (with copy buttons), `Export Center`, and `Search`.
 
 ### The toolbox (ported from the classic view, plus more)
 
 - **Command palette** (`Ctrl/Cmd+K`): fuzzy search (fuse.js) over every
   page, publication, project, certification, award, and skill — plus quick
   actions (toggle dark mode, share, open the export center).
-- **Accessibility menu:** dark mode, high contrast, text size, dyslexia
-  font, reading guide, read-aloud (Web Speech API), and a keyboard-shortcuts
+- **Accessibility menu:** the seven-theme picker (Auto, Light, Dark,
+  Paper, Forest, Midnight, Nord), four accent colors, high contrast,
+  text size, dyslexia font, reading guide, read-aloud (Web Speech API),
+  and a keyboard-shortcuts
   help overlay — all persisted in localStorage.
 - **Keyboard shortcuts** (matching the classic view): `/` search, `?` help,
   `D` dark, `H` contrast, `G` dyslexia font, `T` read aloud, `B` back to

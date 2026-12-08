@@ -25,6 +25,7 @@ import {
   Profile,
   Projects,
   ScholarRankings,
+  ScholarService,
   ScholarStats,
   Site,
   Skills,
@@ -175,6 +176,20 @@ export default function SeoSnapshot() {
         </ul>
         <h2 className="card-title">{ScholarRankings.Title}</h2>
         <p>{ScholarRankings.Stats.map((stat) => stat.Label + ": " + stat.Value).join(" • ")}</p>
+      </article>
+
+      {/* The editorial and peer-review service record. */}
+      <article className="card">
+        <h2 className="card-title">Editorial &amp; Review</h2>
+        {ScholarService.EditorialRoles.map((role) => (
+          <p key={role.Title}><strong>{role.Title}</strong> — {role.Org} ({role.Time}). {role.Description}</p>
+        ))}
+        <h2 className="card-title">Journals Served ({ScholarService.JournalsServed.length})</h2>
+        <p>
+          {ScholarService.JournalsServed.map((journal) => (
+            <span key={journal.Name}><a href={journal.Url} rel="noopener noreferrer">{journal.Name}</a> ({journal.Publisher}) · </span>
+          ))}
+        </p>
       </article>
 
       {/* The contact details and professional profiles. */}

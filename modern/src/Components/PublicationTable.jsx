@@ -39,13 +39,17 @@ const features = tableFeatures({
   sortedRowModel: createSortedRowModel(),
 });
 
-// The row model shared by the table and the CSV export.
+// The row model shared by the table and the CSV export. Every DOI link
+// is collected (an entry can carry a DOI plus a DOI correction), so the
+// table can show the full link set the cards view shows.
 function ToRow(Entry, TypeLabel) {
   const link = (Entry.Links || []).find((item) => (item.Url || "").startsWith("http"));
-  const doiLink = (Entry.Links || []).find((item) => (item.Url || "").includes("doi.org"));
+  const dois = (Entry.Links || []).filter((item) => (item.Url || "").includes("doi.org"));
+  const doiLink = dois[0];
   const yearMatch = String(Entry.Time || "").match(/(19|20)\d{2}/);
   return {
     Doi: doiLink ? doiLink.Url : "",
+    DoiLinks: dois,
     Entry,
     Title: Entry.Title,
     Type: TypeLabel,
@@ -79,14 +83,32 @@ export default function PublicationTable({ Entries, TypeLabel }) {
         <span className="table-title">
           {info.getValue()}
           {info.row.original.Doi ? (
-            <a
-                aria-label={t("Open the DOI of this publication")}
-                href={info.row.original.Doi}
-                rel="noopener noreferrer"
-                target="_blank"
-            >
-              <FaExternalLinkAlt aria-hidden="true" size={10}/>
-            </a>
+            info.row.original.DoiLinks && info.row.original.DoiLinks.length > 1 ? (
+              /* Multiple DOI links: the primary plus the corrections. */
+              <span className="table-doi-links">
+                {info.row.original.DoiLinks.map((doiLink, doiIndex) => (
+                  <a
+                      aria-label={t("Open DOI link") + " " + (doiIndex + 1)}
+                      href={doiLink.Url}
+                      key={doiLink.Url}
+                      rel="noopener noreferrer"
+                      title={doiLink.Label || doiLink.Url}
+                      target="_blank"
+                  >
+                    <FaExternalLinkAlt aria-hidden="true" size={10}/>
+                  </a>
+                ))}
+              </span>
+            ) : (
+              <a
+                  aria-label={t("Open the DOI of this publication")}
+                  href={info.row.original.Doi}
+                  rel="noopener noreferrer"
+                  target="_blank"
+              >
+                <FaExternalLinkAlt aria-hidden="true" size={10}/>
+              </a>
+            )
           ) : null}
         </span>
       ),

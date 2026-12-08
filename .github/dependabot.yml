@@ -1,43 +1,15 @@
-# Dependabot — the repository's dependency bot.
-#
-# Two ecosystems are watched:
-#
-#   "npm"            — the modern React app (modern/package.json); the
-#                      lockfile is committed, so updates are reproducible.
-#   "github-actions" — every workflow under .github/workflows/ is scanned
-#                      for pinned action versions and bumped when new
-#                      majors release.
-#
-# The Python build (scripts/Build.py, scripts/Validate.py, the docs build)
-# uses the standard library plus the pinned docs toolchain in
-# requirements.txt; the classic build has no third-party Python packages,
-# and the docs pins are versioned, so there is nothing for pip to bump
-# without a deliberate human change.
+# Dependabot keeps the pinned dependencies fresh with small, reviewable
+# pull requests (weekly, capped so the queue never floods).
 version: 2
 updates:
-  # The React app's dependencies (modern/package.json).
   - package-ecosystem: "npm"
     directory: "/modern"
     schedule:
-      # Weekly is enough; batching avoids noisy PRs.
       interval: "weekly"
     open-pull-requests-limit: 5
-    # Route the PRs to the maintainer for review.
-    assignees:
-      - "HossamBalaha"
-    # A plain prefix — `include: "scope"` would produce the doubled
-    # "chore(deps)(deps): …" titles.
-    commit-message:
-      prefix: "chore(deps)"
 
-  # GitHub Actions workflow versions (.github/workflows/**).
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      # Weekly is enough: action majors release on a slower cadence.
       interval: "weekly"
-    open-pull-requests-limit: 5
-    assignees:
-      - "HossamBalaha"
-    commit-message:
-      prefix: "chore(deps)"
+    open-pull-requests-limit: 3

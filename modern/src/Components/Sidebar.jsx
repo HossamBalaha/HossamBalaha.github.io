@@ -3,6 +3,7 @@ import { FaCoffee, FaDownload, FaExchangeAlt, FaPrint, FaRegLightbulb, FaRegQues
 import { NavLink } from "react-router-dom";
 
 import { NavSections } from "@/Components/NavConfig";
+import { PreloadPage } from "@/Data/PageRegistry";
 import { Profile } from "@/Data/DataIndex";
 
 // Export the sidebar component.
@@ -28,6 +29,8 @@ export default function Sidebar({ drawerOpen, onInstall, t }) {
                 className={({ isActive }) => "sidebar-link" + (isActive ? " active" : "")}
                 end={item.To === "/"}
                 key={item.To}
+                onFocus={() => PreloadPage(item.To)}
+                onMouseEnter={() => PreloadPage(item.To)}
                 to={item.To}
             >
               {/* The section icon (rendered by react-icons). */}

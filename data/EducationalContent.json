@@ -21,7 +21,7 @@
     {
       "Title": "BE 544: AI Techniques in Digital Histopathology",
       "Language": "English",
-      "Term": "Summer 2024",
+      "Term": "Spring 2026",
       "Level": "Graduate Level",
       "Description": "Graduate course covering deep learning applications in computational pathology, including whole-slide image analysis, nuclei segmentation, and AI-driven diagnostic workflows.",
       "Links": [
@@ -34,7 +34,7 @@
     {
       "Title": "BE 645: Artificial Intelligence and Radiomics",
       "Language": "English",
-      "Term": "Summer 2024",
+      "Term": "Summer 2025",
       "Level": "Graduate Level",
       "Description": "Advanced exploration of radiomics pipelines, feature extraction from medical images, and machine learning models for predictive oncology and personalized medicine applications.",
       "Links": [
@@ -47,7 +47,7 @@
     {
       "Title": "BE 500: Differential Equations for Bioengineers",
       "Language": "English",
-      "Term": "Ongoing",
+      "Term": "Summer 2025",
       "Level": "Graduate Level",
       "Description": "Foundational course on ordinary and partial differential equations with applications to biomedical systems, including modeling of physiological processes and transport phenomena.",
       "Links": [
@@ -68,7 +68,8 @@
           "Label": "Playlist",
           "Url": "https://www.youtube.com/playlist?list=PLVrN2LRb7eT2B6v1EwsCS28QkkDTZ5LRm"
         }
-      ]
+      ],
+      "Topic": "Laravel + Vue.js"
     },
     {
       "Title": "IoT Management System using Pi and PHP",
@@ -81,7 +82,8 @@
           "Label": "Playlist",
           "Url": "https://www.youtube.com/playlist?list=PLVrN2LRb7eT19Ngs70fpnetxoyBfl0dwn"
         }
-      ]
+      ],
+      "Topic": "Raspberry Pi + MQTT"
     },
     {
       "Title": "Raspberry Pi with Python",
@@ -94,7 +96,8 @@
           "Label": "Playlist",
           "Url": "https://www.youtube.com/playlist?list=PLVrN2LRb7eT1VmfxVyqNJ9cvlJ66VKkRo"
         }
-      ]
+      ],
+      "Topic": "GPIO + Automation"
     },
     {
       "Title": "Introduction to Algorithms",
@@ -107,7 +110,8 @@
           "Label": "Playlist",
           "Url": "https://www.youtube.com/playlist?list=PLVrN2LRb7eT0Ty6DlKJuhAk-8Qe585SIE"
         }
-      ]
+      ],
+      "Topic": "Data Structures"
     }
   ]
 }

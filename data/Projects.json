@@ -114,7 +114,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence"
       }
-    ]
+    ],
+    "Description": "Medical Datasets for Artificial Intelligence (e.g., Machine Learning and Deep Learning)"
   },
   {
     "Title": "Advanced Vision Architecture Classification and Analysis Pipeline",
@@ -239,7 +240,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/Python-Requirements-Updater"
       }
-    ]
+    ],
+    "Description": "A toolkit of five self-contained Python scripts that manage dependencies: updating pinned packages in requirements.txt to their latest PyPI versions, auditing environments for drift, comparing requirements files, rolling back changes, and exporting installed packages — with automatic backups, exclusion lists for sensitive packages, and offline operation."
   },
   {
     "Title": "BE 645: Artificial Intelligence and Radiomics",
@@ -257,7 +259,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/BE-645-Artificial-Intelligence-and-Radiomics"
       }
-    ]
+    ],
+    "Description": "BE 645: Artificial Intelligence (AI) and Radiomics (Spring 2026)"
   },
   {
     "Title": "BE 544: Artificial Intelligence Techniques in Digital Histopathology",
@@ -275,7 +278,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/BE-544-Artificial-Intelligence-Techniques-in-Digital-Histopathology"
       }
-    ]
+    ],
+    "Description": "BE 544: Artificial Intelligence (AI) Techniques in Digital Histopathology (Spring 2026)"
   },
   {
     "Title": "BE 500: Differential Equations for Bioengineers",
@@ -293,7 +297,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/BE-500-Introduction-to-Differential-Equations-for-Bioengineers"
       }
-    ]
+    ],
+    "Description": "BE 500: Introduction to Differential Equations for Bioengineers"
   },
   {
     "Title": "H2LFR: A Hybrid Two-Layered Feature Ranking Approach for Enhanced Data Analysis",
@@ -311,7 +316,8 @@
         "Label": "Code",
         "Url": "https://github.com/HossamBalaha/H2LFR-A-Hybrid-Two-Layered-Feature-Ranking-Approach-for-Enhanced-Data-Analysis"
       }
-    ]
+    ],
+    "Description": "H2LFR: A Hybrid Two-Layered Feature Ranking Approach for Enhanced Data Analysis. Companion code and data for the publication in Knowledge and Information Systems (Springer) (May, 2025)."
   },
   {
     "Title": "Audio-Captioned Automated Transcription & Video Generation Suite",
@@ -329,7 +335,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/Audio-Captioned-Automated-Transcription-Video-Generation-Suite"
       }
-    ]
+    ],
+    "Description": "Audio-Captioned Automated Transcription & Video Generation Suite is a comprehensive, modular system designed to automate the creation of professional-quality captioned videos from text or audio"
   },
   {
     "Title": "Cervical Vertebral Maturation (CVM) Assessment using an Innovative AI-Based Imaging Analysis System",
@@ -347,7 +354,8 @@
         "Label": "Code",
         "Url": "https://github.com/HossamBalaha/CVM-using-an-Innovative-AI-Based-Imaging-Analysis-System"
       }
-    ]
+    ],
+    "Description": "Cervical Vertebral Maturation Assessment using an Innovative Artificial Intelligence-Based Imaging Analysis System"
   },
   {
     "Title": "HMBO Metaheuristic Algorithm",
@@ -365,7 +373,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/HMBO-Metaheuristic-Algorithm"
       }
-    ]
+    ],
+    "Description": "HMBO: A Novel Metaheuristic Algorithm Inspired by Nature, Physics, and Fractals for Advanced Optimization"
   },
   {
     "Title": "FWHM Calculation and Visualization Tool",
@@ -383,7 +392,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/FWHM-Calculation-and-Visualization-Tool"
       }
-    ]
+    ],
+    "Description": "A Python tool for calculating the Full Width at Half Maximum (FWHM) of peaks in datasets and visualizing the results with annotated plots. It handles CSV data files and uses NumPy, Matplotlib, and SciPy for the numerical operations, plotting, and signal processing."
   },
   {
     "Title": "Comprehensive Machine Learning Pipeline for Encrypted Traffic Classification With Bayesian Optimization and Explainability",
@@ -401,7 +411,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/ML-Pipeline-for-Encrypted-Traffic-Classification-with-Bayesian-Optimization-and-Explainability"
       }
-    ]
+    ],
+    "Description": "Comprehensive Machine Learning Pipeline for Encrypted Traffic Classification with Bayesian Optimization and Explainability. Companion code and data for the publication in IEEE Access (IEEE) (July, 2026)."
   },
   {
     "Title": "Attention-Based and Contrastive Deep Learning Models for Real-Time Anomaly Detection in Edge-IIoT Networks",
@@ -419,7 +430,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/Attention-Contrastive-Edge-IIoT"
       }
-    ]
+    ],
+    "Description": "Attention-Based and Contrastive Deep Learning Models for Real-Time Anomaly Detection in Edge-IIoT Networks. Companion code and data for the publication in Scientific Reports (Nature) (October, 2026)."
   },
   {
     "Title": "PIC2D2L: Precision and Interpretability in Colorectal Cancer Diagnosis with Deep Learning",
@@ -437,7 +449,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/PIC2D2L-Precision-and-Interpretability-in-Colorectal-Cancer-Diagnosis-with-Deep-Learning"
       }
-    ]
+    ],
+    "Description": "PIC2D2L: Precision and Interpretability in Colorectal Cancer Diagnosis with Deep Learning"
   },
   {
     "Title": "Empowering Cognitive Disabilities in Transit: An Explainable, Emotion-Aware ITS Framework",
@@ -455,7 +468,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/Empowering-Cognitive-Disabilities-in-Transit"
       }
-    ]
+    ],
+    "Description": "Empowering Cognitive Disabilities in Transit: An Explainable, Emotion-Aware ITS Framework. Companion code and data for the publication in PeerJ Computer Science (PeerJ) (November, 2025)."
   },
   {
     "Title": "Hybrid COVID-19 Segmentation and Recognition Framework (HMB-HCF) using Deep Learning and Genetic Algorithms",
@@ -473,7 +487,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/Hybrid-COVID-19-Segmentation-and-Recognition-Framework-HMB-HCF"
       }
-    ]
+    ],
+    "Description": "Hybrid COVID-19 Segmentation and Recognition Framework (HMB-HCF) using Deep Learning and Genetic Algorithms (Research Paper Script). Companion code and data for the publication in Artificial Intelligence in Medicine (Elsevier) (07 September, 2021)."
   },
   {
     "Title": "Towards Human Action Recognition based on Transfer Learning Approach",
@@ -491,7 +506,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/Towards-Human-Action-Recognition-based-on-Transfer-Learning-Approach"
       }
-    ]
+    ],
+    "Description": "Towards Human Action Recognition based on Transfer Learning Approach (Paper Script). Companion code and data for the publication in IEEE Access (IEEE) (04 June, 2021)."
   },
   {
     "Title": "An Optimized Transfer Learning-based Approach for Automatic Detection of COVID-19 from Chest X-ray Images",
@@ -509,7 +525,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/An-Optimized-TL-based-Approach-for-Auto.-Detection-of-COVID-19-from-Chest-X-ray-Images"
       }
-    ]
+    ],
+    "Description": "An Optimized TL-based Approach for Auto. Detection of COVID-19 from Chest X-ray Images"
   },
   {
     "Title": "BE 544: AI Techniques in Pathology (Final Course Project, Fall 2022)",
@@ -527,7 +544,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/BE544-Final-Course-Project-Fall-2022"
       }
-    ]
+    ],
+    "Description": "BE544 Final Course Project - Fall 2022. In short words, the project handles the classification, augmentation, and segmentation tasks using deep learning and digital image processing. A web interfac"
   },
   {
     "Title": "BE 544: Weakly Supervised Nuclei Segmentation Project",
@@ -545,7 +563,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/BE-544-Weakly-Supervised-Nuclei-Segmentation-Project"
       }
-    ]
+    ],
+    "Description": "BE 544 Artificial Intelligence and Digital Pathology - Weakly Supervised Nuclei Segmentation Project"
   },
   {
     "Title": "CNN Hyperparameters Optimization using Metaheuristic Optimizers",
@@ -563,7 +582,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/CNN-Hyperparameters-Optimization-using-Metaheuristic-Optimizers"
       }
-    ]
+    ],
+    "Description": "Optimizes CNN hyperparameters with metaheuristic optimizers for the highest performance metrics in medical image classification. Implements the Manta-ray Foraging Optimization (MRFO) algorithm on a COVID-19 Chest X-ray dataset, following a comprehensive pipeline from data acquisition through model training and evaluation."
   },
   {
     "Title": "HMBD Dataset v1",
@@ -581,7 +601,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/HMBD-v1"
       }
-    ]
+    ],
+    "Description": "HMBD: Arabic Handwritten Characters Dataset"
   },
   {
     "Title": "Deep Learning Classification System using PHP and Keras",
@@ -599,7 +620,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/Deep-Learning-Classification-System-using-PHP-and-Keras"
       }
-    ]
+    ],
+    "Description": "Deep Learning Classification System using PHP and Keras (Python)"
   },
   {
     "Title": "IoT Management System using Raspberry Pi and PHP",
@@ -617,7 +639,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/IoT-Management-System-using-Pi-and-PHP"
       }
-    ]
+    ],
+    "Description": "IoT Management System using Pi and PHP (YouTube Course and Project)"
   },
   {
     "Title": "Biomix Web Application",
@@ -635,7 +658,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/Biomix-Web"
       }
-    ]
+    ],
+    "Description": "A web application developed to assist a university team with their graduation project and to help other teams and beginners with similar projects. Built with PHP and Blade templating, with compiled SASS and an SQL database file."
   },
   {
     "Title": "An Empirical Quantitative Framework for Ambient Medical Monitoring Units for Elderly Cardiac Patients",
@@ -653,7 +677,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/An-Empirical-Quantitative-Framework-for-Ambient-Medical-Monitoring-Units-for-Elderly-Cardiac-Patient"
       }
-    ]
+    ],
+    "Description": "An Empirical Quantitative Framework for Ambient Medical Monitoring Units for Elderly Cardiac Patients"
   },
   {
     "Title": "An Optimized Deep Learning Approach for Suicide Detection through Arabic Tweets",
@@ -671,7 +696,8 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/An-Optimized-Deep-Learning-Approach-for-Suicide-Detection-through-Arabic-Tweets"
       }
-    ]
+    ],
+    "Description": "Companion code and data for the publication in PeerJ Computer Science (23 August, 2022)."
   },
   {
     "Title": "Classification of Breast Cancer using a Manta-Ray Foraging Optimized Transfer Learning Framework",
@@ -689,6 +715,7 @@
         "Label": "Repository",
         "Url": "https://github.com/HossamBalaha/Classification-of-breast-cancer-using-a-Manta-ray-foraging-optimized-transfer-learning-Framework"
       }
-    ]
+    ],
+    "Description": "Classification of breast cancer using a Manta-ray foraging optimized transfer learning Framework. Companion code and data for the publication in PeerJ Computer Science (PeerJ) (08 August, 2022)."
   }
 ]

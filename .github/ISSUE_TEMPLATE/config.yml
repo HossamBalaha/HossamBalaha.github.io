@@ -1,8 +1,10 @@
+# The issue tracker preferences: contact links first, blank issues off so
+# every report lands with the right structure.
 blank_issues_enabled: false
 contact_links:
-  - name: Content correction (a wrong CV fact)
-    url: https://github.com/HossamBalaha/HossamBalaha.github.io/issues/new?template=content-issue.yml
-    about: Something on the CV is outdated or incorrect — open a content issue.
-  - name: Support the project
-    url: https://www.buymeacoffee.com/hossammbalaha
-    about: Say thanks — entirely optional, both views stay free.
+  - name: The online CV
+    url: https://hossambalaha.github.io/
+    about: The live classic view.
+  - name: The modern app
+    url: https://hossambalaha.github.io/modern/
+    about: The live modern React app.

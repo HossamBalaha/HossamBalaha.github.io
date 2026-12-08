@@ -3,6 +3,9 @@
 // mentorship, and the earlier instructional roles — every classic section
 // carried over, in a crafted card layout with filters on the long lists.
 import { useMemo, useState } from "react";
+
+import { UseAnchorFlash } from "@/Hooks/UseAnchorFlash";
+import { PublicationSlug } from "@/Utils/Exports";
 import {
   FaAward,
   FaChalkboardTeacher,
@@ -66,6 +69,45 @@ function CourseEmbed({ Course }) {
   );
 }
 
+// Give a teaching-course link a contextual label: the shared data uses
+// the generic "Click to Open" label, so derive a meaningful one from the
+// URL (playlist, repository, or page) exactly like the classic's aria text.
+function TeachingLinkLabel(link) {
+  // YouTube links become "Playlist" chips (with the URL's context kept).
+  if (/youtube\.com|youtu\.be/i.test(link.Url || "")) {
+    return "YouTube Playlist";
+  }
+  // GitHub links become "Repository" chips.
+  if (/github\.com/i.test(link.Url || "")) {
+    return "GitHub Repo";
+  }
+  // Any other link keeps its own label.
+  return link.Label || "Open";
+}
+
+// The teaching entries carry several playlists (one per term); the chip
+// labels stay distinguishable by pairing each YouTube link, in order, with
+// the matching "YouTube Playlist Link - <term>" context line from the
+// entry's details — e.g., "Playlist — Spring 2026 (Recorded)".
+function TeachingLinks(course) {
+  const terms = (course.Details || [])
+    .map((detail) => String(detail).match(/^YouTube Playlist Link\s*-\s*([^:]+):/i))
+    .filter(Boolean)
+    .map((match) => match[1].trim());
+  let playlistIndex = 0;
+  return (course.Links || []).map((link, linkIndex) => {
+    let label = TeachingLinkLabel(link);
+    if (/youtube\.com|youtu\.be/i.test(link.Url || "")) {
+      const term = terms[playlistIndex];
+      playlistIndex += 1;
+      if (term) {
+        label = "Playlist — " + term;
+      }
+    }
+    return { Label: label, Url: link.Url, _key: link.Url + "-" + linkIndex };
+  });
+}
+
 // Render the Experience & Education page component.
 export default function ExperiencePage() {
   const { t } = useLang();
@@ -75,6 +117,15 @@ export default function ExperiencePage() {
   const [mentorQuery, setMentorQuery] = useState("");
   // The teaching course whose syllabus is open (the syllabus viewer).
   const [syllabusCourse, setSyllabusCourse] = useState(null);
+
+  // Deep-link flash: a picked search result (#exp-<slug> or #edu-<slug>)
+  // clears the teaching and mentorship filters so every card stays
+  // reachable, then centers and flashes the target card.
+  UseAnchorFlash(["exp", "edu"], () => {
+    setTeachQuery("");
+    setTeachYear("");
+    setMentorQuery("");
+  });
 
   // Derive the filterable teaching and mentorship lists.
   const teachYears = useMemo(() => {
@@ -229,7 +280,7 @@ export default function ExperiencePage() {
       <div className="xp-grid">
         {(Profile.Experience || []).map((role, index) => (
           <Reveal delay={Math.min(index, 5) * 50} key={role.Title}>
-            <article className="card xp-card">
+            <article className="card xp-card" id={"exp-" + PublicationSlug(role.Title)}>
               <div className="xp-head">
                 <span aria-hidden="true" className="xp-icon"><FaAward/></span>
                 <div>
@@ -255,7 +306,7 @@ export default function ExperiencePage() {
       <div className="xp-grid">
         {(Profile.Education || []).map((degree, index) => (
           <Reveal delay={Math.min(index, 5) * 50} key={degree.Title}>
-            <article className="card xp-card">
+            <article className="card xp-card" id={"edu-" + PublicationSlug(degree.Title)}>
               <div className="xp-head">
                 <span aria-hidden="true" className="xp-icon"><FaGraduationCap/></span>
                 <div>
@@ -339,8 +390,8 @@ export default function ExperiencePage() {
                 ))}
               </ul>
               <div className="link-row">
-                {(course.Links || []).filter((link) => link.Label !== "Click to Open").slice(0, 3).map((link) => (
-                  <a href={link.Url} key={link.Url} rel="noopener noreferrer" target="_blank">
+                {TeachingLinks(course).map((link) => (
+                  <a href={link.Url} key={link._key} rel="noopener noreferrer" target="_blank">
                     <span className="link-chip">{link.Label}</span>
                   </a>
                 ))}
@@ -375,15 +426,15 @@ export default function ExperiencePage() {
                 <span aria-hidden="true" className="xp-icon"><FaPlayCircle/></span>
                 <div>
                   <h3 className="xp-title">{course.Title}</h3>
-                  <span className="xp-org">{[course.Language, course.Term, course.Level].filter(Boolean).join(" · ")}</span>
+                  <span className="xp-org">{[course.Language, course.Term, course.Level, course.Topic].filter(Boolean).join(" · ")}</span>
                 </div>
               </div>
               {course.Description ? <p className="xp-desc">{course.Description}</p> : null}
               <CourseEmbed Course={course}/>
               {(course.Links || []).length ? (
                 <div className="link-row">
-                  {course.Links.slice(0, 3).map((link) => (
-                    <a href={link.Url} key={link.Url} rel="noopener noreferrer" target="_blank">
+                  {course.Links.map((link, linkIndex) => (
+                    <a href={link.Url} key={link.Url + linkIndex} rel="noopener noreferrer" target="_blank">
                       <span className="link-chip">{link.Label}</span>
                     </a>
                   ))}
@@ -416,13 +467,20 @@ export default function ExperiencePage() {
               </div>
               {student.Focus ? <p className="xp-focus">{student.Focus}</p> : null}
               {student.Description ? <p className="xp-desc">{student.Description}</p> : null}
+              {(student.Bullets || []).length ? (
+                <ul className="xp-bullets">
+                  {student.Bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+              ) : null}
             </article>
           </Reveal>
         ))}
       </div>
 
-      {/* 6. The earlier instructional roles. */}
-      <h2 className="result-group-label" id="instructional-roles">{t("Instructional Work History")}</h2>
+      {/* 7. The earlier work experience (the classic's Work Experience). */}
+      <h2 className="result-group-label" id="work-experience">{t("Work Experience")}</h2>
       <div className="xp-grid">
         {InstructorRoles.map((role, index) => (
           <Reveal delay={Math.min(index, 5) * 40} key={role.Title}>
@@ -436,6 +494,17 @@ export default function ExperiencePage() {
               </div>
               <div className="xp-time">{role.Time}</div>
               {role.Description ? <p className="xp-desc">{role.Description}</p> : null}
+              {/* The classic's technology tag chips, restored from the
+                  structured TechTags field (the classic view renders the
+                  same chips inline after each work-experience card). */}
+              {(role.TechTags || []).length ? (
+                <p className="xp-tech-row">
+                  <span className="xp-tech-label">{t("Technologies")}:</span>
+                  {role.TechTags.map((tag) => (
+                    <span className="tech-tag" key={tag}>{tag}</span>
+                  ))}
+                </p>
+              ) : null}
               {(role.Bullets || []).length ? (
                 <ul className="xp-bullets">
                   {role.Bullets.map((bullet) => (

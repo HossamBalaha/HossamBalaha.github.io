@@ -141,7 +141,9 @@ export default function CommandPalette({ Actions, OnClose, Open, T }) {
       return;
     }
     if (item.Route) {
-      navigate(item.Route);
+      // A per-item anchor lands on the entry's own card, which centers
+      // and flashes — the search-and-pick highlighting flow.
+      navigate(item.Anchor ? item.Route + "#" + item.Anchor : item.Route);
     }
   }
 

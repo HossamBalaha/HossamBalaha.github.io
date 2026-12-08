@@ -23,20 +23,30 @@ The online CV of **Hossam Magdy Balaha** — two views over one data layer:
   typography).
 - **Modern app** ([hossambalaha.github.io/modern/](https://hossambalaha.github.io/modern/)) —
   a genuine remodel as a **React 18 + Vite 6** single-page application:
-  tabbed pages (Overview, Publications, Skills & Tools, Talks, Books,
-  Projects, Rankings, Analytics, Certifications, Awards, Experience, Contact,
-  Export Center), a fuzzy-search **command palette** (`Ctrl+K`), the full **accessibility menu** (dark mode, high
+  tabbed pages (Overview, Biography, Skills & Tools, Publications, Talks,
+  Books, Projects, Scholar Rankings, Editorial & Review, Research Analytics,
+  Certifications, Awards, Experience & Education, Contact, Export Center), a fuzzy-search **command palette**
+  (`Ctrl+K`), the full **accessibility menu** (dark mode, high
   contrast, text size, dyslexia
   font, reading guide, read-aloud), the **export suite** (customizable
   Word .docx with the classic view's complete option surface, sections,
-  and live preview, plus BibTeX, RIS, CSV, JSON Resume, and the
-  cover-letter generator), live GitHub project badges, a recharts analytics
+  and live preview — its default document matches the classic view's
+  default export section for section — plus BibTeX, RIS, CSV, JSON
+  Resume, and the cover-letter generator), an in-app **certificate viewer** (PDF/image
+  with download, zoom, copy-link, and print — same-origin files are
+  embedded through blob URLs so a stale service worker can never show
+  the app in place of the file), a live **Featured
+  Publications** carousel ranked by OpenAlex citations, and **search-and-pick highlighting** (picked results flash their
+  card on
+  the destination page), live GitHub project badges, a recharts analytics
   dashboard (23 research charts including Paretto, Lorenz/Gini, radar, and
   treemap views plus per-page analytics sections), a five-language
   interface (English, Arabic, French, Spanish, German), QR sharing, an
   offline **PWA** service worker, and **search-engine-ready SEO**
   (JSON-LD structured data, per-route meta, and a build-time crawlable
-  content snapshot).
+  content snapshot). Whole-page skeleton loading keeps every tab switch
+  consistent: the page body, the "Cite this page" card, and the section
+  rail load and reveal as one.
 
 Both views are built from the **same `data/*.json` files** — edit the JSON,
 and GitHub Actions rebuilds and deploys both. Nothing in the HTML ever needs
@@ -63,7 +73,7 @@ $ python3 scripts/Serve.py --port 8000     # http://127.0.0.1:8000/ and /modern/
 | A book                                          | `data/Books.json`                                                          |
 | A project or dataset                            | `data/Projects.json`                                                       |
 | A certification                                 | `data/Certifications.json`, `data/CareerCertifications.json`               |
-| A skill or tool category                        | `data/Skills.json`                                                         |
+| A skill or tool category (both views)           | `data/Skills.json` — the classic sidebar renders from it too               |
 | Citation / H-index / i10 numbers                | `data/ScholarStats.json` (updates every occurrence via build tokens)       |
 | Bio, experience, education, awards (modern app) | `data/Profile.json`                                                        |
 | Non-list sections (classic view)                | `templates/OldView.html` directly                                          |

@@ -31,7 +31,11 @@ export default defineConfig({
       // so a deploy never swaps content mid-reading.
       registerType: "prompt",
       injectRegister: false,
-      includeAssets: ["favicon.ico", "avatar.jpg"],
+      // The root avatar.jpg and favicon.ico are picked up by the workbox
+      // glob below — listing them again here duplicated the manifest
+      // entries (and a stale duplicate was what kept an old build's
+      // service worker asking for files that no longer exist).
+      includeAssets: [],
       manifest: {
         name: "Hossam Magdy Balaha — Modern CV",
         short_name: "HMB CV",
@@ -55,6 +59,31 @@ export default defineConfig({
         globPatterns: ["**/*.{js,css,html,ico,png,jpg,svg,webmanifest}"],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: "index.html",
+        // Never let the app shell answer for a real file: the certificate
+        // viewer embeds PDFs and images in an <iframe>, and an iframe load
+        // IS a navigation request — without this denylist the fallback
+        // would serve index.html (the whole CV app) inside the modal
+        // instead of the actual file. Every asset, vendor file, and file
+        // extension the viewer can open bypasses the fallback and hits
+        // the network. The extension patterns tolerate query strings so a
+        // versioned URL like "file.pdf?v=2" can never fall through.
+        navigateFallbackDenylist: [
+          /\/assets\//,
+          /\/vendor\//,
+          /\.(pdf|jpe?g|png|gif|webp|svg|ico|bib|zip|docx?|txt|csv)(\?.*)?$/i,
+        ],
+        // The certificate files: network first so the viewer always shows
+        // the real bytes; once opened they are cached for offline re-view.
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.includes("/assets/certifications/"),
+            handler: "NetworkFirst",
+            options: {
+              cacheName: "certificate-files",
+              expiration: { maxAgeSeconds: 60 * 60 * 24 * 60, maxEntries: 80 },
+            },
+          },
+        ],
       },
     }),
   ],

@@ -14,10 +14,33 @@ function JumpTo(event, id) {
   }
 }
 
+// The loading stand-in: while the routed page is still arriving, the rail
+// reads as loading too — a title bar and section lines that match the
+// skeleton language of the page body, never the previous page's list.
+function TocSkeleton() {
+  return (
+    <nav aria-busy="true" aria-label="Loading" className="page-toc page-toc-skeleton" role="status">
+      <div className="page-toc-title skeleton skeleton-line short"></div>
+      <ul className="page-toc-list">
+        <li className="page-toc-item"><span className="skeleton skeleton-line short"></span></li>
+        <li className="page-toc-item"><span className="skeleton skeleton-line"></span></li>
+        <li className="page-toc-item"><span className="skeleton skeleton-line short"></span></li>
+        <li className="page-toc-item"><span className="skeleton skeleton-line"></span></li>
+        <li className="page-toc-item"><span className="skeleton skeleton-line short"></span></li>
+      </ul>
+    </nav>
+  );
+}
+
 // Export the page TOC component.
-export default function PageToc({ t }) {
+export default function PageToc({ busy = false, t }) {
   // Collect the headings of the current page.
   const { Active, Items } = UsePageToc();
+
+  // While the page's content is still loading, skeletonize the whole rail.
+  if (busy) {
+    return <TocSkeleton/>;
+  }
 
   // Hide the rail entirely on section-less pages.
   if (Items.length < 2) {
@@ -43,9 +66,18 @@ export default function PageToc({ t }) {
 // flows at the top of the content — the rail is desktop-only, so narrow
 // screens get this instead. It collapses after a jump so it never crowds
 // the reading view.
-export function PageTocMobile({ t }) {
+export function PageTocMobile({ busy = false, t }) {
   // Collect the headings of the current page.
   const { Active, Items } = UsePageToc();
+
+  // While the page's content is still loading, skeletonize the panel too.
+  if (busy) {
+    return (
+      <div aria-busy="true" className="page-toc-mobile page-toc-skeleton" role="status">
+        <div className="skeleton skeleton-line short"></div>
+      </div>
+    );
+  }
 
   // Hide on section-less pages.
   if (Items.length < 2) {

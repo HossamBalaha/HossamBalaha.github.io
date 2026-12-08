@@ -318,7 +318,7 @@ export const WordSectionCatalog = [
 // guide: every option, grouped exactly like the classic's guide tab.
 export const WordGuideGroups = [
   { Key: "layout", Title: "1. Layout & Theme", Selects: ["Font", "Size", "Color", "Paper", "Margin", "HeadingScale", "ParagraphSpacing"], Flags: ["IsTight", "JustifyText", "HighContrast", "RemoveShadows"] },
-  { Key: "content", Title: "2. Content & Format", Selects: ["DoiStyle", "DateFormat", "BulletStyle", "PubLimit", "Watermark", "FilenameSuffix", "TargetPosition"], Flags: ["IncludePhoto", "ShowUrls", "SmartUrls", "Grayscale", "NoArabic", "CleanWhitespace", "UppercaseHeadings", "HeadingBorders", "Pagebreaks", "Closing", "HideStats", "StableTables"] },
+  { Key: "content", Title: "2. Content & Format", Selects: ["DoiStyle", "DateFormat", "BulletStyle", "PubLimit", "Watermark", "FilenameSuffix", "TargetPosition", "PreparedFor"], Flags: ["IncludePhoto", "ShowUrls", "SmartUrls", "Grayscale", "NoArabic", "CleanWhitespace", "UppercaseHeadings", "HeadingBorders", "Pagebreaks", "Closing", "HideStats", "StableTables"] },
   { Key: "advanced", Title: "3. Advanced & ATS", Selects: [], Flags: ["CareerSnapshot", "UrlDirectory", "AcronymGlossary", "BoldActions", "HighlightSkills", "ConfidentialityNotice", "QrCode", "Toc", "HighlightTopTier", "HighlightMetrics", "AtsInject", "ExcludeDob", "ExcludeDemographics", "RemoveDois", "FlattenSnapshot", "ExcludeExternal", "ExcludeFreelance", "HighlightName", "CompactEdu", "ExcludeCoursework"], Texts: [{ Label: "Job Description Matcher (Optional)", Tip: "Paste a target job description to automatically highlight matching skills and inject keywords into the ATS block." }] },
   { Key: "executive", Title: "4. Executive Polish", Selects: ["ContactLayout", "DocumentLanguage", "FooterVersion"], Flags: ["BwLinks", "OrphanControl", "ReplacePresent", "StripRedundant", "SectionNumbers", "SummaryBullets", "FontKerning", "HideMorePhotos", "FormalRanges", "CleanEmpty", "RemoveDesigner", "HighlightFirstAuthor", "YearsOnly", "RemoveEmpty", "FlattenSkills", "NoUnderlines", "ExcludeSocials", "MonoBadges", "ExcludeTimeNotes", "ConsistentIndent", "ItemDividers", "NameFooter", "DocumentControl"] },
 ];
@@ -341,6 +341,7 @@ export function GetSelectGuideEntry(SelectKey) {
     Watermark: { Label: "Document Status Watermark", Tip: "Overlays a faint watermark across every page (e.g., DRAFT, CONFIDENTIAL)." },
     FilenameSuffix: { Label: "File Name Suffix", Tip: "Appends custom text to the downloaded filename (e.g., Academic_2026)." },
     TargetPosition: { Label: "Target Position (Optional)", Tip: "Injects a targeted job title below your name (e.g., Senior AI Computer Vision Engineer)." },
+    PreparedFor: { Label: "Prepared For (Optional)", Tip: "Prints a dedication line above your name (e.g., Prepared for: Stanford University)." },
     ContactLayout: { Label: "Contact Layout", Tip: "Controls how contact information is arranged (e.g., Inline Centered, Stacked Left)." },
     DocumentLanguage: { Label: "Document Language", Tip: "Sets the HTML language attribute (e.g., en-US, ar-EG)." },
     FooterVersion: { Label: "Footer Version (Optional)", Tip: "Adds a version label to the footer (e.g., v2.0)." },
@@ -380,6 +381,7 @@ export const DefaultWordOptions = {
   DocumentLanguage: "en-US",
   FilenameSuffix: "",
   TargetPosition: "",
+  PreparedFor: "",
   FooterVersion: "",
   JobDescription: "",
   QrDataUri: "",
@@ -426,6 +428,19 @@ function CleanText(Text, Options) {
   const cleaned = String(Text).replace(/\s+/g, " ").trim();
   // Return the cleaned text or the original when the flag is off.
   return Options.CleanWhitespace ? cleaned : String(Text);
+}
+
+// Decode the HTML entities the shared data files may carry. The data is
+// authored for the classic view's HTML pipeline, so a text field can hold
+// "&amp;" for a literal ampersand; decoding before EscapeHtml keeps the
+// exported document from double-escaping them into a visible "&amp;".
+function DecodeDataEntities(Text) {
+  return String(Text)
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'");
 }
 
 // Strip non-Latin characters when the NoArabic flag is set.
@@ -525,11 +540,12 @@ function BuildBullet(Text, Options) {
 
 // Wrap publication items with the classic timeline classes.
 function BuildItem(Title, Meta, BodyHtml) {
-  // The classic timeline structure the ported CSS targets.
-  return "<div class=\"resume-timeline-item\"><div class=\"resume-timeline-item-header\">" +
-    "<div class=\"resume-position-title\">" + Title + "</div>" +
-    (Meta ? "<div class=\"resume-company-name\">" + Meta + "</div>" : "") +
-    "</div>" + (BodyHtml || "") + "</div>";
+  // The classic timeline structure the ported CSS targets (the classic
+  // prints the item title as an h3 and the venue as the company div).
+  return "<article class=\"resume-timeline-item position-relative mt-2\"><div class=\"resume-timeline-item-header mb-2\">" +
+    "<h3 class=\"resume-position-title font-weight-bold mb-1\">" + Title + "</h3>" +
+    (Meta ? "<div class=\"resume-company-name ms-auto\">" + Meta + "</div>" : "") +
+    "</div>" + (BodyHtml || "") + "</article>";
 }
 
 // Build the classic-style links list: each link renders as
@@ -553,7 +569,22 @@ function BuildLinksList(Links, Options) {
     if (!Options.ShowUrls && Options.StripRedundant && /click to open/i.test(label)) {
       display = PrettyUrl(url, Options);
     }
-    return "<li>" + EscapeHtml(CleanText(label, Options)) + ': <a href="' + EscapeHtml(url) + '">' + EscapeHtml(CleanText(display, Options)) + "</a></li>";
+    // The classic's BoldActions rule bolds the first word of the item's
+    // leading text: "Paperback Link:" renders as "<strong>Paperback
+    // </strong>Link:". The DOI label renders through an abbr element in
+    // the classic, so BoldActions leaves an empty strong there.
+    const cleanLabel = CleanText(label, Options);
+    let labelHtml;
+    if (!Options.BoldActions) {
+      labelHtml = EscapeHtml(cleanLabel) + ":";
+    } else if (cleanLabel === "DOI") {
+      labelHtml = "<strong></strong>DOI: ";
+    } else {
+      const words = cleanLabel.split(" ");
+      const firstWord = words.shift();
+      labelHtml = "<strong>" + EscapeHtml(firstWord) + " </strong>" + EscapeHtml(words.join(" ")) + ":";
+    }
+    return "<li class=\"mb-2\">" + labelHtml + "<a href=\"" + EscapeHtml(url) + "\">" + EscapeHtml(CleanText(display, Options)) + "</a></li>";
   }).filter(Boolean);
   return items.length ? "<div class=\"resume-timeline-item-desc\"><ul>" + items.join("") + "</ul></div>" : "";
 }
@@ -598,10 +629,11 @@ function DurationSuffix(TimeText) {
 
 // Bold venue names from top-tier publishers when HighlightTopTier is set.
 function MaybeTopTier(Venue, Options) {
-  // Match the prestigious publishers against the venue text.
-  const isTop = /IEEE|Nature|Springer|Elsevier|AAAI|MDPI|Science/i.test(Venue || "");
+  // The classic's HighlightTopTier rule: venues from the top-tier list
+  // get the accent-colored bold inline style on the company div.
+  const isTop = /Oxford University Press|Taylor & Francis|IOPScience|IEEE|Nature|Elsevier|Springer|MDPI|Wiley|Frontiers|PeerJ|SAGE/i.test(Venue || "");
   if (Options.HighlightTopTier && isTop) {
-    return "<strong>" + EscapeHtml(Venue) + "</strong>";
+    return "<span style=\"font-weight: bold; color: " + EscapeHtml(Options.Color || "#000000") + ";\">" + EscapeHtml(Venue) + "</span>";
   }
   return EscapeHtml(Venue || "");
 }
@@ -648,9 +680,13 @@ export function GetWordFriendlyStyles(Options) {
   let pMargin = "0 0 6pt 0";
   let liMargin = "3pt";
   let timelineMargin = "8pt";
+  let timelinePadding = "3pt 0";
+  let timeMargin = "0 0 4pt 0";
   let h1Margin = "0 0 8pt 0";
   let h2Margin = "12pt 0 5pt 0";
   let h2Padding = "2pt";
+  let h3Margin = "8pt 0 3pt 0";
+  let h4Margin = "5pt 0 2pt 0";
   if (paragraphSpacing === "compact") {
     bodyLineHeight = "1.05";
     pMargin = "0 0 2pt 0";
@@ -714,24 +750,29 @@ export function GetWordFriendlyStyles(Options) {
   const highContrastCss = Options.HighContrast ? "h1, h2, h3, h4, a, strong { color: #000000 !important; }" : "";
   // Return the complete CSS string (the classic's exact rule set).
   return "@page { size: " + paperSize + "; margin: " + marginPt + "; } " +
-    "@page WordSection1 { size: " + paperSize + "; margin: " + marginPt + "; } " +
+    "@page WordSection1 { size: " + paperSize + "; margin: " + marginPt + "; mso-page-margin-top: " + marginPt + "; mso-page-margin-bottom: " + marginPt + "; mso-page-margin-left: " + marginPt + "; mso-page-margin-right: " + marginPt + "; mso-header-margin: 36pt; mso-footer-margin: 36pt; } " +
     "div.WordSection1 { page: WordSection1; margin: 0; padding: 0; } " +
     "html, body { margin: 0; padding: 0; } " +
     "body { font-family: " + fontFamily + "; font-size: " + fontSize + "; line-height: " + bodyLineHeight + "; color: #000000; text-align: left; } " +
     "h1 { font-size: " + h1Size + "; font-weight: bold; margin: " + h1Margin + "; text-align: center; color: " + accentColor + "; } " +
     "h2 { font-size: " + h2Size + "; font-weight: bold; margin: " + h2Margin + "; text-transform: " + h2Transform + "; border-bottom: " + h2Border + "; padding-bottom: " + h2Padding + "; text-align: left; color: " + accentColor + "; } " +
-    "h3 { font-size: " + h3Size + "; font-weight: bold; text-align: left; color: #000000; } " +
-    "h4 { font-size: " + h4Size + "; font-weight: bold; text-align: left; color: #000000; } " +
+    "h3 { font-size: " + h3Size + "; font-weight: bold; margin: " + h3Margin + "; text-align: left; color: #000000; } " +
+    "h4 { font-size: " + h4Size + "; font-weight: bold; margin: " + h4Margin + "; text-align: left; color: #000000; } " +
     "p { font-size: " + fontSize + "; margin: " + pMargin + "; line-height: " + bodyLineHeight + "; text-align: " + textAlign + "; } " +
     bulletCss + " li { font-size: " + fontSize + "; margin-bottom: " + liMargin + "; line-height: " + bodyLineHeight + "; text-align: " + textAlign + "; } " +
     linkCss + " " + doiCss + " " + noUnderlinesCss + " " + kerningCss + " " + orphanCss + " " + bwLinkCss + " " + monoBadgesCss + " " + consistentIndentCss + " " + itemDividersCss + " " + removeShadowsCss + " " + stableTablesCss + " " + highContrastCss + " " + grayscaleCss + " " + pageBreakCss + " " +
-    ".resume-timeline-item { margin-bottom: " + timelineMargin + "; } " +
+    ".resume-timeline-item { margin-bottom: " + timelineMargin + "; padding: " + timelinePadding + "; border-left: none !important; background-color: transparent !important; } " +
     ".resume-timeline-item-header { margin-bottom: 2pt !important; } " +
     ".resume-position-title { margin: 0 0 1pt 0; font-size: 11.5pt; font-weight: bold; } " +
     ".resume-company-name { margin: 0 0 1pt 0; font-size: 11pt; font-style: italic; } " +
-    ".resume-position-time { margin: 0 0 4pt 0; font-weight: normal; color: #333333; font-size: 10pt; } " +
+    ".resume-position-time { margin: " + timeMargin + "; font-weight: normal; color: #333333; font-size: 10pt; } " +
     "img { max-width: 100%; height: auto; border: none; } " +
     "ul, ol { margin-top: 0 !important; padding-top: 0 !important; } " +
+    "li:first-child { margin-top: 0 !important; padding-top: 0 !important; } " +
+    "p:first-child { margin-top: 0 !important; } " +
+    ".journal-item { margin-bottom: 4pt !important; } " +
+    ".journal-name { margin: 0 !important; } " +
+    ".resume-timeline-item-desc > ul { margin-top: 0 !important; } " +
     ".toc-line { margin: 0 0 2pt 0; } " +
     ".footer-line { text-align: center; color: #555555; font-size: 9pt; margin: 4pt 0 0 0; } " +
     "table { border-collapse: collapse; width: 100%; margin-bottom: 6pt; } " +
@@ -803,9 +844,10 @@ function BuildPublications(Entries, Options) {
 
 // Build the skills section (flat paragraph or categorized list).
 function BuildSkills(Options) {
-  // The flat single-paragraph variant.
+  // The flat single-paragraph variant: exactly the classic's flatten —
+  // every tag joined by ", " with no category labels.
   if (Options.FlattenSkills) {
-    const all = Skills.map((category) => category.Items.join(", ")).join(" \u2022 ");
+    const all = Skills.flatMap((category) => category.Items).join(", ");
     return "<p>" + EscapeHtml(all) + "</p>";
   }
   // The categorized list with optional hard-skill bolding.
@@ -866,7 +908,11 @@ function BuildEducation(Options) {
     }
     // The WES badge description paragraph (blockquote in the classic).
     const badgeDescription = degree.Description
-      ? "<div class=\"resume-timeline-item-desc\"><p>" + EscapeHtml(CleanText(degree.Description, Options)) + "</p></div>"
+      ? "<div class=\"resume-timeline-item-desc\"><p>" + EscapeHtml(DecodeDataEntities(CleanText(degree.Description, Options))) + "</p></div>"
+      : "";
+    // The embedded WES badge image itself (base64, 128px like the classic).
+    const badgeImage = degree.BadgeUrl && Options.Images && Options.Images.WesBadge
+      ? "<p style=\"text-align:center\"><img alt=\"WES badge\" src=\"" + Options.Images.WesBadge + "\" style=\"width:128px;height:128px\"></p>"
       : "";
     return BuildItem(
       EscapeHtml(CleanText(degree.Title, Options)),
@@ -874,7 +920,8 @@ function BuildEducation(Options) {
       "<div class=\"resume-position-time\">" + EscapeHtml(time) + "</div>" +
         badgeLinks.join("") +
         (bullets ? "<div class=\"resume-timeline-item-desc\"><ul>" + bullets + "</ul></div>" : "") +
-        badgeDescription,
+        badgeDescription +
+        badgeImage,
     );
   }).join("");
 }
@@ -898,12 +945,18 @@ function BuildAwards(Options) {
     // The classic's duration suffix (computed on the full raw text, so
     // the "2025-2026 academic year" in a selection note yields "(1 yr)").
     const time = FormatTime(award.Time || "", Options) + DurationSuffix(award.Time || "");
+    // The award's emblem image (base64, 128px like the classic view — only
+    // the Student Champion award carries one).
+    const emblemImage = award.Image && Options.Images && Options.Images.ChampionEmblem
+      ? "<p style=\"text-align:center\"><img alt=\"emblem\" src=\"" + Options.Images.ChampionEmblem + "\" style=\"width:128px;height:128px\"></p>"
+      : "";
     return BuildItem(
       EscapeHtml(CleanText(award.Title, Options)),
       EscapeHtml(CleanText(award.Org || "", Options)),
       (bullets ? "<div class=\"resume-timeline-item-desc\"><ul>" + bullets + "</ul></div>" : "") +
         "<div class=\"resume-position-time\">" + EscapeHtml(time) + "</div>" +
-        links,
+        links +
+        emblemImage,
     );
   }).join("");
 }
@@ -939,19 +992,36 @@ function BuildRankings(Options) {
 // Build the projects section with the classic's per-project description
 // and full links list (the shared data field is Description).
 function BuildProjects(Options) {
-  // Map each project to a timeline item with its links.
+  // Map each project to the classic's repo-item layout: the title, an
+  // inline meta line carrying the category badge chip and the link
+  // labels (the export CSS flattens the chips to text), then the
+  // description paragraph — the classic view's repo-item structure.
   return Projects.map((project) => {
-    // The badge text prefixes the title (the classic's category chip).
-    const badge = project.Badge && project.Badge.Text ? "<span class=\"badge\">" + EscapeHtml(project.Badge.Text) + "</span> " : "";
+    // The inline link labels (the classic renders bare labels, not
+    // "label: url" lines, inside the repo meta row).
+    const links = (project.Links || []).map((link) => {
+      const url = String(link.Url || "");
+      if (!url) {
+        return "";
+      }
+      if (Options.ExcludeExternal && /github\.com|youtube\.com|youtu\.be/i.test(url)) {
+        return "";
+      }
+      return "<a href=\"" + EscapeHtml(url) + "\">" + EscapeHtml(CleanText(link.Label || "Link", Options)) + "</a>";
+    }).filter(Boolean).join(" ");
+    const badge = project.Badge && project.Badge.Text
+      ? "<span class=\"repo-badge\">" + EscapeHtml(CleanText(project.Badge.Text, Options)) + "</span> "
+      : "";
     // The description paragraph (field name matches the shared data).
     const description = project.Description
-      ? "<div class=\"resume-timeline-item-desc\"><p>" + EscapeHtml(CleanText(project.Description, Options)) + "</p></div>"
+      ? "<div class=\"repo-desc resume-timeline-item-desc\"><p>" + EscapeHtml(DecodeDataEntities(CleanText(project.Description, Options))) + "</p></div>"
       : "";
-    return BuildItem(
-      badge + EscapeHtml(CleanText(project.Title, Options)),
-      "",
-      description + BuildLinksList(project.Links, Options),
-    );
+    return "<article class=\"resume-timeline-item position-relative repo-item\">" +
+      "<div class=\"repo-content\">" +
+      "<div class=\"repo-title resume-position-title\">" + EscapeHtml(CleanText(project.Title, Options)) + "</div>" +
+      ((badge || links) ? "<div class=\"repo-meta resume-position-time\">" + badge + links + "</div>" : "") +
+      description +
+      "</div></article>";
   }).join("");
 }
 
@@ -1054,8 +1124,12 @@ function BuildLanguages(Options) {
 function BuildPatents(Options) {
   // Map each patent to a timeline item with its registry link.
   return Patents.map((patent) => {
-    // The patent link line per the URL flags.
-    const link = patent.Url ? BuildLinksRow([{ Label: "Google Patents", Url: patent.Url }], Options) : "";
+    // The classic renders the patent's link line with the raw URL as the
+    // visible text ("Link: patents.google.com/…"), unshortened.
+    const link = patent.Url
+      ? "<div class=\"resume-timeline-item-desc\"><ul><li class=\"mb-2\"><strong></strong>Link: <a href=\""
+        + EscapeHtml(patent.Url) + "\">" + EscapeHtml(CleanText(patent.Url, Options)) + "</a></li></ul></div>"
+      : "";
     return BuildItem(
       EscapeHtml(CleanText(patent.Title, Options)),
       EscapeHtml(CleanText(patent.Type || "", Options)),
@@ -1071,7 +1145,7 @@ function BuildMentorships(Options) {
   return Mentorships.map((mentorship) => {
     // The focus line renders above the description when present.
     const focus = mentorship.Focus ? "<p><strong>" + EscapeHtml(CleanText(mentorship.Focus, Options)) + "</strong></p>" : "";
-    const description = mentorship.Description ? "<p>" + EscapeHtml(LatinOnly(CleanText(mentorship.Description, Options), Options)) + "</p>" : "";
+    const description = mentorship.Description ? "<p>" + EscapeHtml(DecodeDataEntities(LatinOnly(CleanText(mentorship.Description, Options), Options))) + "</p>" : "";
     // The time line and the extra detail lines from the shared data.
     const time = mentorship.Time
       ? "<div class=\"resume-position-time\">" + EscapeHtml(FormatTime(mentorship.Time, Options)) + "</div>"
@@ -1116,7 +1190,7 @@ function BuildAcademies(Options) {
       .map((line) => BuildBullet(line, Options)).join("");
     // The program's description paragraph from the shared data.
     const description = academy.Description
-      ? "<div class=\"resume-timeline-item-desc\"><p>" + EscapeHtml(CleanText(academy.Description, Options)) + "</p></div>"
+      ? "<div class=\"resume-timeline-item-desc\"><p>" + EscapeHtml(DecodeDataEntities(CleanText(academy.Description, Options))) + "</p></div>"
       : "";
     return BuildItem(
       EscapeHtml(CleanText(academy.Title, Options)),
@@ -1210,14 +1284,18 @@ function BuildFeaturedPublications(Options) {
 function BuildVolunteering(Options) {
   // Map each volunteering role to a timeline item.
   return Volunteering.map((role) => {
-    // The role's meta badges (term, constituency) from the shared data.
-    const badges = (role.Details || []).filter(Boolean).map((line) => BuildBullet(line, Options)).join("");
+    // The role's badges (term, constituency) render like the classic's
+    // inline badge chips — flattened to a single meta line in the export.
+    const badgeText = (role.Badges || []).filter(Boolean).join(" ");
+    const badgeLine = badgeText
+      ? "<div class=\"resume-position-time\">" + EscapeHtml(CleanText(badgeText, Options)) + "</div>"
+      : "";
     // The description carries placeholder junk in some entries.
     const description = CleanJunk(role.Description);
     return BuildItem(
       EscapeHtml(CleanText(role.Title, Options)),
       EscapeHtml(CleanText(role.Org || "", Options)),
-      (badges ? "<div class=\"resume-timeline-item-desc\"><ul>" + badges + "</ul></div>" : "") +
+      badgeLine +
         (description ? "<div class=\"resume-timeline-item-desc\"><p>" + EscapeHtml(LatinOnly(CleanText(description, Options), Options)) + "</p></div>" : "") +
         BuildLinksRow(role.Links, Options),
     );
@@ -1243,7 +1321,7 @@ function BuildScholarlyService(Options) {
       EscapeHtml(CleanText(role.Title, Options)),
       EscapeHtml(CleanText(role.Org || "", Options)),
       "<div class=\"resume-position-time\">" + meta + "</div>" +
-        (role.Description ? "<div class=\"resume-timeline-item-desc\"><p>" + EscapeHtml(LatinOnly(CleanText(role.Description, Options), Options)) + "</p></div>" : "") +
+        (role.Description ? "<div class=\"resume-timeline-item-desc\"><p>" + EscapeHtml(DecodeDataEntities(LatinOnly(CleanText(role.Description, Options), Options))) + "</p></div>" : "") +
         links,
     );
   }).join("");
@@ -1257,7 +1335,16 @@ function BuildScholarlyService(Options) {
       (journal.Url ? "<a href=\"" + EscapeHtml(journal.Url) + "\" aria-label=\"Visit " + EscapeHtml(CleanText(journal.Name, Options)) + "\">Journal</a>" : "") +
       "</li>").join("");
   const journalsLine = journals ? "<h3>Peer Review Activities (Just a Selection of Journals)</h3><ul>" + journals + "</ul>" : "";
-  return statsLine + roles + journalsLine;
+  // The classic's closing verification line with its ORCID / Web of
+  // Science profile links.
+  const verification = ScholarService.Verification
+    ? "<p class=\"page-footnote\">" + EscapeHtml(CleanText(ScholarService.Verification.Text, Options)) + " " +
+      (ScholarService.Verification.Links || []).map((link) =>
+        "<a href=\"" + EscapeHtml(link.Url) + "\">" + EscapeHtml(CleanText(link.Label, Options)) + "</a>").join(" ") + "</p>"
+    : "";
+  // The classic prints the "Editorial Appointments" heading above the
+  // role cards, then the journals list, then the verification note.
+  return statsLine + (roles ? "<h3>Editorial Appointments</h3>" : "") + roles + journalsLine + verification;
 }
 
 // Build the educational content (YouTube courses) section from the shared data.
@@ -1275,7 +1362,7 @@ function BuildEducationalContent(Options) {
     return BuildItem(
       EscapeHtml(CleanText(course.Title, Options)),
       EscapeHtml(CleanText(meta, Options)),
-      (course.Description ? "<div class=\"resume-timeline-item-desc\"><p>" + EscapeHtml(LatinOnly(CleanText(course.Description, Options), Options)) + "</p></div>" : "") +
+      (course.Description ? "<div class=\"resume-timeline-item-desc\"><p>" + EscapeHtml(DecodeDataEntities(LatinOnly(CleanText(course.Description, Options), Options))) + "</p></div>" : "") +
         BuildLinksRow(course.Links, Options),
     );
   }).join("");
@@ -1291,11 +1378,17 @@ function BuildWorkExperience(Options) {
     const details = (role.Details || []).filter((line) => line && line !== role.Time).map((line) => BuildBullet(line, Options)).join("");
     // Formalized range plus the classic's duration suffix.
     const time = FormatTime(role.Time || "", Options) + DurationSuffix(role.Time || "");
+    // The classic renders each role's technology list as tag chips that
+    // flatten to an inline "Technologies: …" line in the Word output.
+    const techLine = (role.TechTags || []).length
+      ? "<div class=\"resume-position-time\"><strong>Technologies:</strong> " + EscapeHtml(role.TechTags.join(" ")) + "</div>"
+      : "";
     return BuildItem(
       EscapeHtml(CleanText(role.Title, Options)),
       EscapeHtml(CleanText(role.Org || "", Options)),
       "<div class=\"resume-position-time\">" + EscapeHtml(time) + "</div>" +
-        (role.Description ? "<div class=\"resume-timeline-item-desc\"><p>" + EscapeHtml(LatinOnly(CleanText(role.Description, Options), Options)) + "</p></div>" : "") +
+        techLine +
+        (role.Description ? "<div class=\"resume-timeline-item-desc\"><p>" + EscapeHtml(DecodeDataEntities(LatinOnly(CleanText(role.Description, Options), Options))) + "</p></div>" : "") +
         (details ? "<div class=\"resume-timeline-item-desc\"><ul>" + details + "</ul></div>" : ""),
     );
   }).join("");
@@ -1313,15 +1406,14 @@ function BuildApplications(Options) {
 
 // Build the freelance stats section from the shared data.
 function BuildFreelance(Options) {
-  // Render each year as its own item with its detail lines (mirroring the
-  // classic's per-year blocks).
+  // Render each year as its own item with its detail lines (mirroring
+  // the classic's per-year blocks: the year as the title and the
+  // task-count and success-rate sentences as the body lines).
   const items = Freelance.map((row) => {
-    // Compose the headline: the year with its task count and success rate.
-    const headline = row.Year + ": " + row.Tasks + "+ tasks, " + row.SuccessRate + " success rate";
     // The year's detail lines from the shared data.
     const lines = (row.Lines || []).filter(Boolean).map((line) => BuildBullet(line, Options)).join("");
     return BuildItem(
-      EscapeHtml(CleanText(headline, Options)),
+      EscapeHtml(CleanText(row.Year, Options)),
       "",
       (lines ? "<div class=\"resume-timeline-item-desc\"><ul>" + lines + "</ul></div>" : ""),
     );
@@ -1331,11 +1423,13 @@ function BuildFreelance(Options) {
 
 // Build the judgment section from the shared data.
 function BuildJudgments(Options) {
-  // Map each judging role to a timeline item.
+  // Map each judging role to a timeline item (the classic prints explicit
+  // "Date:" and "Location:" lines).
   return Judgments.map((judgment) => BuildItem(
     EscapeHtml(CleanText(judgment.Title, Options)),
-    EscapeHtml(CleanText(judgment.Location || "", Options)),
-    "<div class=\"resume-position-time\">" + EscapeHtml(FormatTime(judgment.Date || "", Options)) + "</div>",
+    "",
+    "<div class=\"resume-position-time\">Date: " + EscapeHtml(FormatTime(judgment.Date || "", Options)) + "</div>" +
+      (judgment.Location ? "<div class=\"resume-position-time\">Location: " + EscapeHtml(CleanText(judgment.Location, Options)) + "</div>" : ""),
   )).join("");
 }
 
@@ -1460,9 +1554,14 @@ export function BuildWordHtml(Options, ForPreview = false) {
   // contact entry becomes "Email: <a>…</a> | Phone: <a>…</a> | <text>"
   // joined with the classic's separator.
   const contactSeparator = options.ContactLayout === "stacked" ? "<br>" : " | ";
+  const contactAlignment = options.ContactLayout === "stacked" ? "left" : "center";
   const contactParts = (Profile.Contact || []).map((item) => {
     const text = String(item.Text || "").trim();
     const url = String(item.Url || "");
+    // The classic's contact rebuild skips the pronouns line entirely.
+    if (/pronouns/i.test(text)) {
+      return "";
+    }
     // Emails render as "Email: <a>address</a>".
     if (url.startsWith("mailto:")) {
       const address = url.replace("mailto:", "");
@@ -1483,16 +1582,33 @@ export function BuildWordHtml(Options, ForPreview = false) {
   const profileLinks = options.ExcludeSocials ? [] : (Profile.Socials || []).map((social) =>
     "<a href=\"" + EscapeHtml(social.Url) + "\">" + EscapeHtml(social.Label) + "</a>");
   const profilesParagraph = profileLinks.length
-    ? "<p style=\"text-align:center\"><strong>Profiles: </strong>" + profileLinks.join(" | ") + "</p>"
+    ? "<p style=\"margin:0 0 8pt 0; line-height:1.5; text-align:center;\"><strong>Profiles: </strong>" + profileLinks.join(" | ") + "</p>"
     : "";
+  // The prepared-for dedication line mirrors the classic export: a
+  // bold, accent-colored, centered paragraph printed above the name.
+  // Grayscale and high-contrast modes force plain black, like the classic.
+  const preparedAccent = (options.Grayscale || options.HighContrast) ? "#000000" : (options.Color || "#000000");
+  const preparedForHtml = options.PreparedFor
+    ? "<p style=\"text-align:center;font-weight:bold;font-size:12pt;color:"
+      + EscapeHtml(preparedAccent) + ";margin-bottom:10pt\">Prepared for: "
+      + EscapeHtml(options.PreparedFor) + "</p>"
+    : "";
+  // The accent bar: the classic prints a full-width colored bar at the very
+  // top of the document (before the prepared-for line and the name).
+  const accentBarHtml = "<div style=\"height:12pt; background-color:" + EscapeHtml(options.Color || "#000000") + "; width:100%; margin:0 0 20pt 0;\"></div>";
   const header =
+    accentBarHtml +
+    preparedForHtml +
     "<h1>" + EscapeHtml(Profile.Name) + "</h1>" +
     (options.TargetPosition ? "<p style=\"text-align:center\"><strong>" + EscapeHtml(options.TargetPosition) + "</strong></p>" : "") +
     "<p style=\"text-align:center\">" + EscapeHtml(Profile.Headline) + "</p>" +
     "<p style=\"text-align:center\">" + EscapeHtml(Profile.SecondaryHeadline) + "</p>" +
-    (contactParts.length ? "<p style=\"text-align:center\" class=\"resume-position-time\">" + contactParts.join(contactSeparator) + "</p>" : "") +
+    (Profile.TagsLine ? "<p style=\"text-align:center\">" + EscapeHtml(Profile.TagsLine) + "</p>" : "") +
+    (contactParts.length ? "<p style=\"margin:0 0 8pt 0; line-height:1.5; text-align:" + contactAlignment + ";\" class=\"resume-position-time\">" + contactParts.join(contactSeparator) + "</p>" : "") +
     profilesParagraph +
-    (options.IncludePhoto ? "<p style=\"text-align:center\"><img alt=\"\" src=\"avatar.jpg\" style=\"width:96px;height:96px\"></p>" : "");
+    (options.IncludePhoto
+      ? "<p style=\"text-align:center\"><img alt=\"\" src=\"" + ((options.Images && options.Images.Photo) || "avatar.jpg") + "\" style=\"width:96px;height:96px\"></p>"
+      : "");
   // Build the enabled sections in the classic's order.
   let sectionIndex = 0;
   const sections = [];
@@ -1514,10 +1630,16 @@ export function BuildWordHtml(Options, ForPreview = false) {
   }
   const sectionHtml = sections.map((section) =>
     "<h2 class=\"resume-section-title\" id=\"" + section.Id + "\">" + EscapeHtml(section.Title) + "</h2>" + section.Body).join("");
-  // Build the optional table of contents with internal links.
+  // Build the optional table of contents with internal links. The TOC
+  // ends with Word's native page-break element (a <br clear=all> carrying
+  // the mso line-break + page-break-before styles) so the CV body starts
+  // on a fresh page — the same break the classic view inserts after its
+  // TOC list.
+  const wordPageBreak = "<br clear=\"all\" style=\"mso-special-character:line-break;page-break-before:always\">";
   const tocHtml = options.Toc && sections.length
     ? "<h2 class=\"resume-section-title\" id=\"toc\">Table of Contents</h2>" +
-      sections.map((section) => "<p class=\"toc-line\"><a href=\"#" + section.Id + "\">" + EscapeHtml(section.Title) + "</a></p>").join("")
+      sections.map((section) => "<p class=\"toc-line\"><a href=\"#" + section.Id + "\">" + EscapeHtml(section.Title) + "</a></p>").join("") +
+      wordPageBreak
     : "";
   // Build the optional career snapshot table.
   let snapshotHtml = "";
@@ -1593,8 +1715,23 @@ export function BuildWordHtml(Options, ForPreview = false) {
       directory.push({ Label: label || url, Url: url });
     }
     if (directory.length) {
-      directoryHtml = "<h2 class=\"resume-section-title\" id=\"url-directory\">URL Directory (For Printed Copies)</h2>" +
-        "<ul>" + directory.map((item) => "<li><strong>" + EscapeHtml(CleanText(item.Label, options)) + ": </strong><span>" + EscapeHtml(CleanText(item.Url, options)) + "</span></li>").join("") + "</ul>";
+      // The directory block: a bordered div with an h3 title, not a
+      // document section. The page break is Word's native break element —
+      // a <br clear=all style='mso-special-character:line-break;
+      // page-break-before:always'> — and NOT an inline page-break-before
+      // on the wrapper div: Word's HTML engine applies a container div's
+      // page-break-before to every child block, which put every directory
+      // item on its own page.
+      const accent = options.Grayscale || options.HighContrast ? "#000000" : (options.Color || "#000000");
+      // The labels and URLs are extracted from the composed document HTML,
+      // so they already carry their escaping — re-escaping them would turn
+      // every & into a literal "&amp;" in the document.
+      directoryHtml = "<br clear=\"all\" style=\"mso-special-character:line-break;page-break-before:always\">" +
+        "<div style=\"margin-top:30pt;border-top:2px solid " + EscapeHtml(accent) + ";padding-top:15pt;font-size:9pt;text-align:left\">" +
+        "<h3 style=\"font-size:12pt;color:" + EscapeHtml(accent) + "\">URL Directory (For Printed Copies)</h3>" +
+        "<ul style=\"margin:0;padding-left:20pt\">" +
+        directory.map((item) => "<li style=\"margin-bottom:4pt;text-align:left\"><strong>" + CleanText(item.Label, options) + ": </strong> <span style=\"color:#555555;word-break:break-all\">" + CleanText(item.Url, options) + "</span></li>").join("") +
+        "</ul></div>";
     }
   }
   // Build the optional acronym glossary appendix.
@@ -1620,42 +1757,50 @@ export function BuildWordHtml(Options, ForPreview = false) {
     atsHtml = "<p style=\"font-size:1pt;color:#ffffff;\">" + EscapeHtml(words.join(" ")) + "</p>";
   }
   // Build the closing block.
-  const monthYear = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
-  let closingHtml = "";
+  // The closing block: the classic's centered, bordered footer with the
+  // exact reference wording, the live-CV link, and the edited-on date.
+  const today = new Date();
+  const dateStr = today.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  const cvUrl = "https://hossambalaha.github.io/";
+  let footerContent = "";
   if (options.Closing) {
-    closingHtml += "<p>References and full citation lists are available upon request.</p>";
+    footerContent += "<p style=\"margin:0 0 10pt 0;\"><em>References and full academic portfolio available upon request.</em></p>";
   }
-  if (options.ConfidentialityNotice) {
-    closingHtml += "<p style=\"font-size:9pt;color:#555555\">This document is confidential and intended solely for the named recipient. Redistribution without written consent is prohibited.</p>";
-  }
-  // Build the footer lines.
-  const footerLines = [];
   if (options.NameFooter) {
-    footerLines.push(Profile.Name);
+    footerContent += "<p style=\"margin:0 0 10pt 0;\"><strong>" + EscapeHtml(Profile.Name) + "</strong></p>";
+  }
+  if (options.FooterVersion) {
+    footerContent += "<p style=\"margin:0 0 10pt 0;\">Version: " + EscapeHtml(options.FooterVersion) + "</p>";
+  }
+  footerContent += "<p style=\"margin:0 0 15pt 0;\"><strong>Live CV: </strong> <a href=\"" + cvUrl + "\" style=\"color:#000000; text-decoration:underline;\">" + cvUrl + "</a></p>";
+  if (options.QrCode) {
+    footerContent += options.QrDataUri
+      ? "<p style=\"text-align:center; margin:15pt auto;\"><img src=\"" + options.QrDataUri + "\" style=\"width:120px; height:120px; border:1px solid #cccccc;\" alt=\"Live CV QR Code\" /></p>"
+      : "<p style=\"text-align:center; margin:15pt auto;\"><img src=\"https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" + encodeURIComponent(cvUrl) + "\" style=\"width:120px; height:120px; border:1px solid #cccccc;\" alt=\"Live CV QR Code\" /></p>";
+  }
+  if (options.Closing) {
+    footerContent += "<p style=\"margin:15pt 0 0 0; font-size:8pt; color:#888888;\">Edited on " + dateStr + "</p>";
   }
   if (options.DocumentControl) {
-    const versionTag = options.FooterVersion ? (" \u2014 " + EscapeHtml(options.FooterVersion)) : "";
-    footerLines.push("Generated " + monthYear + versionTag + " from hossambalaha.github.io");
+    footerContent += "<p style=\"margin:5pt 0 0 0; font-size:8pt; color:#888888;\">Document generated on " + dateStr + " | Format: DOCX | Source: " + cvUrl + "</p>";
   }
-  if (!options.RemoveDesigner) {
-    footerLines.push("Customization designed by Hossam Magdy Balaha");
-  }
-  const footerHtml = footerLines.length
-    ? "<div style=\"margin-top:10pt\">" + footerLines.map((line) => "<p class=\"footer-line\">" + line + "</p>").join("") + "</div>"
+  const needsFooter = options.Closing || options.QrCode || options.NameFooter || options.DocumentControl || options.FooterVersion;
+  const closingHtml = needsFooter
+    ? "<div style=\"text-align:center; margin-top:40pt; padding-top:15pt; border-top:1pt solid #cccccc; font-size:10pt; color:#555555;\">" + footerContent + "</div>"
     : "";
-  // Build the optional QR code image from its data URI.
-  const qrHtml = options.QrCode && options.QrDataUri
-    ? "<p style=\"text-align:center\"><img alt=\"Live CV QR code\" src=\"" + options.QrDataUri + "\" style=\"width:90px;height:90px\"></p>"
+  const confidentialityHtml = options.ConfidentialityNotice
+    ? "<p style=\"font-size:8pt; color:#888888; text-align:center; margin-top:8pt;\">This document is confidential and intended solely for the named recipient. Redistribution without written consent is prohibited.</p>"
     : "";
   // Build the watermark VML (ported from the classic).
   let watermarkVml = "";
   if (options.Watermark !== "none") {
     watermarkVml = "<v:shape id=\"Watermark\" type=\"#x0000_t136\" style=\"position:absolute;left:0;top:0;width:650pt;height:150pt;rotation:315;z-index:-251658752;mso-position-horizontal:center;mso-position-horizontal-relative:margin;mso-position-vertical:center;mso-position-vertical-relative:margin\" fillcolor=\"#C0C0C0\" stroked=\"f\" o:allowincell=\"f\"><v:fill opacity=\".15\"/><v:textbox style=\"mso-fit-shape-to-text:t\" inset=\"0,0,0,0\"><w:txbxContent><p class=\"MsoNormal\" align=\"center\"><span style=\"font-size:88pt;font-family:Calibri,sans-serif;color:#C0C0C0;font-weight:bold;\">" + options.Watermark.toUpperCase() + "</span></p></w:txbxContent></v:textbox></v:shape>";
   }
-  // Compose the final HTML document; in preview mode wrap the same
-  // content in the classic's WordPage shell — a gray desk, a white page
-  // with real page margins, and a soft page shadow.
-  const pageContent = header + tocHtml + snapshotHtml + sectionHtml + directoryHtml + glossaryHtml + closingHtml + atsHtml + qrHtml + footerHtml;
+  // Compose the final HTML document. The block order mirrors the classic's
+  // pipeline exactly: content sections first, then the bordered closing
+  // footer (with the live-CV link the directory also lists), then the
+  // confidentiality notice, and the URL directory last on its own page.
+  const pageContent = header + tocHtml + snapshotHtml + sectionHtml + glossaryHtml + atsHtml + closingHtml + confidentialityHtml + directoryHtml;
   if (ForPreview) {
     // The classic's preview shell: page metrics from the same options.
     const paperSize = options.Paper || "8.5in 11.0in";
@@ -1822,9 +1967,54 @@ function LoadHtmlDocx() {
 // ---------------------------------------------------------------------------
 
 // Generate and download the Word document for the given options.
+// The export image cache: the profile photo, the WES verification badge,
+// and the Student Champion emblem, fetched once as data URIs so the Word
+// document embeds real image bytes — exactly like the classic export,
+// which serializes the same three images inline as base64.
+const ExportImages = { ChampionEmblem: "", Loaded: false, Photo: "", WesBadge: "" };
+
+// Fetch one bundled image file and convert it to a data URI ("" on any
+// failure — the export then simply omits the image, never breaks).
+async function FetchImageAsDataUri(url) {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      return "";
+    }
+    const blob = await response.blob();
+    return await new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(String(reader.result || ""));
+      reader.onerror = () => resolve("");
+      reader.readAsDataURL(blob);
+    });
+  } catch {
+    return "";
+  }
+}
+
+// Load the export images once (cached across exports) and hand them to the
+// builder through the Options.Images field.
+export async function LoadExportImages() {
+  if (ExportImages.Loaded) {
+    return { ChampionEmblem: ExportImages.ChampionEmblem, Photo: ExportImages.Photo, WesBadge: ExportImages.WesBadge };
+  }
+  ExportImages.Loaded = true;
+  const [photo, wesBadge, championEmblem] = await Promise.all([
+    FetchImageAsDataUri("avatar.jpg"),
+    FetchImageAsDataUri("assets/images/WES-Badge.png"),
+    FetchImageAsDataUri("assets/images/2026 Student Champion Emblem.png"),
+  ]);
+  ExportImages.Photo = photo;
+  ExportImages.WesBadge = wesBadge;
+  ExportImages.ChampionEmblem = championEmblem;
+  return { ChampionEmblem: championEmblem, Photo: photo, WesBadge: wesBadge };
+}
+
 export async function DownloadWordDocument(Options) {
-  // Resolve the merged options and build the document HTML.
-  const options = { ...DefaultWordOptions, ...Options };
+  // Resolve the merged options and embed the export images (the classic
+  // embeds the same three pictures inline as base64).
+  const options = { ...DefaultWordOptions, ...Options, Images: await LoadExportImages() };
   const fullHtml = BuildWordHtml(options);
   // Load html-docx-js (with JSZip) and convert the HTML into a blob.
   const htmlDocx = await LoadHtmlDocx();

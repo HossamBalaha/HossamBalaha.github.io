@@ -7,5 +7,11 @@
   "PhotosAlbumUrl": "https://www.flickr.com/photos/204108331@N08/albums/72177720331214215",
   "PostersAlbumUrl": "https://www.flickr.com/photos/204108331@N08/albums/72177720331223267",
   "AlbumTitle": "CV Achievements",
-  "PosterImage": "https://live.staticflickr.com/65535/55018357500_a48fb1f2a5_c.jpg"
+  "PosterImage": "https://live.staticflickr.com/65535/55018357500_a48fb1f2a5_c.jpg",
+  "PhotosImage": "https://live.staticflickr.com/65535/55018214113_b6547dd243_h.jpg",
+  "AvatarAlts": [
+    "Hossam Magdy Balaha's current avatar",
+    "Hossam Magdy Balaha's Old Avatar 01",
+    "Hossam Magdy Balaha's Old Avatar 02"
+  ]
 }

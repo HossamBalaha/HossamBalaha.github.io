@@ -2172,6 +2172,9 @@ body.dark-mode .mobile-toc-toggle.is-open {
 }
 
 /* ---------- View switcher button (classic <-> modern designs) ---------- */
+/* The button carries a heartbeat: a ring pulses out of it in a double
+   beat (the "lub-dub" rhythm) so first-time visitors notice the modern
+   app is one click away. The ::before ring never intercepts the pointer. */
 .view-switcher-btn {
     background: transparent;
     border: 1px solid transparent;
@@ -2187,8 +2190,64 @@ body.dark-mode .mobile-toc-toggle.is-open {
     min-height: 36px;
     min-width: 42px;
     padding: 6px 12px;
+    position: relative;
     text-decoration: none;
     transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.view-switcher-btn::before {
+    animation: view-switcher-heartbeat 2.2s ease-out infinite;
+    border-radius: inherit;
+    bottom: -1px;
+    content: "";
+    left: -1px;
+    pointer-events: none;
+    position: absolute;
+    right: -1px;
+    top: -1px;
+}
+
+/* The double pulse: the ring swells out, collapses, swells wider (the
+    second beat), then rests until the next cycle. */
+@keyframes view-switcher-heartbeat {
+    0% {
+        box-shadow: 0 0 0 0 rgba(2, 73, 80, 0.55);
+    }
+    16% {
+        box-shadow: 0 0 0 9px rgba(2, 73, 80, 0);
+    }
+    30% {
+        box-shadow: 0 0 0 0 rgba(2, 73, 80, 0.4);
+    }
+    52% {
+        box-shadow: 0 0 0 14px rgba(2, 73, 80, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(2, 73, 80, 0);
+    }
+}
+
+/* Dark mode beats in the toolbar's blue. */
+body.dark-mode .view-switcher-btn::before {
+    animation-name: view-switcher-heartbeat-dark;
+}
+
+@keyframes view-switcher-heartbeat-dark {
+    0% {
+        box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.6);
+    }
+    16% {
+        box-shadow: 0 0 0 9px rgba(13, 110, 253, 0);
+    }
+    30% {
+        box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.45);
+    }
+    52% {
+        box-shadow: 0 0 0 14px rgba(13, 110, 253, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(13, 110, 253, 0);
+    }
 }
 
 .view-switcher-btn i {
@@ -2235,6 +2294,12 @@ body.dark-mode .view-switcher-btn:focus-visible {
     }
 
     .img-skeleton {
+        animation: none !important;
+    }
+
+    /* The heartbeat ring stops with reduced motion; the button stays a
+       plain quiet link. */
+    .view-switcher-btn::before {
         animation: none !important;
     }
 }

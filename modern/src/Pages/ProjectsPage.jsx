@@ -4,9 +4,13 @@
 import { useMemo, useRef, useState } from "react";
 import { FaBriefcase, FaChevronLeft, FaChevronRight, FaCodeBranch, FaLaptopCode, FaRegStar } from "react-icons/fa";
 
+import { UseAnchorFlash } from "@/Hooks/UseAnchorFlash";
+import { PublicationSlug } from "@/Utils/Exports";
+
 import { EntryCard, FilterBar, PageHeader } from "@/Components/Ui";
 import PageAnalytics from "@/Components/PageAnalytics";
 import Reveal from "@/Components/Reveal";
+import RichText from "@/Utils/RichText";
 import Seo from "@/Components/Seo";
 import { Applications, FilterByQuery, Freelance, Projects } from "@/Data/DataIndex";
 import { UseGitHubStats } from "@/Hooks/UseGitHubStats";
@@ -40,6 +44,13 @@ export default function ProjectsPage() {
   const [category, setCategory] = useState("");
   // Hold the carousel row for the applications section.
   const appsRowRef = useRef(null);
+
+  // Deep-link flash: a picked search result (#proj-<slug>) clears the
+  // filters so its card is visible, then centers and flashes the card.
+  UseAnchorFlash(["proj"], () => {
+    setQuery("");
+    setCategory("");
+  });
 
   // Derive the category list from the project badges, once.
   const categories = useMemo(() => {
@@ -242,16 +253,19 @@ export default function ProjectsPage() {
         const repoLoading = Boolean(repoName) && repo === undefined;
         return (
           <Reveal delay={Math.min(index, 6) * 40} key={project.Title}>
+            <div className="entry-anchor" id={"proj-" + PublicationSlug(project.Title)}>
             <EntryCard
                 Links={project.Links}
                 Meta={project.Badge ? project.Badge.Text : ""}
                 Title={project.Title}
             >
+              {project.Description ? <p className="xp-desc"><RichText Text={project.Description}/></p> : null}
               {repo ? <GitHubBadge Repo={repo}/> : null}
               {repoLoading ? (
                 <span aria-busy="true" className="gh-badge gh-badge-skeleton skeleton" role="status"/>
               ) : null}
             </EntryCard>
+            </div>
           </Reveal>
         );
       })}
@@ -279,12 +293,12 @@ export default function ProjectsPage() {
                     {app.Org ? <span className="xp-org">{app.Org}</span> : null}
                   </div>
                 </div>
-                {(app.Details || []).slice(0, 2).map((detail) => (
-                  <p className="xp-desc" key={detail}>{detail}</p>
+                {(app.Details || []).map((detail, detailIndex) => (
+                  <p className="xp-desc" key={detailIndex}>{detail}</p>
                 ))}
                 {(app.Links || []).length ? (
                   <div className="link-row">
-                    {app.Links.slice(0, 4).map((link) => (
+                    {app.Links.map((link) => (
                       <a href={link.Url} key={link.Url} rel="noopener noreferrer" target="_blank">
                         <span className="link-chip">{link.Label}</span>
                       </a>
@@ -316,6 +330,9 @@ export default function ProjectsPage() {
                 {row.Tasks ? row.Tasks + " tasks" : "Completed work"}
                 {row.SuccessRate ? " · " + row.SuccessRate + " success" : ""}
               </span>
+              {(row.Lines || []).map((line) => (
+                <p className="freelance-line" key={line}>{line}</p>
+              ))}
             </div>
           ))}
         </div>

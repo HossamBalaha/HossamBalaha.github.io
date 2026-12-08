@@ -3,7 +3,7 @@
 // button, and the light/dark theme toggle.
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { FaAdjust, FaBars, FaLanguage, FaMicrophone, FaMoon, FaSearch, FaShareAlt, FaSun, FaTerminal, FaTimes, FaUniversalAccess } from "react-icons/fa";
+import { FaAdjust, FaBars, FaLanguage, FaMicrophone, FaMoon, FaPalette, FaSearch, FaShareAlt, FaSun, FaTerminal, FaTimes, FaUniversalAccess } from "react-icons/fa";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { FindPageTitle } from "@/Components/FindPageTitle";
@@ -218,19 +218,25 @@ export default function TopBar({ language, onOpenA11y, onOpenDrawer, onOpenPalet
         ) : null}
       </div>
 
-      {/* The theme toggle. */}
+      {/* The theme toggle: cycles auto → light → dark → auto; from a
+          curated palette (paper, forest, midnight, nord) one click returns
+          to auto. */}
       <button
           aria-label={t("Toggle dark mode")}
           className="icon-button"
           onClick={onToggleTheme}
           title={theme === "auto"
             ? t("Theme: auto (follows your system) — click for light")
-            : theme === "light" ? t("Theme: light — click for dark") : t("Theme: dark — click for auto")}
+            : theme === "light" ? t("Theme: light — click for dark")
+            : theme === "dark" ? t("Theme: dark — click for auto")
+            : t("Theme:") + " " + t(theme) + " — " + t("click for auto")}
           type="button"
       >
         {theme === "auto"
           ? <FaAdjust aria-hidden="true"/>
-          : theme === "light" ? <FaSun aria-hidden="true"/> : <FaMoon aria-hidden="true"/>}
+          : theme === "light" ? <FaSun aria-hidden="true"/>
+          : theme === "dark" ? <FaMoon aria-hidden="true"/>
+          : <FaPalette aria-hidden="true"/>}
       </button>
     </header>
   );

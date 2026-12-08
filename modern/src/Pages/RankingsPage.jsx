@@ -1,12 +1,16 @@
 // The Scholar Rankings page: the Top-1000 statistics, the effort stat
 // strip, the scholarly service record, and the full ranking table with
-// certificate links. The charts and the forecast live on the dedicated
-// Research Analytics page.
+// certificate links that open in the built-in certificate viewer. The
+// charts and the forecast live on the dedicated Research Analytics page.
+import { useState } from "react";
 import { FaChartArea, FaPenNib } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
+import CertificateViewerModal, { ResolveCertificateUrl } from "@/Components/CertificateViewerModal";
+import FileActions from "@/Components/FileActions";
 import { PageHeader, StatGrid } from "@/Components/Ui";
 import Reveal from "@/Components/Reveal";
+import RichText from "@/Utils/RichText";
 import Seo from "@/Components/Seo";
 import {
   Books,
@@ -26,6 +30,8 @@ import { useLang } from "@/Data/LanguageContext";
 // Export the Scholar Rankings page component.
 export default function RankingsPage() {
   const { t } = useLang();
+  // Hold the certificate currently open in the viewer modal.
+  const [viewerCert, setViewerCert] = useState(null);
   // Compute the effort statistics straight from the shared data files.
   const effortStats = [
     { Value: String(Papers.length), Label: t("Journal Articles") },
@@ -48,6 +54,14 @@ export default function RankingsPage() {
           Subtitle={ScholarRankings.Title + " — The1000 Scholar Index."}
           Title="Scholar Rankings"
       />
+      {/* The classic's intro paragraph: the Top-1000 recognition, the
+          profile ID, and the View Profile link (it carries inline markup
+          rendered through the safe rich-text renderer). */}
+      {ScholarRankings.Intro ? (
+        <Reveal>
+          <p className="ranking-intro"><RichText Text={ScholarRankings.Intro}/></p>
+        </Reveal>
+      ) : null}
       {/* The data-freshness chip: when the metrics were last verified. */}
       <p className="freshness-row">
         <span className="freshness-chip" title={t("The date the underlying metrics were captured.")}>
@@ -87,52 +101,21 @@ export default function RankingsPage() {
         </div>
       </Reveal>
 
-      {/* The scholarly service record: stats, editorial roles, journals. */}
-      <h2 className="result-group-label" id="scholarly-service">{t("Scholarly Service")}</h2>
-      <StatGrid Stats={ScholarService.Stats}/>
-      <div className="xp-grid xp-grid-two">
-        {ScholarService.EditorialRoles.map((role) => (
-          <Reveal key={role.Title}>
-            <article className="card xp-card">
-              <div className="xp-head">
-                <span aria-hidden="true" className="xp-icon"><FaPenNib/></span>
-                <div>
-                  <h3 className="xp-title">{role.Title}</h3>
-                  <span className="xp-org">{role.Org}</span>
-                </div>
-              </div>
-              <div className="xp-time">{[role.Time, role.Location].filter(Boolean).join(" · ")}</div>
-              {role.Description ? <p className="xp-desc">{role.Description}</p> : null}
-              {role.CertificateUrl ? (
-                <div className="link-row">
-                  <a href={role.CertificateUrl} rel="noopener noreferrer" target="_blank">
-                    <span className="link-chip">{t("Certificate of Appreciation")}</span>
-                  </a>
-                </div>
-              ) : null}
-            </article>
-          </Reveal>
-        ))}
-      </div>
+      {/* The doorway to the dedicated Editorial & Review tab: the
+          scholarly service record (editorial appointments, journals
+          served, and the editorial training certificates) moved there so
+          this page stays focused on the rankings themselves. */}
       <Reveal>
-        <div className="card">
-          <h3 className="card-title">Journals Served ({ScholarService.JournalsServed.length})</h3>
-          <p className="chart-sub">
-            {t("The venues where peer reviews were completed for editors — grouped by publisher.")}
-          </p>
-          <div className="journal-chip-row">
-            {ScholarService.JournalsServed.map((journal) => (
-              <a className="journal-chip"
-                 href={journal.Url || "#"}
-                 key={journal.Name}
-                 rel="noopener noreferrer"
-                 target="_blank"
-              >
-                <strong>{journal.Name}</strong>
-                <span>{journal.Publisher}</span>
-              </a>
-            ))}
+        <div className="card analytics-link-card">
+          <div>
+            <h3 className="card-title">{t("Editorial & Review service")}</h3>
+            <p className="xp-desc">
+              {t("The editorial appointments, the ")}{ScholarService.JournalsServed.length}{t(" journals served, the peer-review stats, and the editorial training certificates — with their own analytics.")}
+            </p>
           </div>
+          <Link className="link-chip" to="/editorial">
+            <FaPenNib aria-hidden="true"/> {t("Open Editorial & Review")}
+          </Link>
         </div>
       </Reveal>
 
@@ -174,11 +157,11 @@ export default function RankingsPage() {
                 <td>{row.HIndex}</td>
                 <td>
                   {row.CertificateUrl ? (
-                    <a
-                        href={row.CertificateUrl.startsWith("http") ? row.CertificateUrl : "../" + row.CertificateUrl}
-                        rel="noopener noreferrer"
-                        target="_blank"
-                    >{t("Download")}</a>
+                    <FileActions
+                        Label={t("View")}
+                        OnOpen={() => setViewerCert({ Issuer: "The1000 Scholar Index", Meta: row.Window, Title: row.Topic + " — Ranking Certificate", Url: ResolveCertificateUrl(row.CertificateUrl) })}
+                        Url={ResolveCertificateUrl(row.CertificateUrl)}
+                    />
                   ) : "—"}
                 </td>
               </tr>
@@ -187,6 +170,9 @@ export default function RankingsPage() {
           </table>
         </div>
       </Reveal>
+
+      {/* The certificate viewer modal for the ranking certificates. */}
+      <CertificateViewerModal Certificate={viewerCert} OnClose={() => setViewerCert(null)}/>
     </div>
   );
 }
